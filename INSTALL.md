@@ -47,7 +47,7 @@ Then run codex plugin list and confirm the installed version and enabled state. 
 
 Review any permission request before approving it. You should see `curiosity-kit@curiosity-kit` in the installed plugin list. Open a fresh session and select Chief of Staff from the installed skill catalog.
 
-Both CLIs also accept a local repository. If the remote marketplace cannot be added, the AI can diagnose the error and, when appropriate, clone or download the repository and use `.` as the marketplace source from its root.
+If you already have the repository, open its root directory. Run `claude plugin marketplace add ./` in Claude Code or `codex plugin marketplace add ./` in Codex, then run the corresponding plugin installation command above.
 
 There are 26 packaged skills. Codex may list only 21 for automatic selection: AI Film Studio, Gauntlet, Operating Graph, ProofLoop and the Matt method library require explicit selection. Review hooks separately through the host's controls. Trusting a hook permits it to run; it does not prove that it ran successfully.
 
@@ -110,6 +110,6 @@ If you need help, record the app, step, exact error and what happened after the 
 
 ## What has been checked
 
-The downloadable ZIPs contain version 0.1.4 and match the corresponding committed host packages file for file. The repository builder validates both combined packages and all standalone skill packages. CLI syntax was checked against the installed tools on October 28, 2026.
+The downloadable ZIPs contain version 0.1.4 and match the corresponding committed host packages file for file. The repository builder validates both combined packages and all standalone skill packages. On November 27, 2026, Claude Code and Codex each installed and enabled version 0.1.4 with all 26 skills in a clean local profile. Both the GitHub commands and the local-directory commands above worked. The documented removal commands also worked.
 
-These checks do not establish a fresh native ZIP installation, skill loading or hook execution in your account. Read [READINESS.md](READINESS.md) for the earlier release's evidence and limits, and use the small task above to check your own setup.
+These checks do not establish a fresh native ZIP installation, skill loading or hook execution in your account. Read [READINESS.md](READINESS.md) for release evidence and limits, and use the small task above to check your own setup.
