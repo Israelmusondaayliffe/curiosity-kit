@@ -6,8 +6,12 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import sqlite3
+import subprocess
+import sys
 import tempfile
+import types
 import unittest
 from unittest.mock import patch
 
@@ -182,6 +186,81 @@ class EndpointTests(unittest.TestCase):
         self.assertEqual(status, 'fail')
         self.assertEqual(details, {'http_status': 302})
         self.assertEqual(connection.request.call_count, 1)
+
+
+class InterpreterRelaunchTests(unittest.TestCase):
+    """The documented command uses plain python3, which can predate tomllib (Python 3.11)."""
+
+    class Replaced(Exception):
+        """Stands in for os.execve replacing the process."""
+
+    def relaunch(self, version=(3, 9, 6), environ=None, found=None, usable=True, flags=(0, 0)):
+        fake_sys = types.SimpleNamespace(
+            version_info=version, argv=['memory_health.py', '--platform', 'codex', '--json'],
+            flags=types.SimpleNamespace(isolated=flags[0], dont_write_bytecode=flags[1]),
+            stderr=io.StringIO(), exit=sys.exit)
+        with patch.object(health, 'sys', fake_sys), patch.dict(os.environ, environ or {}, clear=True), \
+                patch('shutil.which', side_effect=lambda name: found if name == 'python3.12' else None) as which, \
+                patch.object(health.os, 'access', side_effect=lambda path, mode: path == found), \
+                patch('subprocess.call', return_value=0 if usable else 1), \
+                patch.object(health.os, 'execve', side_effect=self.Replaced) as execve:
+            try:
+                health._use_supported_python()
+                outcome = 'returned'
+            except self.Replaced:
+                outcome = 'relaunched'
+            except SystemExit as stop:
+                outcome = stop.code
+        return outcome, execve, which, fake_sys.stderr.getvalue()
+
+    def test_supported_python_never_relaunches(self):
+        outcome, execve, which, _ = self.relaunch(version=(3, 11, 0), found='/opt/py/python3.12')
+        self.assertEqual(outcome, 'returned')
+        execve.assert_not_called()
+        which.assert_not_called()
+
+    def test_older_python_relaunches_with_same_arguments(self):
+        outcome, execve, _, _ = self.relaunch(found='/opt/py/python3.12', flags=(1, 1))
+        self.assertEqual(outcome, 'relaunched')
+        program, argv, env = execve.call_args.args
+        self.assertEqual(program, '/opt/py/python3.12')
+        self.assertEqual(argv, ['/opt/py/python3.12', '-I', '-B', str(SCRIPT), '--platform', 'codex', '--json'])
+        self.assertEqual(env['CURIOSITY_KIT_MEMORY_HEALTH_RELAUNCHED'], '1')
+
+    def test_no_supported_interpreter_stops_with_exit_2(self):
+        for found, usable in ((None, True), ('/opt/py/python3.12', False)):
+            with self.subTest(found=found):
+                outcome, execve, _, message = self.relaunch(found=found, usable=usable)
+                self.assertEqual(outcome, 2)
+                self.assertIn('needs Python 3.11+', message)
+                execve.assert_not_called()
+
+    def test_guard_stops_a_second_relaunch(self):
+        outcome, execve, which, message = self.relaunch(
+            environ={'CURIOSITY_KIT_MEMORY_HEALTH_RELAUNCHED': '1'}, found='/opt/py/python3.12')
+        self.assertEqual(outcome, 2)
+        self.assertIn('relaunch still reached', message)
+        execve.assert_not_called()
+        which.assert_not_called()
+
+    def test_documented_command_runs_from_an_older_python3(self):
+        # Never call the bare macOS /usr/bin/python3 stub: without developer tools it opens a dialog.
+        names = ['/Library/Developer/CommandLineTools/usr/bin/python3', 'python3.10', 'python3.9', 'python3.8']
+        if sys.platform != 'darwin':
+            names.append('/usr/bin/python3')
+        older = next((path for path in map(shutil.which, names) if path and subprocess.run(
+            [path, '-c', 'import sys; sys.exit(sys.version_info >= (3, 11))']).returncode == 0), None)
+        if older is None:
+            self.skipTest('No python3 older than 3.11 on this host')
+        with tempfile.TemporaryDirectory() as temp:
+            newer = Path(temp) / 'python3.14'
+            newer.write_text('#!/bin/sh\nexec "' + sys.executable + '" "$@"\n')
+            newer.chmod(0o755)
+            env = {'PATH': temp, 'HOME': temp, 'PYTHONDONTWRITEBYTECODE': '1'}
+            relaunched = subprocess.run([older, str(SCRIPT), '--help'], env=env, capture_output=True, text=True)
+            direct = subprocess.run([sys.executable, str(SCRIPT), '--help'], env=env, capture_output=True, text=True)
+        self.assertEqual((relaunched.returncode, relaunched.stdout), (0, direct.stdout), relaunched.stderr)
+        self.assertIn('--platform', relaunched.stdout)
 
 
 if __name__ == '__main__':

@@ -10,7 +10,13 @@ Original contributions are MIT-licensed under LICENSE. Third-party notices and t
 
 Private plans, qualification runs, conversation evidence, evaluation archives and historical development files are excluded from this public tree. The source edition keeps that evidence privately. The public repository began with a new clean root; the private review ancestry and unsanitized seed were not imported.
 
-## Verification
+## Version 0.1.3
+
+Agent Ops checks the reviewer’s actual handoff, candidate revision, evidence files and remaining budget before dispatch. Harness Engineering ties its closeout to the requested target and the verifier’s recorded outcome. Memory can run its diagnostic from an older default Python when a compatible interpreter is installed.
+
+Both host packages and both downloadable ZIPs carry these changes. Verification covers local CLI behavior and package content. A fresh installation in a user account remains a separate check.
+
+## Initial public release verification
 
 - Existing package validation passes for both combined packages and all 52 standalone packages. Fifty unaffected standalone results carry from the initial build; the two affected Visual standalone packages and both complete combined packages were checked after two resource-reference corrections.
 - Final payloads: Codex 1,287 files; Claude Code 1,263 files. Source runtime: 26 skills and 1,260 files. All five explicit-only policies and both hook declarations are unchanged.

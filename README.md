@@ -39,13 +39,13 @@ After installation, check `codex plugin list` or `claude plugin list`, then open
 Ask Work to fetch and install the [Work ZIP](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-chatgpt.zip) from this repository, then verify the installed plugin in a fresh Work chat. See [the guide](INSTALL.md#chatgpt-work) for the install message and help with any account controls that need your action.
 
 <a id="chatgpt-web"></a>
-The previous ChatGPT download URL still works; it now contains the 0.1.1 package. Use the plugin ZIP, not GitHub's whole-repository Download ZIP. Attaching a ZIP to a chat does not by itself install a plugin.
+The previous ChatGPT download URL still works; it now contains the 0.1.3 package. Use the plugin ZIP, not GitHub's whole-repository Download ZIP. Attaching a ZIP to a chat does not by itself install a plugin.
 
 ### Claude app / Cowork
 
 Ask Claude to fetch and install the [Claude ZIP](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-claude.zip) from this repository, then verify Chief of Staff in a fresh session. See [the guide](INSTALL.md#claude-app--cowork) for the install message, repository alternative and any controls that need your action.
 
-Both ZIPs match the committed 0.1.1 host payloads and pass archive-integrity checks. This update does not claim a fresh native ZIP installation in either app. Existing account installations need their own update. Read [Data handling](#data-handling) and [Cloud and hooks](#cloud-and-hooks) before use.
+Both ZIPs match the committed 0.1.3 host payloads and pass archive-integrity checks. This update does not claim a fresh native ZIP installation in either app. Existing account installations need their own update. Read [Data handling](#data-handling) and [Cloud and hooks](#cloud-and-hooks) before use.
 
 No separate Curiosity Kit installer or mandatory setup interview is needed. For removal, use `codex plugin remove curiosity-kit@curiosity-kit` or `claude plugin uninstall curiosity-kit@curiosity-kit`, or the app's plugin controls.
 
