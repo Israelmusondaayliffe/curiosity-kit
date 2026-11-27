@@ -21,7 +21,7 @@ Python 3.11+ is required for the packaged standard-library diagnostic. Consult i
 python3 <skill-dir>/scripts/memory_health.py --help
 ```
 
-The diagnostic needs Python 3.11 or newer. When launched by an older Python, it looks for an installed compatible interpreter. If none is available, it exits with code 2 before checking the engine.
+The diagnostic needs Python 3.11 or newer. When launched by an older Python, it looks for a compatible `python3` or numbered `python3.N` on PATH and in common install folders (`~/.local/bin`, Homebrew, MacPorts and the python.org framework). If none is available, it exits with code 2 before checking the engine.
 
 For a caller-selected isolated Codex configuration and data directory:
 

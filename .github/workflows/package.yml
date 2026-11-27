@@ -17,8 +17,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Check provenance and validator failure handling
-        run: python3 -B -m unittest discover -s build -p 'test_package.py' -v
+      - name: Check release behavior and package integrity
+        run: python3 -B -m unittest discover -s build -p 'test_*.py' -v
       - name: Validate both host packages and each standalone skill
         run: python3 -B build/package.py --out "$RUNNER_TEMP/curiosity-kit-package-check"
       - name: Check committed runtime packages match the build

@@ -194,15 +194,22 @@ class InterpreterRelaunchTests(unittest.TestCase):
     class Replaced(Exception):
         """Stands in for os.execve replacing the process."""
 
-    def relaunch(self, version=(3, 9, 6), environ=None, found=None, usable=True, flags=(0, 0)):
+    def relaunch(self, version=(3, 9, 6), environ=None, found=None, usable=True, flags=(0, 0),
+                 path=('/opt/py',), names=None):
+        # Every name listed in the found interpreter's folder is an executable file there.
+        folder = os.path.dirname(found) if found else None
+        listing = names if names is not None else [os.path.basename(found)] if found else []
+        in_folder = lambda candidate: folder is not None and os.path.dirname(candidate) == folder
         fake_sys = types.SimpleNamespace(
             version_info=version, argv=['memory_health.py', '--platform', 'codex', '--json'],
             flags=types.SimpleNamespace(isolated=flags[0], dont_write_bytecode=flags[1]),
             stderr=io.StringIO(), exit=sys.exit)
         with patch.object(health, 'sys', fake_sys), patch.dict(os.environ, environ or {}, clear=True), \
-                patch('shutil.which', side_effect=lambda name: found if name == 'python3.12' else None) as which, \
-                patch.object(health.os, 'access', side_effect=lambda path, mode: path == found), \
-                patch('subprocess.call', return_value=0 if usable else 1), \
+                patch('os.get_exec_path', return_value=list(path)) as search, \
+                patch('os.listdir', side_effect=lambda where: listing if where == folder else []), \
+                patch('os.path.isfile', side_effect=in_folder), \
+                patch.object(health.os, 'access', side_effect=lambda candidate, mode: in_folder(candidate)), \
+                patch('subprocess.call', return_value=0 if usable else 1) as call, \
                 patch.object(health.os, 'execve', side_effect=self.Replaced) as execve:
             try:
                 health._use_supported_python()
@@ -211,13 +218,30 @@ class InterpreterRelaunchTests(unittest.TestCase):
                 outcome = 'relaunched'
             except SystemExit as stop:
                 outcome = stop.code
-        return outcome, execve, which, fake_sys.stderr.getvalue()
+        self.probed = [c.args[0][0] for c in call.call_args_list]
+        return outcome, execve, search, fake_sys.stderr.getvalue()
+
+    def test_plain_and_newer_numbered_python3_are_found_on_path_and_in_install_folders(self):
+        for found, path in (('/opt/py/python3', ['/opt/py']),
+                            ('/opt/py/python3.14', ['/opt/py']),
+                            ('/opt/homebrew/bin/python3.15', ['/usr/bin', '/bin']),
+                            ('/Library/Frameworks/Python.framework/Versions/Current/bin/python3', ['/usr/bin'])):
+            with self.subTest(found=found):
+                outcome, execve, _, _ = self.relaunch(found=found, path=path)
+                self.assertEqual(outcome, 'relaunched')
+                self.assertEqual(execve.call_args.args[0], found)
+
+    def test_only_interpreter_names_are_probed(self):
+        names = ['python3-config', 'python3.14-config', 'python3x', 'python', 'python3.14']
+        outcome, execve, _, _ = self.relaunch(found='/opt/py/python3.14', names=names)
+        self.assertEqual(outcome, 'relaunched')
+        self.assertEqual(self.probed, ['/opt/py/python3.14'])
 
     def test_supported_python_never_relaunches(self):
-        outcome, execve, which, _ = self.relaunch(version=(3, 11, 0), found='/opt/py/python3.12')
+        outcome, execve, search, _ = self.relaunch(version=(3, 11, 0), found='/opt/py/python3.12')
         self.assertEqual(outcome, 'returned')
         execve.assert_not_called()
-        which.assert_not_called()
+        search.assert_not_called()
 
     def test_older_python_relaunches_with_same_arguments(self):
         outcome, execve, _, _ = self.relaunch(found='/opt/py/python3.12', flags=(1, 1))
@@ -236,12 +260,12 @@ class InterpreterRelaunchTests(unittest.TestCase):
                 execve.assert_not_called()
 
     def test_guard_stops_a_second_relaunch(self):
-        outcome, execve, which, message = self.relaunch(
+        outcome, execve, search, message = self.relaunch(
             environ={'CURIOSITY_KIT_MEMORY_HEALTH_RELAUNCHED': '1'}, found='/opt/py/python3.12')
         self.assertEqual(outcome, 2)
         self.assertIn('relaunch still reached', message)
         execve.assert_not_called()
-        which.assert_not_called()
+        search.assert_not_called()
 
     def test_documented_command_runs_from_an_older_python3(self):
         # Never call the bare macOS /usr/bin/python3 stub: without developer tools it opens a dialog.
@@ -252,15 +276,17 @@ class InterpreterRelaunchTests(unittest.TestCase):
             [path, '-c', 'import sys; sys.exit(sys.version_info >= (3, 11))']).returncode == 0), None)
         if older is None:
             self.skipTest('No python3 older than 3.11 on this host')
-        with tempfile.TemporaryDirectory() as temp:
-            newer = Path(temp) / 'python3.14'
-            newer.write_text('#!/bin/sh\nexec "' + sys.executable + '" "$@"\n')
-            newer.chmod(0o755)
-            env = {'PATH': temp, 'HOME': temp, 'PYTHONDONTWRITEBYTECODE': '1'}
-            relaunched = subprocess.run([older, str(SCRIPT), '--help'], env=env, capture_output=True, text=True)
-            direct = subprocess.run([sys.executable, str(SCRIPT), '--help'], env=env, capture_output=True, text=True)
-        self.assertEqual((relaunched.returncode, relaunched.stdout), (0, direct.stdout), relaunched.stderr)
-        self.assertIn('--platform', relaunched.stdout)
+        # An incompatible python3.10 sorts first, so the probe must skip it to reach the newer one.
+        for name in ('python3', 'python3.15'):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as temp:
+                for wrapper, target in (('python3.10', older), (name, sys.executable)):
+                    (Path(temp) / wrapper).write_text('#!/bin/sh\nexec "' + target + '" "$@"\n')
+                    (Path(temp) / wrapper).chmod(0o755)
+                env = {'PATH': temp, 'HOME': temp, 'PYTHONDONTWRITEBYTECODE': '1'}
+                relaunched = subprocess.run([older, str(SCRIPT), '--help'], env=env, capture_output=True, text=True)
+                direct = subprocess.run([sys.executable, str(SCRIPT), '--help'], env=env, capture_output=True, text=True)
+                self.assertEqual((relaunched.returncode, relaunched.stdout), (0, direct.stdout), relaunched.stderr)
+                self.assertIn('--platform', relaunched.stdout)
 
 
 if __name__ == '__main__':

@@ -10,6 +10,17 @@ Original contributions are MIT-licensed under LICENSE. Third-party notices and t
 
 Private plans, qualification runs, conversation evidence, evaluation archives and historical development files are excluded from this public tree. The source edition keeps that evidence privately. The public repository began with a new clean root; the private review ancestry and unsanitized seed were not imported.
 
+## Version 0.1.4
+
+This release repairs four findings from the review of release f36c937.
+
+- Agent Ops refuses an optional launch, or a reservation whose children would spend the slots required work and the fresh critic still need. The run stays open, and the required work can still finish. Optional work, meaning an optional task or another critic after a current acceptance, is also refused when it has no repair unit or runtime, or when every concurrency slot is in use. The same gaps on required work, or a balance that cannot fund the approved scope, still stop the run. Identical launch replays stay idempotent.
+- Harness Engineering compares receipt times as instants, whatever their UTC offsets. It refuses a receipt time that is malformed, has no offset, predates the last step or lies in the future.
+- Harness Engineering refuses malformed check names and evidence on every stop before it writes state. Status stays readable for states saved by older versions with malformed checks or a step time without an offset.
+- Memory's diagnostic finds a Python 3.11+ named plain `python3` or any numbered `python3.N`, on PATH or in common install folders, and confirms the version before it relaunches.
+
+The Agent Ops and receipt tests pass on Python 3.9 through 3.13, the Memory tests on 3.11 through 3.13, and the documented Memory command runs under Python 3.9. Both combined packages and all 52 standalone packages passed the repository builder. Each downloadable ZIP matches its committed host package file for file. A fresh installation in a user account was outside this review.
+
 ## Version 0.1.3
 
 Agent Ops checks the reviewer’s actual handoff, candidate revision, evidence files and remaining budget before dispatch. Harness Engineering ties its closeout to the requested target and the verifier’s recorded outcome. Memory can run its diagnostic from an older default Python when a compatible interpreter is installed.
