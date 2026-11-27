@@ -30,7 +30,7 @@ claude plugin marketplace add Israelmusondaayliffe/curiosity-kit
 claude plugin install curiosity-kit@curiosity-kit
 ```
 
-Ask your AI to run the commands for its host. Both marketplace commands also accept `.` from the root of a cloned or downloaded copy of this repository.
+Ask your AI to run the commands for its host. If you already have a local copy, open its root directory and use `./` as the marketplace source in the first command. Then run the second command as shown.
 
 After installation, check `codex plugin list` or `claude plugin list`, then open a fresh session and select the installed `curiosity-kit:chief-of-staff` entry. Claude Code uses `/curiosity-kit:chief-of-staff`. There are 26 installed skills; Codex's automatic-discovery list may show 21 because five require explicit selection. A plugin-list entry alone does not prove skill loading or hook execution.
 
@@ -93,7 +93,7 @@ The links open each skill's full instructions. You don't need to read the whole 
 
 ### Plan, research and decide
 
-- [Chief of Staff / Chief of Staff](skills/chief-of-staff/SKILL.md): choose and coordinate methods, review agreed commitments, and inspect capability readiness.
+- [Chief of Staff](skills/chief-of-staff/SKILL.md): choose and coordinate methods, review agreed commitments, and inspect capability readiness.
 - [Strategy Room](skills/strategy-room/SKILL.md): examine assumptions, compare alternatives and work through decisions before committing.
 - [Knowledge Work Superpowers](skills/knowledge-work-superpowers/SKILL.md): investigate substantial questions across sources and produce complete, evidence-backed work.
 - [Last30Days](skills/last30days/SKILL.md): research recent public evidence and work with selected local research records and briefs.
@@ -169,7 +169,7 @@ These checks support the recorded release scope. They don't establish that every
 
 ## Troubleshooting
 
-**The marketplace can't be added.** Confirm that the selected host can access this repository using its existing authorized GitHub authentication. Check the actual Cloud environment separately from your computer. Don't paste credentials into prompts or files.
+**The marketplace can't be added.** Check whether the host can reach the public repository over HTTPS. A public download works without a GitHub login. Check the actual Cloud environment separately from your computer. Don't paste credentials into prompts or files.
 
 **The plugin is listed but a skill seems missing.** Open a fresh session and inspect its loaded skill inventory. Explicit-only skills may be absent from an implicit-discovery list. Use the installed `curiosity-kit:<skill-id>` entry through the host's supported mechanism. Check the host’s installed catalog and exact plugin namespace.
 
