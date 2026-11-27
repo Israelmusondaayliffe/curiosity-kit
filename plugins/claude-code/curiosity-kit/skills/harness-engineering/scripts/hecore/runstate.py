@@ -7,6 +7,7 @@ from a recorded verifier receipt.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
@@ -70,7 +71,7 @@ def step(state_path: Path, action: str, delta: str, unresolved: int, checks: lis
         raise HectlError("each step names its action")
     _count(unresolved, "unresolved")
     _count(launches, "launches")
-    if sha256_file(Path(state["plan"])) != state["plan_sha256"]:
+    if not _plan_unchanged(state):
         state["state"] = "blocked"
         state["stop_reason"] = "approved plan changed during the run"
         write_json(state_path, state)
@@ -105,6 +106,8 @@ def stop(state_path: Path, new_state: str, reason: str, verifier_receipt: Option
     receipt = load_json(verifier_receipt) if verifier_receipt else None
     completing = new_state == "completed"
     if completing:
+        if not _plan_unchanged(state):
+            raise HectlError("cannot complete: the approved plan changed or is missing")
         if state["unresolved"] != 0:
             raise HectlError(f"cannot complete with {state['unresolved']} unresolved required items")
         if receipt is None:
@@ -126,8 +129,43 @@ def stop(state_path: Path, new_state: str, reason: str, verifier_receipt: Option
     return dict(state, closeout=closeout(state))
 
 
+def _plan_unchanged(state: dict[str, Any]) -> bool:
+    path = Path(state["plan"])
+    return path.is_file() and sha256_file(path) == state["plan_sha256"]
+
+
 def _last_change(state: dict[str, Any]) -> str:
     return state["steps"][-1]["at"] if state["steps"] else state["created_at"]
+
+
+def _instant(value: Any) -> Optional[datetime]:
+    """A timezone-aware ISO 8601 time, or None. Aware values compare as instants, whatever their offsets."""
+    if not isinstance(value, str):
+        return None
+    try:
+        # Python 3.9 needs the explicit UTC offset.
+        parsed = datetime.fromisoformat(value[:-1] + "+00:00" if value.endswith("Z") else value)
+    except ValueError:
+        return None
+    return parsed if parsed.utcoffset() is not None else None
+
+
+def _time_error(value: Any, state: dict[str, Any]) -> str:
+    verified = _instant(value)
+    if verified is None:
+        return "receipt requires a timezone-aware verification time"
+    last = _instant(_last_change(state))
+    if last is None:
+        return "the run record has no timezone-aware time for its last step"
+    if verified < last:
+        return "receipt is older than the last recorded step"
+    if verified > datetime.now(timezone.utc):
+        return "receipt verification time is in the future"
+    return ""
+
+
+def _filled(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip()) and not value.lstrip().startswith("[fill:")
 
 
 def check_receipt(receipt: Any, state: dict[str, Any], completing: bool = True) -> list[str]:
@@ -137,10 +175,12 @@ def check_receipt(receipt: Any, state: dict[str, Any], completing: bool = True) 
     if not isinstance(receipt, dict):
         return ["receipt must be a JSON object"]
     problems = []
-    if receipt.get("schema_version") != 1:
+    if type(receipt.get("schema_version")) is not int or receipt["schema_version"] != 1:
         problems.append("schema_version must be 1")
     if receipt.get("run_id") != state["run_id"]:
         problems.append("receipt run_id does not match this run")
+    if not _filled(receipt.get("candidate")):
+        problems.append("receipt needs the verified candidate revision or digest")
     functional, qualitative, open_items = (receipt.get(k) for k in ("functional_result", "qualitative_result", "unresolved_required"))
     if functional not in (("pass",) if completing else ("pass", "fail")):
         problems.append(f"functional_result is {functional!r}, not {'pass' if completing else 'pass or fail'}")
@@ -150,21 +190,24 @@ def check_receipt(receipt: Any, state: dict[str, Any], completing: bool = True) 
         problems.append("unresolved_required must be 0" if completing else "unresolved_required must be a non-negative integer")
     checks = receipt.get("checks")
     allowed = ("pass",) if completing else ("pass", "fail", "unknown")
+    passed = set()
     if not isinstance(checks, list) or not checks:
         problems.append("checks must list every required check")
     else:
         for i, check in enumerate(checks):
-            if not isinstance(check, dict) or check.get("status") not in allowed or not check.get("evidence") or not check.get("check"):
+            if (not isinstance(check, dict) or check.get("status") not in allowed
+                    or not _filled(check.get("evidence")) or not _filled(check.get("check"))):
                 problems.append(f"checks[{i}] is not a passing check with evidence" if completing else
                                 f"checks[{i}] needs check, evidence and a status of pass, fail or unknown")
+            elif check["status"] == "pass":
+                passed.add(check["check"])
     if completing:
-        passed = {c.get("check") for c in checks if isinstance(c, dict) and c.get("status") == "pass"} if isinstance(checks, list) else set()
         for item in state.get("requirements", []):
             if item not in passed:
                 problems.append(f"no passing check covers required item: {item}")
-    verified = receipt.get("verified_at")
-    if not isinstance(verified, str) or verified < _last_change(state):
-        problems.append("receipt is older than the last recorded step")
+    time_error = _time_error(receipt.get("verified_at"), state)
+    if time_error:
+        problems.append(time_error)
     return problems
 
 
@@ -178,11 +221,19 @@ def closeout(state: dict[str, Any]) -> dict[str, Any]:
     target, outcome, unresolved = state["objective"], state["state"], state["unresolved"]
     summary = state.get("verifier_summary")
     # Only a receipt verified after the last step can supply a current cause or count.
-    stale = bool(summary) and not (isinstance(summary.get("verified_at"), str) and summary["verified_at"] >= _last_change(state))
-    if stale:
+    problem = ""
+    if summary:
+        # Earlier releases persisted some malformed receipts. Status must remain readable.
+        receipt = dict(summary, schema_version=1, run_id=state["run_id"])
+        problems = check_receipt(receipt, state, completing=outcome == "completed")
+        problem = "; ".join(problems)
+    if problem:
         summary = None
     verified = summary.get("unresolved_required") if summary else None
-    if outcome == "completed":
+    if outcome == "completed" and problem:
+        first = f'Requested target "{target}" was recorded complete, but its receipt does not verify completion.'
+        detail = ""
+    elif outcome == "completed":
         first = f'Requested target "{target}" is complete.'
         detail = f"Verifier receipt {Path(state['verifier_receipt']).name} records every required check passing."
     elif outcome == "running":
@@ -194,9 +245,11 @@ def closeout(state: dict[str, Any]) -> dict[str, Any]:
         if isinstance(verified, int) and verified != unresolved:
             detail = (f"The run stopped as {outcome}. The verifier receipt records {_items(verified)} unresolved, "
                       f"while the run record says {unresolved}.")
-    lines = [first, detail]
-    if stale:
-        lines.append("The recorded verifier receipt predates the last step, so it establishes no current cause.")
+    lines = [line for line in (first, detail) if line]
+    if problem:
+        lines.append("The recorded verifier receipt predates the last step, so it establishes no current cause."
+                     if problem == "receipt is older than the last recorded step" else
+                     f"The recorded verifier receipt is invalid ({problem}).")
     if summary:
         checks = summary["checks"]
         if checks:
@@ -205,14 +258,14 @@ def closeout(state: dict[str, Any]) -> dict[str, Any]:
         failing = [str(c.get("check")) for c in checks if c.get("status") != "pass"]
         if failing and outcome != "completed":
             lines.append("The receipt shows these checks did not pass: " + ", ".join(failing) + ".")
-    elif outcome not in ("completed", "running") and not stale:
+    elif outcome not in ("completed", "running") and not problem:
         lines.append("No verifier receipt is recorded, so no cause is established by evidence. "
                      f"The stop reason was recorded without verification: {state.get('stop_reason')}.")
     passed = {c.get("check") for c in (summary or {}).get("checks", []) if c.get("status") == "pass"}
     uncovered = [r for r in state.get("requirements", []) if r not in passed]
     if uncovered and outcome != "completed":
         lines.append("Requested items without a passing check: " + "; ".join(uncovered) + ".")
-    return {"target": target, "outcome": outcome, "complete": outcome == "completed",
+    return {"target": target, "outcome": outcome, "complete": outcome == "completed" and not problem,
             "unresolved": verified if isinstance(verified, int) else unresolved, "run_unresolved": unresolved,
             "first_sentence": first, "opening": " ".join(lines)}
 
@@ -220,7 +273,7 @@ def closeout(state: dict[str, Any]) -> dict[str, Any]:
 def status(state_path: Path) -> dict[str, Any]:
     state = _load(state_path)
     last = state["steps"][-1] if state["steps"] else None
-    plan_ok = Path(state["plan"]).is_file() and sha256_file(Path(state["plan"])) == state["plan_sha256"]
+    plan_ok = _plan_unchanged(state)
     nxt = ("resume: observe fresh state, choose one bounded action, record it with `run step`"
            if state["state"] == "running" and plan_ok else
            "re-plan: the approved plan changed" if not plan_ok else f"ended as {state['state']}")

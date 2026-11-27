@@ -110,6 +110,6 @@ If you need help, record the app, step, exact error and what happened after the 
 
 ## What has been checked
 
-The downloadable ZIPs contain version 0.1.3 and match the corresponding committed host packages file for file. The repository builder validates both combined packages and all standalone skill packages. CLI syntax was checked against the installed tools on October 28, 2026.
+The downloadable ZIPs contain version 0.1.4 and match the corresponding committed host packages file for file. The repository builder validates both combined packages and all standalone skill packages. CLI syntax was checked against the installed tools on October 28, 2026.
 
 These checks do not establish a fresh native ZIP installation, skill loading or hook execution in your account. Read [READINESS.md](READINESS.md) for the earlier release's evidence and limits, and use the small task above to check your own setup.

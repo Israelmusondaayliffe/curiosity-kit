@@ -524,6 +524,17 @@ def needed_tasks(s):
     return closure
 
 
+def optional_launch(s, data):
+    """A launch the approved scope does not need: a task outside the required closure, or another
+    critic after a current acceptance, since finalize needs no further review."""
+    if data['role'] == 'worker':
+        return isinstance(data['task_id'], str) and data['task_id'] in task_map(s) and data['task_id'] not in needed_tasks(s)
+    if data['role'] == 'critic':
+        reviews = current_reviews(s)
+        return bool(reviews) and reviews[-1]['verdict'] == 'accepted'
+    return False
+
+
 def launch_balance(s):
     """Launches left against the minimum the approved scope still needs: one per required task or
     prerequisite without an accepted or running result, plus one fresh critic until a review accepts."""
@@ -875,7 +886,12 @@ def mutate(command, path, data, contract_sha=None):
             for v in data['requested_identity'].values():
                 need(v is None or isinstance(v, str) and bool(v.strip()), 'requested identity must be text or null', Invalid)
             need(type(data['runtime_available']) is bool, 'runtime_available must be boolean', Invalid)
+            # Work the approved scope does not need is refused; it never ends the funded run.
+            optional = optional_launch(s, data)
             if not data['runtime_available']:
+                if optional:
+                    raise Refused('requested runtime, model, effort, or role tool is unavailable for optional work. '
+                                  'This launch was refused; the run stays open')
                 terminate(s, path, 'blocked', 'requested runtime, model, effort, or role tool is unavailable')
             need(data['role'] in ('worker', 'critic'), 'unsupported launch role', Invalid)
             need(type(data['read_only']) is bool, 'read_only must be boolean', Invalid)
@@ -890,9 +906,9 @@ def mutate(command, path, data, contract_sha=None):
                 need(asked == recorded, 'launch_id reused with different scope')
                 return response(s)
             need('handoff' in data, 'a new launch needs a handoff', Invalid)
-            if launches_used(s) + 1 + reserve > s['manifest']['budget']['launches']:
-                terminate(s, path, 'budget-exhausted', 'launch budget exhausted')
             if sum(l['result'] is None for l in s['launches']) >= s['manifest']['budget']['concurrency']:
+                if optional:
+                    raise Refused('concurrency budget is in use for optional work. This launch was refused; the run stays open')
                 terminate(s, path, 'budget-exhausted', 'concurrency budget exhausted')
             repair = False
             if data['role'] == 'worker':
@@ -903,24 +919,30 @@ def mutate(command, path, data, contract_sha=None):
                 need(previous is None or (previous['result'] and previous['result']['status'] == 'failed'), 'task already running or successful')
                 need(ready(s, task), 'dependencies are not complete')
                 repair = previous is not None
-                on_path = task['id'] in needed_tasks(s)
             else:
                 need(data['task_id'] is None and data['read_only'] is True, 'critic must be read-only with null task_id')
                 need(all_done(s) and s['integration'] is not None, 'critic requires successful returns and parent integration')
                 need(all(l['result'] is not None for l in s['launches']), 'a launch is still outstanding')
                 repair = bool(current_reviews(s))
-                on_path = True
-            if repair and repairs_used(s) >= s['manifest']['budget']['repairs']:
-                terminate(s, path, 'budget-exhausted', 'repair budget exhausted')
+            on_path = not optional
             # Spend only while the approved scope stays fundable; optional work may not eat the reserve.
             # Children this launch may start are reserved now, before dispatch.
             balance = launch_balance(s)
-            left = balance['remaining'] - reserve - (0 if on_path else 1)
-            if left < balance['needed']:
-                terminate(s, path, 'budget-exhausted', (
-                    '%d launches remain but the approved scope still needs at least %d' % (left, balance['needed'])
-                    if on_path else 'optional work would leave %d launches for at least %d still required' % (left, balance['needed']))
-                    + '; the original scope is not deliverable within this contract')
+            remaining, needed = balance['remaining'], balance['needed']
+            if not balance['deliverable']:
+                terminate(s, path, 'budget-exhausted',
+                          '%d launches remain but the approved scope still needs at least %d; '
+                          'the original scope is not deliverable within this contract' % (remaining, needed))
+            if repair and repairs_used(s) >= s['manifest']['budget']['repairs']:
+                # Only a retry the approved scope needs makes exhausted repairs final.
+                if on_path:
+                    terminate(s, path, 'budget-exhausted', 'repair budget exhausted')
+                raise Refused('repair budget exhausted for optional work. This launch was refused; the run stays open')
+            cost = 1 + reserve
+            protected = max(0, needed - int(on_path))
+            need(cost + protected <= remaining,
+                 'launch needs %d slots with %d reserved for other required work; %d remain. '
+                 'This launch was refused; the run stays open' % (cost, protected, remaining))
             packet = handoff_check(s, data)
             s['launches'].append({k: data[k] for k in ('launch_id', 'role', 'task_id', 'read_only', 'requested_identity', 'runtime_available', 'handoff')} |
                                 {'reserved_descendants': reserve, 'repair': repair,
