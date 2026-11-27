@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 import package
@@ -65,6 +66,19 @@ class ProvenanceTests(unittest.TestCase):
 
 
 class PackageGateTests(unittest.TestCase):
+    def test_downloads_match_committed_host_packages(self):
+        for host, label in (("codex", "chatgpt"), ("claude-code", "claude")):
+            root = package.REPO / "plugins" / host / "curiosity-kit"
+            expected = {p.relative_to(root).as_posix(): p for p in root.rglob("*")
+                        if p.is_file() and not package.IGNORE(p.parent, [p.name])
+                        and "__pycache__" not in p.parts}
+            with self.subTest(host=host), zipfile.ZipFile(
+                package.REPO / "downloads" / f"curiosity-kit-{label}.zip"
+            ) as archive:
+                self.assertCountEqual(archive.namelist(), expected.keys())
+                for name, path in expected.items():
+                    self.assertEqual(archive.read(name), path.read_bytes(), name)
+
     def test_existing_validator_controls_build_exit_status(self):
         with tempfile.TemporaryDirectory() as temp:
             repo = Path(temp) / "source"

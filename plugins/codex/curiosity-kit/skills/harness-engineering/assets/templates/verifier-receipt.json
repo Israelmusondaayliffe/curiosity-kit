@@ -9,5 +9,5 @@
   "checks": [
     {"check": "[fill: command or inspection]", "status": "pass", "evidence": "[fill: output line or path]"}
   ],
-  "notes": "functional_result is pass or fail; qualitative_result is pass, fail or not-required. hectl run stop --as completed refuses any receipt that records a failure, an unresolved required item, a non-passing check, or a time before the last step."
+  "notes": "functional_result is pass or fail; qualitative_result is pass, fail or not-required. A check status is pass, fail or unknown. hectl run stop --as completed refuses any receipt that records a failure, an unresolved required item, a non-passing check, a run requirement without a passing check of the same name, or a time before the last step. Other stops may record a failing or unknown receipt as evidence of what did not pass; every stop refuses a malformed receipt, another run's receipt or one older than the last step."
 }

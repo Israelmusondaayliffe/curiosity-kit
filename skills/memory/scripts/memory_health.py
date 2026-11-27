@@ -1,13 +1,55 @@
 #!/usr/bin/env python3
 """Read-only prerequisite checks. Never certifies capture, injection, or MCP tools."""
+import os
+import sys
+
+
+def _use_supported_python():
+    """Relaunch under Python 3.11+ when an older python3 runs this file as a script.
+
+    The diagnostic imports tomllib, which needs Python 3.11+, while the documented command uses
+    plain python3 (3.9 on stock macOS). Pass the same arguments to an installed 3.11+ interpreter.
+    Nothing else changes. A guard variable stops a second relaunch, and exit 2 reports that no
+    supported interpreter was found. Importing this file as a module never relaunches.
+    """
+    if sys.version_info >= (3, 11):
+        return
+    import shutil
+    import subprocess
+    found = '.'.join(str(part) for part in sys.version_info[:3])
+    if os.environ.get('CURIOSITY_KIT_MEMORY_HEALTH_RELAUNCHED'):
+        sys.stderr.write('memory_health.py needs Python 3.11+, but the relaunch still reached Python '
+                         + found + '. Nothing was checked. Run it with a Python 3.11+ interpreter.\n')
+        sys.exit(2)
+    folders = (os.path.expanduser('~/.local/bin'), '/opt/homebrew/bin', '/usr/local/bin')
+    flags = (['-I'] if sys.flags.isolated else []) + (['-B'] if sys.flags.dont_write_bytecode else [])
+    command = flags + [os.path.abspath(__file__)] + sys.argv[1:]
+    env = dict(os.environ, CURIOSITY_KIT_MEMORY_HEALTH_RELAUNCHED='1')
+    for name in ('python3.14', 'python3.13', 'python3.12', 'python3.11'):
+        for candidate in [shutil.which(name)] + [os.path.join(folder, name) for folder in folders]:
+            if not candidate or not os.access(candidate, os.X_OK):
+                continue
+            try:
+                if subprocess.call([candidate, '-I', '-c', 'import tomllib'], stdin=subprocess.DEVNULL,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15) == 0:
+                    os.execve(candidate, [candidate] + command, env)
+            except (OSError, subprocess.SubprocessError):
+                continue
+    sys.stderr.write('memory_health.py needs Python 3.11+, but this is Python ' + found
+                     + ' and no python3.11 to python3.14 was found on PATH or in '
+                     + ', '.join(folders) + '. Nothing was checked.\n')
+    sys.exit(2)
+
+
+if __name__ == '__main__':
+    _use_supported_python()
+
 import argparse
 from contextlib import closing
 import http.client
 import json
-import os
 from pathlib import Path
 import sqlite3
-import sys
 import tomllib
 
 TABLES = ('sdk_sessions', 'observations', 'user_prompts', 'session_summaries',

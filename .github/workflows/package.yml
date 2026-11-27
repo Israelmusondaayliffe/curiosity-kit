@@ -2,9 +2,9 @@ name: Package checks
 
 on:
   pull_request:
-    paths: ['skills/**', 'adapters/**', 'build/**', 'plugins/**', '.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json', '.github/workflows/package.yml']
+    paths: ['skills/**', 'adapters/**', 'build/**', 'downloads/**', 'plugins/**', '.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json', '.github/workflows/package.yml']
   push:
-    paths: ['skills/**', 'adapters/**', 'build/**', 'plugins/**', '.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json', '.github/workflows/package.yml']
+    paths: ['skills/**', 'adapters/**', 'build/**', 'downloads/**', 'plugins/**', '.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json', '.github/workflows/package.yml']
   workflow_dispatch:
 
 permissions:

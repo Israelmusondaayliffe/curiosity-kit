@@ -27,6 +27,8 @@ A helper validates what it measures. Parsing a receipt cannot establish that its
 7. Include negative activation, missing tools/resources, malformed inputs and permission stops where applicable. Observe dry-run side effects instead of trusting the label. A mocked external boundary remains unqualified for real execution.
 8. For context changes, compare affected sections and actual loaded context, routes, visible entries and selected methods. Rerun affected frozen behavior cases after installation or task-start context changes. Entry count is not token savings.
 9. Inspect current qualitative output separately. When independent review is required, use a fresh reviewer on the integrated candidate; otherwise identify the actual review method honestly.
+10. Before counting a test as evidence for a changed claim, open the cited assertion at the frozen candidate revision. Follow any helper it calls. Confirm the setup creates the required conditions, the action exercises the claimed behavior and the assertion checks the observable outcome. A test that builds the end state directly, or checks state after the step the claim concerns, does not prove the claim. When a citation is stale and a valid test exists, cite the valid test and record the correction.
+11. For a drafted deliverable, check each item of the user's request in turn, including privacy and preview conditions. Name each item as its own receipt check.
 
 ## Operational acceptance
 
@@ -42,7 +44,9 @@ An unattended routine that keeps state must fail closed on invalid state, write 
 
 ## Verdict and recovery
 
-Return one compact receipt (for a bounded run, in the shape of `assets/templates/verifier-receipt.json`, which `hectl run stop --as completed` checks): candidate identity, host/version, target-state change, unresolved count, each required check's action, expected and observed result, evidence and status; separate functional and qualitative results; and recovery state.
+Return one compact receipt (for a bounded run, in the shape of `assets/templates/verifier-receipt.json`, which `hectl run stop --as completed` checks): candidate identity, host/version, target-state change, unresolved count, each required check's action, expected and observed result, evidence and status; separate functional and qualitative results; and recovery state. Record a check that could not be observed as `unknown`, not `pass`.
+
+Open the verdict with the requested target and its outcome, then any required criterion still open. State a cause only when this evidence establishes it.
 
 A required missing, skipped, stale, stubbed, renamed or failed check prevents completion. Missing, blocked, stale, failed or below-threshold qualitative evidence also prevents completion. Explain the blocker without editing the artifact or weakening acceptance. Return findings for repair within existing authority, then verify the newly frozen revision.
 

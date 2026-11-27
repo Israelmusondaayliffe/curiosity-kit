@@ -8,6 +8,7 @@ records, not an authorization source or protection against a malicious operator.
 """
 import argparse
 import contextlib
+import copy
 import fcntl
 import hashlib
 import json
@@ -15,6 +16,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
+import subprocess
 import sys
 import tempfile
 
@@ -25,6 +27,10 @@ HEX = re.compile(r'^[0-9a-f]{64}$')
 CONTROLS = ('outcome', 'evidence', 'authority', 'stops', 'state', 'tool_contracts', 'recovery', 'cost', 'observability', 'verification')
 PEER_TERMINAL = {'verified', 'verified-with-dissent', 'failed', 'unverifiable', 'stopped'}
 IDENT = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$')
+ROLE_FILE = Path(__file__).resolve().parents[1] / 'references' / 'roles.md'
+ROLE_HEADINGS = {'worker': '## Worker', 'critic': '## Fresh critic'}
+RETURN_FIELDS = 'contract_sha256 task_id launch_id worker_id status artifacts reported_writes criteria commands evidence'
+REVIEW_FIELDS = 'contract_sha256 launch_id worker_id subject_sha256 verdict read_only reported_writes findings commands evidence'
 
 
 class Invalid(Exception):
@@ -43,6 +49,13 @@ def need(test, message, kind=Refused):
 def keys(obj, required):
     need(isinstance(obj, dict), 'expected an object', Invalid)
     need(set(obj) == set(required.split()), 'object fields must be: ' + required, Invalid)
+
+
+def fields(obj, required, optional):
+    # Later additions stay optional so manifests, states and receipts written before them still validate.
+    need(isinstance(obj, dict), 'expected an object', Invalid)
+    req, opt = set(required.split()), set(optional.split())
+    need(req <= set(obj) <= req | opt, 'object fields must be: %s (optional: %s)' % (required, optional), Invalid)
 
 
 def string(value, label):
@@ -123,20 +136,22 @@ def hash_file(path):
     return h.hexdigest()
 
 
-def file_ref(root, ref, evidence_dir=None):
+def file_ref(root, ref, evidence_dir=None, files=True):
+    # files=False checks only the reference's shape: a rehearsal names files a child has not written yet.
     keys(ref, 'path sha256')
     relative(ref['path'])
     need(isinstance(ref['sha256'], str) and bool(HEX.fullmatch(ref['sha256'])), 'bad sha256', Invalid)
     if evidence_dir:
         need(ref['path'].startswith(evidence_dir + '/'), 'evidence must be inside evidence_dir')
-    need(hash_file(safe(root, ref['path'], True)) == ref['sha256'], 'file hash drift: ' + ref['path'])
+    if files:
+        need(hash_file(safe(root, ref['path'], True)) == ref['sha256'], 'file hash drift: ' + ref['path'])
     return ref
 
 
-def refs(root, value, evidence_dir=None):
+def refs(root, value, evidence_dir=None, files=True):
     need(isinstance(value, list), 'file references must be an array', Invalid)
     for ref in value:
-        file_ref(root, ref, evidence_dir)
+        file_ref(root, ref, evidence_dir, files)
     paths = [ref['path'] for ref in value]
     need(len(paths) == len(set(paths)), 'duplicate artifact path', Invalid)
     return paths
@@ -177,8 +192,23 @@ def peer_gate(m):
         need(peer.get('status') in PEER_TERMINAL, 'declared Gauntlet peer is active or unknown: ' + rel)
 
 
+def check_transfers(value):
+    # Each entry is one approved bundle: who receives data, why, and which paths it may carry.
+    need(isinstance(value, list), 'transfers must be an array', Invalid)
+    seen = set()
+    for entry in value:
+        keys(entry, 'recipient purpose paths')
+        pair = (string(entry['recipient'], 'transfer recipient'), string(entry['purpose'], 'transfer purpose'))
+        strings(entry['paths'], 'transfer paths')
+        need(bool(entry['paths']), 'transfer paths must not be empty', Invalid)
+        for path in entry['paths']:
+            relative(path)
+        need(pair not in seen, 'duplicate transfer recipient and purpose', Invalid)
+        seen.add(pair)
+
+
 def validate_manifest(m, state_path, manifest_path=None):
-    keys(m, 'version owner mode run_id workspace parent_id plan inputs evidence_dir integration_outputs integration_criteria integration_checks tasks budget peer_controllers activation_request peer_active gauntlet_requested peer_state_paths')
+    fields(m, 'version owner mode run_id workspace parent_id plan inputs evidence_dir integration_outputs integration_criteria integration_checks tasks budget peer_controllers activation_request peer_active gauntlet_requested peer_state_paths', 'transfers')
     need(type(m['version']) is int and m['version'] == VERSION, 'unsupported manifest version', Invalid)
     need(m['owner'] == 'agent-ops' and m['mode'] == 'advisor', 'unsupported owner or mode', Invalid)
     identifier(m['run_id'], 'run_id')
@@ -202,6 +232,7 @@ def validate_manifest(m, state_path, manifest_path=None):
     need(type(m['budget']['launches']) is int and m['budget']['launches'] > 0, 'launch budget must be positive', Invalid)
     need(type(m['budget']['concurrency']) is int and m['budget']['concurrency'] > 0, 'concurrency budget must be positive', Invalid)
     need(type(m['budget']['repairs']) is int and m['budget']['repairs'] >= 0, 'repair budget must be nonnegative', Invalid)
+    check_transfers(m.get('transfers', []))
     need(m['peer_controllers'] == [], 'another controller is selected')
     need(isinstance(m['tasks'], list) and bool(m['tasks']), 'tasks must be a nonempty array', Invalid)
     tasks = {}
@@ -324,6 +355,10 @@ def load(path, check_drift=True):
         need(manifest_path == manifest_path.resolve() and manifest_path.is_file(), 'manifest path changed or is a symlink')
         need(hash_file(manifest_path) == s['manifest_sha256'], 'manifest bytes changed')
         for launch in s['launches']:
+            # Launches recorded before handoff checks existed carry no handoff and stay valid.
+            for field in ('assignment', 'return_example', 'packet'):
+                if (launch.get('handoff') or {}).get(field):
+                    file_ref(root, launch['handoff'][field], s['manifest']['evidence_dir'])
             if launch['observation']:
                 file_ref(root, launch['observation']['evidence'], s['manifest']['evidence_dir'])
                 if 'continuation_evidence' in launch['observation']:
@@ -343,7 +378,7 @@ def load(path, check_drift=True):
     return s
 
 
-def commands(s, value, successful=True):
+def commands(s, value, successful=True, files=True):
     need(isinstance(value, list), 'commands must be an array', Invalid)
     for command in value:
         keys(command, 'argv exit_code evidence')
@@ -352,16 +387,18 @@ def commands(s, value, successful=True):
             string(arg, 'argv entry')
         need(type(command['exit_code']) is int, 'exit_code must be integer', Invalid)
         need(not successful or command['exit_code'] == 0, 'successful receipt contains a failed command')
-        file_ref(Path(s['manifest']['workspace']), command['evidence'], s['manifest']['evidence_dir'])
+        file_ref(Path(s['manifest']['workspace']), command['evidence'], s['manifest']['evidence_dir'], files)
 
 
-def verify_result_files(s, result, current_artifacts=True):
+def verify_result_files(s, result, current_artifacts=True, files=True):
     root = Path(s['manifest']['workspace'])
-    file_ref(root, result['evidence'], s['manifest']['evidence_dir'])
+    file_ref(root, result['evidence'], s['manifest']['evidence_dir'], files)
     successful_result = result.get('status', 'success') == 'success' and result.get('verdict') != 'rejected'
-    commands(s, result.get('commands', []), successful_result)
+    commands(s, result.get('commands', []), successful_result, files)
     if 'criteria' in result:
-        criteria(s, result['criteria'], successful_result)
+        criteria(s, result['criteria'], successful_result, files)
+    if not files:
+        return
     if current_artifacts and 'artifacts' in result:
         refs(root, result['artifacts'])
     if current_artifacts and 'integrated_artifacts' in result:
@@ -385,7 +422,7 @@ def coverage(data, names, checks):
          'return commands do not exactly cover approved checks')
 
 
-def criteria(s, value, successful_status=True):
+def criteria(s, value, successful_status=True, files=True):
     need(isinstance(value, list) and bool(value), 'criteria must be a nonempty array', Invalid)
     names = []
     for criterion in value:
@@ -393,7 +430,7 @@ def criteria(s, value, successful_status=True):
         names.append(string(criterion['name'], 'criterion name'))
         need(criterion['status'] in ('pass', 'fail'), 'invalid criterion status', Invalid)
         need(not successful_status or criterion['status'] == 'pass', 'successful return contains a failed criterion')
-        file_ref(Path(s['manifest']['workspace']), criterion['evidence'], s['manifest']['evidence_dir'])
+        file_ref(Path(s['manifest']['workspace']), criterion['evidence'], s['manifest']['evidence_dir'], files)
     need(len(names) == len(set(names)), 'duplicate criterion', Invalid)
 
 
@@ -463,11 +500,283 @@ def check_owner(s, path):
     need(owner.is_file() and read_json(owner) == owner_value(s, path), 'workspace has no matching active owner')
 
 
+def launch_cost(launch):
+    # A launch costs itself plus its children: the reserved count until a return reports the actual
+    # count, then the actual count, so an overrun stays counted. Legacy records reserve none.
+    actual = launch.get('descendant_launches')
+    children = actual if launch['result'] is not None and actual is not None else launch.get('reserved_descendants', 0)
+    return 1 + children
+
+
+def launches_used(s):
+    return sum(launch_cost(l) for l in s['launches'])
+
+
+def needed_tasks(s):
+    # Required tasks and every task they transitively depend on, optional or not.
+    tasks = task_map(s)
+    closure, stack = set(), [t for t in tasks if tasks[t]['required']]
+    while stack:
+        task_id = stack.pop()
+        if task_id not in closure:
+            closure.add(task_id)
+            stack.extend(tasks[task_id]['depends_on'])
+    return closure
+
+
+def launch_balance(s):
+    """Launches left against the minimum the approved scope still needs: one per required task or
+    prerequisite without an accepted or running result, plus one fresh critic until a review accepts."""
+    needed = 0
+    for task_id in needed_tasks(s):
+        last = latest(s, task_id)
+        if last is None or (last['result'] and last['result']['status'] != 'success'):
+            needed += 1
+    reviews = current_reviews(s)
+    critic_running = any(l['role'] == 'critic' and l['result'] is None for l in s['launches'])
+    if not (reviews and reviews[-1]['verdict'] == 'accepted') and not critic_running:
+        needed += 1
+    remaining = s['manifest']['budget']['launches'] - launches_used(s)
+    return {'remaining': remaining, 'needed': needed, 'deliverable': remaining >= needed}
+
+
+def descendants(data, field='descendant_launches'):
+    if field in data:
+        count = data[field]
+        need(type(count) is int and count >= 0, field + ' must be a nonnegative integer', Invalid)
+    return data.get(field, 0)
+
+
+def within_cap(s, path):
+    # Recorded after a return reports its children: the overrun stays on record and nothing more is accepted.
+    used, cap = launches_used(s), s['manifest']['budget']['launches']
+    if used > cap:
+        terminate(s, path, 'budget-exhausted', 'reported child sessions raise launch usage to %d of %d; '
+                  'no result is accepted over the cap' % (used, cap))
+
+
+def packet_unchanged(s, launch):
+    # Every member of the critic's frozen packet, cited or not, must still have its frozen bytes.
+    packet = launch.get('packet')
+    if not packet:
+        return
+    root = Path(s['manifest']['workspace'])
+    changed = []
+    for rel, value in sorted(packet['files'].items()):
+        target = safe(root, rel)
+        if not target.is_file() or hash_file(target) != value:
+            changed.append(rel)
+    need(not changed, 'review packet members changed since the critic launch: ' + ', '.join(changed))
+
+
+def role_brief(role):
+    try:
+        text = ROLE_FILE.read_text(encoding='utf-8')
+    except OSError as exc:
+        raise Refused('role briefs unavailable: ' + str(exc))
+    need(ROLE_HEADINGS[role] + '\n' in text, 'role brief missing from references/roles.md: ' + role)
+    return ' '.join(text.split(ROLE_HEADINGS[role] + '\n', 1)[1].split('\n## ', 1)[0].split())
+
+
+def git(root, *args, stdin=b''):
+    # Read-only Git queries returning bytes; optional locks and fsmonitor stay off so the index is not rewritten.
+    # None means Git is not installed, which the packet check treats like a folder outside Git.
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS='0', GIT_LITERAL_PATHSPECS='1')
+    try:
+        return subprocess.run(['git', '-c', 'core.fsmonitor=false', '-C', str(root), *args],
+                              input=stdin, capture_output=True, env=env, timeout=300)
+    except FileNotFoundError:
+        return None
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise Refused('cannot run git: ' + str(exc))
+
+
+def packet_check(s, ref):
+    """The critic's frozen packet: a manifest of every member with its hash. Its revision is derived
+    from Git: HEAD when every member is committed unchanged there, otherwise null. The stated
+    revision must match, so the reviewer is never told a revision the bytes do not match."""
+    m = s['manifest']
+    root = Path(m['workspace'])
+    file_ref(root, ref, m['evidence_dir'])
+    packet = read_json(safe(root, ref['path'], True))
+    keys(packet, 'revision files')
+    need(packet['revision'] is None or isinstance(packet['revision'], str), 'packet revision must be text or null', Invalid)
+    paths = refs(root, packet['files'])
+    required = [m['plan']['path']] + [i['path'] for i in m['inputs']] + m['integration_outputs']
+    missing = [p for p in required if p not in paths]
+    need(not missing, 'packet manifest is missing required members: ' + ', '.join(missing))
+    derived, why = None, 'the workspace is not in a Git work tree'
+    probe = git(root, 'rev-parse', '--is-inside-work-tree', '--show-prefix')
+    if probe is not None and probe.returncode == 0 and probe.stdout.split(b'\n')[0] == b'true':
+        prefix = probe.stdout.split(b'\n')[1].decode()
+        head = git(root, 'rev-parse', '--verify', '-q', 'HEAD')
+        why = 'Git has no HEAD commit'
+        if head.returncode == 0 and head.stdout.strip():
+            revision = head.stdout.strip().decode()
+            # Compare the bytes on disk with the blobs at HEAD directly; index flags such as
+            # assume-unchanged cannot hide a difference.
+            digests = {f['path']: f['sha256'] for f in packet['files']}
+            query = [p for p in paths if '\n' not in p]
+            batch = git(root, 'cat-file', '--batch', stdin=''.join('%s:%s%s\n' % (revision, prefix, p) for p in query).encode())
+            need(batch.returncode == 0, 'cannot read Git blobs for packet members')
+            out, pos, differ = batch.stdout, 0, [p for p in paths if '\n' in p]
+            for rel in query:
+                end = out.index(b'\n', pos)
+                header, pos = out[pos:end].split(), end + 1
+                if len(header) == 3 and header[1] == b'blob':
+                    blob = out[pos:pos + int(header[2])]
+                    pos += int(header[2]) + 1
+                    if hashlib.sha256(blob).hexdigest() == digests[rel]:
+                        continue
+                differ.append(rel)
+            derived = None if differ else revision
+            why = 'members differ from Git HEAD %s: %s' % (revision, ', '.join(sorted(differ))) if differ else 'every member is committed unchanged at HEAD'
+    need(packet['revision'] == derived, 'packet revision %s does not match the Git-derived revision %s (%s)' % (packet['revision'], derived, why))
+    return {'revision': derived, 'files': {f['path']: f['sha256'] for f in packet['files']}}
+
+
+def transfer_check(s, recipient, purpose, delivered):
+    entry = next((t for t in s['manifest'].get('transfers', []) if t['recipient'] == recipient and t['purpose'] == purpose), None)
+    need(entry is not None, 'no approved transfer to %s for %s; ask for recipient, purpose and data together' % (recipient, purpose))
+    uncovered = sorted({p for p in delivered if not any(p == a or p.startswith(a + '/') for a in entry['paths'])})
+    need(not uncovered, 'transfer to %s for %s needs new approval for: %s' % (recipient, purpose, ', '.join(uncovered)))
+
+
+def handoff_check(s, data):
+    """Check the exact assignment the parent will deliver, the data it carries and a representative
+    return before a launch is reserved. Delivery itself happens in the host and is not observed here."""
+    m = s['manifest']
+    root = Path(m['workspace'])
+    h = data['handoff']
+    fields(h, 'assignment', 'return_example recipient purpose packet')
+    file_ref(root, h['assignment'], m['evidence_dir'])
+    text = ' '.join(safe(root, h['assignment']['path'], True).read_text(encoding='utf-8', errors='replace').split())
+    terms = {'run_id': m['run_id'], 'launch_id': data['launch_id'], 'contract_sha256': s['contract_sha256']}
+    reads = {m['plan']['path']: m['plan']['sha256'], **{i['path']: i['sha256'] for i in m['inputs']}}
+    packet = None
+    if data['role'] == 'worker':
+        need(h.get('packet') is None, 'a worker handoff takes no review packet', Invalid)
+        task = task_map(s)[data['task_id']]
+        for dep in task['depends_on']:
+            reads.update({a['path']: a['sha256'] for a in latest(s, dep)['result']['artifacts']})
+        reads = {p: reads[p] for p in task['reads']}
+        terms['task_id'] = task['id']
+        names, scope = task['criteria'], task['outputs']
+        cycle = s['repair_cycles'][-1] if s['repair_cycles'] else None
+        if cycle and task['id'] in cycle['affected_task_ids'] and cycle['request'].get('owner'):
+            terms['designated repair owner'] = cycle['request']['owner']
+        delivered = [h['assignment']['path']] + list(reads)
+    else:
+        # The review return feeds finalize, so its format is rehearsed before the critic is paid for.
+        need(h.get('packet') is not None and h.get('return_example') is not None,
+             'a critic handoff needs a frozen review packet and a representative return', Invalid)
+        packet = packet_check(s, h['packet'])
+        terms['subject_sha256'] = subject(s)
+        if packet['revision']:
+            terms['packet revision'] = packet['revision']
+        reads[h['packet']['path']] = h['packet']['sha256']
+        names, scope = m['integration_criteria'], []
+        delivered = [h['assignment']['path'], h['packet']['path']] + list(packet['files'])
+    terms.update({'criterion ' + n: n for n in names})
+    terms.update({'output ' + p: p for p in scope})
+    for path, value in reads.items():
+        terms['read ' + path] = path
+        terms['sha256 of ' + path] = value
+    need(role_brief(data['role']) in text, 'assignment omits the %s role brief from references/roles.md' % data['role'])
+    missing = sorted(label for label, value in terms.items() if ' '.join(value.split()) not in text)
+    need(not missing, 'assignment omits required items: ' + '; '.join(missing))
+    # A child on the parent's own host needs no transfer entry; another recipient needs an approved bundle.
+    need(('recipient' in h) == ('purpose' in h), 'recipient and purpose are declared together', Invalid)
+    if 'recipient' in h:
+        transfer_check(s, string(h['recipient'], 'recipient'), string(h['purpose'], 'purpose'), delivered)
+    if h.get('return_example') is not None:
+        file_ref(root, h['return_example'], m['evidence_dir'])
+        rehearsal = {'launch_id': data['launch_id'], 'role': data['role'], 'task_id': data['task_id'],
+                     'read_only': data['read_only'], 'packet': packet}
+        example = read_json(safe(root, h['return_example']['path'], True))
+        (worker_return if data['role'] == 'worker' else review_return)(s, example, rehearsal, rehearsal=True)
+    return packet
+
+
+def worker_return(s, data, launch, rehearsal=False):
+    """The complete receipt validator. A rehearsal runs it on a representative return before dispatch,
+    when artifacts and evidence do not exist yet; it still enforces every field and binding."""
+    fields(data, RETURN_FIELDS, 'descendant_launches')
+    bound(s, data)
+    need(launch['role'] == 'worker' and launch['task_id'] == data['task_id'] and launch['launch_id'] == data['launch_id'],
+         'return task/launch mismatch')
+    string(data['worker_id'], 'worker_id')
+    descendants(data)
+    if not rehearsal:
+        need(launch['observation'] and launch['observation']['worker_id'] == data['worker_id'], 'return does not match observed child')
+        need(launch['result'] is None, 'duplicate return refused')
+    need(data['status'] in ('success', 'failed'), 'unknown return status', Invalid)
+    task = task_map(s)[data['task_id']]
+    strings(data['reported_writes'], 'reported_writes')
+    paths = refs(Path(s['manifest']['workspace']), data['artifacts'], files=not rehearsal)
+    need(set(data['reported_writes']) <= set(task['outputs']), 'reported writes outside task scope')
+    need(set(paths) <= set(task['outputs']), 'artifact outside task scope')
+    if data['status'] == 'success':
+        need(set(paths) == set(task['outputs']), 'successful return must bind every task output')
+        need(set(data['reported_writes']) == set(task['outputs']), 'successful return must report exact task writes')
+    verify_result_files(s, data, files=not rehearsal)
+    coverage(data, task['criteria'], task['checks'])
+
+
+def review_return(s, data, launch, rehearsal=False):
+    """The review receipt validator, also run on a representative return before a critic launch."""
+    fields(data, REVIEW_FIELDS, 'citations descendant_launches')
+    bound(s, data)
+    need(launch['role'] == 'critic' and launch['read_only'] and launch['launch_id'] == data['launch_id'], 'review must use critic reservation')
+    string(data['worker_id'], 'worker_id')
+    descendants(data)
+    if not rehearsal:
+        need(launch['observation'] and launch['observation']['worker_id'] == data['worker_id'], 'review child mismatch')
+        need(launch['result'] is None, 'duplicate review refused')
+        need(data['subject_sha256'] == launch['subject_sha256'], 'stale review subject')
+        packet_unchanged(s, launch)
+    need(all_done(s), 'review cannot accept incomplete/failed work')
+    need(data['subject_sha256'] == subject(s), 'stale review subject')
+    need(data['read_only'] is True and data['reported_writes'] == [], 'critic must report read-only work')
+    need(data['verdict'] in ('accepted', 'rejected'), 'unknown review verdict', Invalid)
+    strings(data['findings'], 'findings')
+    need(data['verdict'] != 'accepted' or data['findings'] == [], 'accepted review has unresolved findings')
+    citations(s, data.get('citations', []), launch.get('packet'))
+    verify_result_files(s, data, files=not rehearsal)
+    if data['verdict'] == 'accepted':
+        need(sorted(canonical(c['argv']) for c in data['commands']) == sorted(canonical(a) for a in s['manifest']['integration_checks']),
+             'accepted review must exactly cover approved integration checks')
+
+
+def citations(s, value, packet):
+    """A test citation names the assertion in the frozen packet and what it shows. The CLI confirms the
+    cited lines exist in the frozen bytes and contain the stated outcome. Whether the setup creates the
+    conditions and the action exercises the claim stays the reviewer's judgement."""
+    need(isinstance(value, list), 'citations must be an array', Invalid)
+    root = Path(s['manifest']['workspace'])
+    for cite in value:
+        keys(cite, 'claim path lines setup action outcome')
+        for field in ('claim', 'setup', 'action', 'outcome'):
+            string(cite[field], 'citation ' + field)
+        relative(cite['path'])
+        lines = cite['lines']
+        need(isinstance(lines, list) and len(lines) == 2 and all(type(n) is int for n in lines)
+             and 1 <= lines[0] <= lines[1], 'citation lines must be [first, last]', Invalid)
+        need(bool(packet) and cite['path'] in packet['files'], 'citation is not a frozen packet member: ' + cite['path'])
+        target = safe(root, cite['path'], True)
+        need(hash_file(target) == packet['files'][cite['path']], 'cited file changed since the packet froze: ' + cite['path'])
+        text = target.read_text(encoding='utf-8', errors='replace').splitlines()
+        where = '%s:%d-%d' % (cite['path'], lines[0], lines[1])
+        need(lines[1] <= len(text), 'citation %s is past the end of the file' % where)
+        need(cite['outcome'] in '\n'.join(text[lines[0] - 1:lines[1]]),
+             'cited lines %s do not contain the stated outcome %r; cite the assertion that checks it' % (where, cite['outcome']))
+
+
 def response(s):
     tasks = task_map(s)
     return {'run_id': s['manifest']['run_id'], 'contract_sha256': s['contract_sha256'],
             'active': s['activation'] is not None and s['terminal'] is None,
-            'launches_used': len(s['launches']),
+            'launches_used': launches_used(s), 'launch_balance': launch_balance(s),
             'repairs_used': repairs_used(s), 'repair_cycles': s['repair_cycles'],
             'ready_tasks': [t['id'] for t in tasks.values() if ready(s, t) and latest(s, t['id']) is None],
             'subject_sha256': subject(s), 'review_sha256': digest(current_reviews(s)[-1]) if current_reviews(s) else None,
@@ -512,8 +821,9 @@ def mutate(command, path, data, contract_sha=None):
             release_if_closed(s, path)
             return response(s)
         if command == 'settle':
-            keys(data, 'contract_sha256 launch_id worker_id status evidence')
+            fields(data, 'contract_sha256 launch_id worker_id status evidence', 'descendant_launches')
             bound(s, data)
+            descendants(data)
             need(s['terminal'] is not None and s['terminal']['status'] != 'complete', 'settle is only for stopped dispatch')
             launch = find_launch(s, data['launch_id'])
             file_ref(root, data['evidence'], s['manifest']['evidence_dir'])
@@ -526,6 +836,7 @@ def mutate(command, path, data, contract_sha=None):
                 need(launch['result'] == data, 'launch already has another terminal receipt')
                 return response(s)
             launch['result'] = data
+            launch['descendant_launches'] = descendants(data)
             s['terminal']['outstanding'] = outstanding(s)
             save(path, s)
             release_if_closed(s, path)
@@ -555,8 +866,10 @@ def mutate(command, path, data, contract_sha=None):
             active(s)
         check_owner(s, path)
         if command == 'launch':
-            keys(data, 'contract_sha256 launch_id role task_id read_only requested_identity runtime_available')
+            fields(data, 'contract_sha256 launch_id role task_id read_only requested_identity runtime_available',
+                   'handoff reserved_descendants')
             bound(s, data)
+            reserve = descendants(data, 'reserved_descendants')
             identifier(data['launch_id'], 'launch_id')
             keys(data['requested_identity'], 'model reasoning_effort')
             for v in data['requested_identity'].values():
@@ -568,9 +881,16 @@ def mutate(command, path, data, contract_sha=None):
             need(type(data['read_only']) is bool, 'read_only must be boolean', Invalid)
             existing = next((l for l in s['launches'] if l['launch_id'] == data['launch_id']), None)
             if existing:
-                need(all(existing[k] == data[k] for k in data if k != 'contract_sha256'), 'launch_id reused with different scope')
+                # A replay must repeat the recorded request exactly. A reservation recorded before
+                # handoffs existed replays only the literal request that made it, without a handoff.
+                asked = {k: v for k, v in data.items() if k != 'contract_sha256'}
+                if 'handoff' in asked:
+                    asked.setdefault('reserved_descendants', 0)
+                recorded = {k: existing[k] for k in list(asked) + ['handoff', 'reserved_descendants'] if k in existing}
+                need(asked == recorded, 'launch_id reused with different scope')
                 return response(s)
-            if len(s['launches']) >= s['manifest']['budget']['launches']:
+            need('handoff' in data, 'a new launch needs a handoff', Invalid)
+            if launches_used(s) + 1 + reserve > s['manifest']['budget']['launches']:
                 terminate(s, path, 'budget-exhausted', 'launch budget exhausted')
             if sum(l['result'] is None for l in s['launches']) >= s['manifest']['budget']['concurrency']:
                 terminate(s, path, 'budget-exhausted', 'concurrency budget exhausted')
@@ -583,16 +903,29 @@ def mutate(command, path, data, contract_sha=None):
                 need(previous is None or (previous['result'] and previous['result']['status'] == 'failed'), 'task already running or successful')
                 need(ready(s, task), 'dependencies are not complete')
                 repair = previous is not None
+                on_path = task['id'] in needed_tasks(s)
             else:
                 need(data['task_id'] is None and data['read_only'] is True, 'critic must be read-only with null task_id')
                 need(all_done(s) and s['integration'] is not None, 'critic requires successful returns and parent integration')
                 need(all(l['result'] is not None for l in s['launches']), 'a launch is still outstanding')
                 repair = bool(current_reviews(s))
+                on_path = True
             if repair and repairs_used(s) >= s['manifest']['budget']['repairs']:
                 terminate(s, path, 'budget-exhausted', 'repair budget exhausted')
-            s['launches'].append({k: data[k] for k in ('launch_id', 'role', 'task_id', 'read_only', 'requested_identity', 'runtime_available')} |
-                                {'repair': repair, 'subject_sha256': subject(s) if data['role'] == 'critic' else None,
-                                 'observation': None, 'result': None})
+            # Spend only while the approved scope stays fundable; optional work may not eat the reserve.
+            # Children this launch may start are reserved now, before dispatch.
+            balance = launch_balance(s)
+            left = balance['remaining'] - reserve - (0 if on_path else 1)
+            if left < balance['needed']:
+                terminate(s, path, 'budget-exhausted', (
+                    '%d launches remain but the approved scope still needs at least %d' % (left, balance['needed'])
+                    if on_path else 'optional work would leave %d launches for at least %d still required' % (left, balance['needed']))
+                    + '; the original scope is not deliverable within this contract')
+            packet = handoff_check(s, data)
+            s['launches'].append({k: data[k] for k in ('launch_id', 'role', 'task_id', 'read_only', 'requested_identity', 'runtime_available', 'handoff')} |
+                                {'reserved_descendants': reserve, 'repair': repair,
+                                 'subject_sha256': subject(s) if data['role'] == 'critic' else None,
+                                 'packet': packet, 'observation': None, 'result': None})
         elif command == 'observe':
             # continuation_evidence is optional: present only when a failed child is continued under its own ID.
             keys({k: v for k, v in data.items() if k != 'continuation_evidence'}, 'contract_sha256 launch_id worker_id host observed_identity evidence')
@@ -635,26 +968,15 @@ def mutate(command, path, data, contract_sha=None):
             if recovering_observation:
                 s['terminal']['outstanding'] = outstanding(s)
         elif command == 'complete':
-            keys(data, 'contract_sha256 task_id launch_id worker_id status artifacts reported_writes criteria commands evidence')
+            fields(data, RETURN_FIELDS, 'descendant_launches')
             bound(s, data)
             launch = find_launch(s, data['launch_id'])
-            need(launch['role'] == 'worker' and launch['task_id'] == data['task_id'], 'return task/launch mismatch')
-            need(launch['observation'] and launch['observation']['worker_id'] == data['worker_id'], 'return does not match observed child')
-            need(launch['result'] is None, 'duplicate return refused')
-            need(data['status'] in ('success', 'failed'), 'unknown return status', Invalid)
-            task = task_map(s)[data['task_id']]
-            strings(data['reported_writes'], 'reported_writes')
-            paths = refs(root, data['artifacts'])
-            need(set(data['reported_writes']) <= set(task['outputs']), 'reported writes outside task scope')
-            need(set(paths) <= set(task['outputs']), 'artifact outside task scope')
-            if data['status'] == 'success':
-                need(set(paths) == set(task['outputs']), 'successful return must bind every task output')
-                need(set(data['reported_writes']) == set(task['outputs']), 'successful return must report exact task writes')
-            verify_result_files(s, data)
-            coverage(data, task['criteria'], task['checks'])
+            worker_return(s, data, launch)
             launch['result'] = data
+            launch['descendant_launches'] = descendants(data)
+            within_cap(s, path)
         elif command == 'repair':
-            keys(data, 'contract_sha256 repair_id review_sha256 task_ids reason evidence')
+            fields(data, 'contract_sha256 repair_id review_sha256 task_ids reason evidence', 'owner')
             bound(s, data)
             identifier(data['repair_id'], 'repair_id')
             strings(data['task_ids'], 'task_ids')
@@ -664,6 +986,12 @@ def mutate(command, path, data, contract_sha=None):
             if existing:
                 need(existing['request'] == data, 'repair_id reused with different scope')
                 return response(s)
+            # Task output repairs go to the designated writer; an integration-only repair is parent work.
+            if data['task_ids']:
+                need(data.get('owner') not in (None, s['manifest']['parent_id']) and bool(string(data['owner'], 'owner')),
+                     'a task repair names its designated writer as owner, not the parent')
+            else:
+                need(data.get('owner', s['manifest']['parent_id']) == s['manifest']['parent_id'], 'an integration-only repair is owned by the parent')
             need(all(l['result'] is not None for l in s['launches']), 'repair cannot start with outstanding children')
             reviews = current_reviews(s)
             need(bool(reviews) and reviews[-1]['verdict'] == 'rejected', 'repair requires the current fresh critic rejection')
@@ -681,9 +1009,19 @@ def mutate(command, path, data, contract_sha=None):
                     break
                 affected = expanded
             stale = [l['launch_id'] for l in s['launches'] if l['task_id'] in affected and l['launch_id'] not in invalidated(s)]
-            s['repair_cycles'].append({'request': data, 'affected_task_ids': sorted(affected),
-                                      'invalidated_launch_ids': stale, 'archived_integration': s['integration'],
-                                      'reviews_before': len(s['reviews'])})
+            # Unaffected accepted results carry forward; only changed cases are relaunched.
+            carried = [l['launch_id'] for l in s['launches'] if l['role'] == 'worker' and successful(l)
+                       and l['launch_id'] not in invalidated(s) and l['launch_id'] not in stale]
+            cycle = {'request': data, 'affected_task_ids': sorted(affected), 'invalidated_launch_ids': stale,
+                     'carried_launch_ids': carried, 'archived_integration': s['integration'], 'reviews_before': len(s['reviews'])}
+            trial = copy.deepcopy(s)
+            trial['repair_cycles'].append(cycle)
+            trial['integration'] = None
+            balance = launch_balance(trial)
+            if not balance['deliverable']:
+                terminate(s, path, 'budget-exhausted', '%d launches remain but this repair still needs at least %d; '
+                          'the original scope is not deliverable within this contract' % (balance['remaining'], balance['needed']))
+            s['repair_cycles'].append(cycle)
             s['integration'] = None
         elif command == 'integrate':
             keys(data, 'contract_sha256 parent_id integrated_artifacts reported_writes criteria commands evidence')
@@ -702,24 +1040,14 @@ def mutate(command, path, data, contract_sha=None):
                 return response(s)
             s['integration'] = data
         elif command == 'review':
-            keys(data, 'contract_sha256 launch_id worker_id subject_sha256 verdict read_only reported_writes findings commands evidence')
+            fields(data, REVIEW_FIELDS, 'citations descendant_launches')
             bound(s, data)
             launch = find_launch(s, data['launch_id'])
-            need(launch['role'] == 'critic' and launch['read_only'], 'review must use critic reservation')
-            need(launch['observation'] and launch['observation']['worker_id'] == data['worker_id'], 'review child mismatch')
-            need(launch['result'] is None, 'duplicate review refused')
-            need(all_done(s), 'review cannot accept incomplete/failed work')
-            need(data['subject_sha256'] == launch['subject_sha256'] == subject(s), 'stale review subject')
-            need(data['read_only'] is True and data['reported_writes'] == [], 'critic must report read-only work')
-            need(data['verdict'] in ('accepted', 'rejected'), 'unknown review verdict', Invalid)
-            strings(data['findings'], 'findings')
-            need(data['verdict'] != 'accepted' or data['findings'] == [], 'accepted review has unresolved findings')
-            verify_result_files(s, data)
-            if data['verdict'] == 'accepted':
-                need(sorted(canonical(c['argv']) for c in data['commands']) == sorted(canonical(a) for a in s['manifest']['integration_checks']),
-                     'accepted review must exactly cover approved integration checks')
+            review_return(s, data, launch)
             launch['result'] = {'status': 'success', 'verdict': data['verdict'], 'evidence': data['evidence'], 'commands': data['commands']}
+            launch['descendant_launches'] = descendants(data)
             s['reviews'].append(data)
+            within_cap(s, path)
         elif command == 'finalize':
             keys(data, 'contract_sha256 parent_id subject_sha256 review_sha256')
             bound(s, data)
@@ -732,6 +1060,9 @@ def mutate(command, path, data, contract_sha=None):
             need(data['review_sha256'] == digest(review), 'integration references another review')
             need(s['integration'] is not None, 'parent integration missing')
             verify_result_files(s, s['integration'])
+            packet_unchanged(s, find_launch(s, review['launch_id']))
+            need(launches_used(s) <= s['manifest']['budget']['launches'], 'launch usage %d exceeds the cap %d; the run cannot finalize' % (
+                launches_used(s), s['manifest']['budget']['launches']))
             s['terminal'] = {'status': 'complete', 'integration': s['integration']}
         else:
             raise Invalid('unknown command')

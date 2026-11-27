@@ -72,9 +72,11 @@ Audit and evaluation do not promote source. They may write requested evidence on
 
 Apply through [approvals](references/approvals.md), [plan](playbooks/plan.md) and [build](playbooks/build.md). Bind reviewed candidate evidence and actual approval to the exact operations and current source/payload. Recheck before writing. A changed source, candidate or scope stops the affected mutation. Never promote an entire staged directory over a repository or bypass a failed promotion gate through a weaker route. Preserve `.git`, unrelated files, modes, backups and later user edits.
 
-Installing code, trusting hooks, authenticating, changing security settings, scheduling, deleting user work and public sharing have their own applicable permissions. Delegation and a passing test cannot supply them. Existing approval may be reused within its exact scope; ask when a material boundary changes.
+Installing code, trusting hooks, authenticating, changing security settings, scheduling, deleting user work and public sharing have their own applicable permissions. Delegation and a passing test cannot supply them. Existing approval may be reused within its exact scope; ask when a material boundary changes. Before external work, ask about every foreseeable recipient, data set and purpose in one request, as [approvals](references/approvals.md) describes.
 
 ## Finish with the right claim
+
+Open the reply with the exact target the user asked about and its recorded outcome. Then name any required criterion still open. For a bounded run, `hectl run status` or `run stop` returns this opening as `closeout`. Never call a failed, blocked or exhausted run finished. Give a cause only when recorded evidence establishes it, such as a check the verifier receipt shows failing. Report other gains, like totals outside the request, after that. Before returning a draft or other deliverable, compare it with every item in the user's request, including privacy and preview conditions. A run records those items with `--requirement`.
 
 Return the requested artifact or state, inspected evidence and exact remaining requirements. Separate static checks, ordinary cloud exercise, native execution, human review and installed proof. Keep failures, invalid/interrupted calls, assistance and unknown usage visible. A known required failure or untested essential method blocks acceptance; optional unsupported formats receive explicit limits rather than invented parity.
 

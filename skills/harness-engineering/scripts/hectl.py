@@ -270,7 +270,10 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--max-steps", type=int, required=True)
     q.add_argument("--max-launches", type=int, default=0)
     q.add_argument("--unresolved", type=int, help="defaults to the plan's outcome.unresolved_before")
-    q.set_defaults(func=lambda a: emit(runstate.init(Path(a.state), a.run_id, a.objective, Path(a.plan), a.max_steps, a.max_launches, a.unresolved)) or 0)
+    q.add_argument("--requirement", action="append", default=[], help="one item of the user's full request, "
+                   "including privacy and preview conditions; repeat for each. Completion needs a passing receipt check named exactly so")
+    q.set_defaults(func=lambda a: emit(runstate.init(Path(a.state), a.run_id, a.objective, Path(a.plan), a.max_steps, a.max_launches, a.unresolved,
+                                                     a.requirement)) or 0)
     q = rsub.add_parser("step")
     q.add_argument("--state", required=True)
     q.add_argument("--action", required=True)
@@ -284,7 +287,7 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--state", required=True)
     q.add_argument("--as", dest="new_state", required=True)
     q.add_argument("--reason", required=True)
-    q.add_argument("--verifier-receipt")
+    q.add_argument("--verifier-receipt", help="required for completed; on any other stop it records what did not pass")
     q.set_defaults(func=lambda a: emit(runstate.stop(Path(a.state), a.new_state, a.reason, Path(a.verifier_receipt) if a.verifier_receipt else None)) or 0)
     q = rsub.add_parser("status")
     q.add_argument("--state", required=True)
