@@ -163,7 +163,7 @@ The source edition was qualified on local Codex and Claude Default Cloud, with l
 - Claude Default Cloud evidence covers session-only loading with `--plugin-dir` and an actual SessionStart. Persistent Cloud installation remains unverified.
 - Codex Cloud installation and execution remain unverified. The attempted environment was offline and had a read-only installation profile.
 - Cloud use requires the host CLI, repository access and an installation location that the environment allows. A local install doesn't establish Cloud loading.
-- Codex discovered `sessionStart` and `preCompact` hooks as untrusted. Review and approve them through Codex's normal hook controls before expecting execution. Fresh combined Codex hook execution remains unrun; earlier unchanged LoopKit evidence is documented separately.
+- Codex discovered `sessionStart` and `preCompact` hooks as untrusted. Review and approve them through Codex's normal hook controls before expecting execution. With both hooks trusted, a bounded local run of this package executed SessionStart and PreCompact; see [readiness](READINESS.md). Shared and cloud hook execution remain unverified.
 
 These checks support the recorded release scope. They don't establish that every workflow, provider, desktop interaction or production setup has been tested.
 
