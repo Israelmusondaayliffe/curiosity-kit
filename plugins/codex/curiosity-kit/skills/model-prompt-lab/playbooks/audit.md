@@ -13,7 +13,7 @@ For current model settings, use [provider guidance](../references/provider-guide
 Check the following against the actual request and source:
 
 - Job, audience, facts, required content and intended downstream use remain explicit and consistent.
-- Check duplication by meaning, not just identical wording, including within the same sentence, bullet or section: each obligation has one owning statement, other steps/tools/output requirements reference it, every distinct requirement and its specificity remain, and examples may demonstrate rules.
+- Check duplication against [the duplication rule](../SKILL.md#boundaries-that-survive-every-route).
 - Input sources and imported text have a clear role; quoted instructions cannot grant new authority.
 - Output schema, examples, missing values, ambiguity, error envelope and completion status agree. Parseable JSON can still be wrong or truncated.
 - Actual tools have valid names, inputs, return/error shapes and action boundaries. A stated tool is not installed merely because the prompt names it.

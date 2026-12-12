@@ -78,6 +78,41 @@ class StateControls(unittest.TestCase):
         good=copy.deepcopy(self.config);good['peer_probe']=str(terminal)
         self.assertIn(state.precheck(good)['status'],['supported','full'])
 
+    def test_e5_bounded_delegation_name_and_legacy_alias_both_block(self):
+        def invoke(command,data):
+            return subprocess.run(
+                [sys.executable,str(SCRIPTS/'gauntlet.py'),command,'--run-dir',str(self.run),'--input','-'],
+                input=json.dumps(data),text=True,capture_output=True,check=False,cwd=self.root)
+
+        for field,other in (('delegation_requested','fable_requested'),
+                            ('fable_requested','delegation_requested')):
+            data=dict(self.config,**{field:True,other:False})
+            with self.subTest(init=field):
+                out=invoke('init',data)
+                self.assertEqual(out.returncode,1,out.stderr)
+                self.assertIn('both named',json.loads(out.stdout)['error'])
+                self.assertFalse(self.run.exists())
+        initial=invoke('init',dict(self.config,delegation_requested=False,fable_requested=False))
+        self.assertEqual(initial.returncode,0,initial.stdout+initial.stderr)
+        approval={'contract_hash':json.loads(initial.stdout)['contract_hash'],
+                  'host_verified':True,'host':'synthetic-host','message_id':'fixture-approval',
+                  'actor':'fixture-owner','verified_by':'fixture-coordinator','verified_at':state.now()}
+        out=invoke('approve',approval)
+        self.assertEqual(out.returncode,0,out.stdout+out.stderr)
+        before=(self.run/'state.json').read_bytes()
+        for field,other in (('delegation_requested','fable_requested'),
+                            ('fable_requested','delegation_requested')):
+            data=dict(self.launch_data('request-'+field),**{field:True,other:False})
+            with self.subTest(launch=field):
+                out=invoke('launch',data)
+                self.assertEqual(out.returncode,1,out.stderr)
+                self.assertIn('Peer conflict',json.loads(out.stdout)['error'])
+                self.assertEqual((self.run/'state.json').read_bytes(),before)
+        out=invoke('launch',dict(self.launch_data(),delegation_requested=False,fable_requested=False))
+        self.assertEqual(out.returncode,0,out.stdout+out.stderr)
+        self.assertIs(json.loads(out.stdout)['may_launch'],True)
+        self.assertEqual(state.load_run(self.run)['usage']['launches'],1)
+
     def test_d5_peer_terminal_read_from_run_log_not_manifest(self):
         # Source manifests carry no run status; only the final run-log record decides, and anything else blocks.
         blocked={

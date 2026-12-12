@@ -4,8 +4,6 @@ Use the source form below when an editorial or commercial coverage plan benefits
 
 # Shot List Template
 
-Use this template for the Shot Planner agent output.
-
 ---
 
 ## Project: [User's concept / brief title]

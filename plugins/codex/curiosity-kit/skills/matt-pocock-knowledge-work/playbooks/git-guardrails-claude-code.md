@@ -6,7 +6,7 @@ Configure a supplemental command-text warning/block hook for an authorized Claud
 
 ## Scope and limits
 
-The supplied Bash adapter checks JSON tool input for literal command patterns: Git push, hard reset, force clean, forced branch deletion and checkout/restore of `.`. It handles common whitespace, `-C`, `--git-dir`, `--work-tree` and `--no-optional-locks` prefixes, but it is **not a shell parser**. Aliases, constructed commands, unrecognized global options, tool-specific alternatives and other tools are outside its reliable coverage. Benign quoted/echoed text can match and be blocked. Do not claim complete enforcement, sandboxing or demonstrated exploit resistance.
+The supplied Bash adapter checks JSON tool input for literal command patterns: Git push, hard reset, force clean, forced branch deletion and checkout/restore of `.`. It handles common whitespace, `-C`, `-c <name>=<value>`, `--git-dir`, `--work-tree` and `--no-optional-locks` prefixes, but it is **not a shell parser**. Aliases, constructed commands, unrecognized global options, tool-specific alternatives and other tools are outside its reliable coverage. Benign quoted/echoed text can match and be blocked. Do not claim complete enforcement, sandboxing or demonstrated exploit resistance.
 
 ## Setup
 

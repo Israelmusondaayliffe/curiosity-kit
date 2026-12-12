@@ -1,7 +1,7 @@
 # Use Case Catalog for Uni-1
 
 
-30+ specialized use cases with triggers, recommended mode, template, and pattern notes. Scan this during Step 2 of every invocation to identify applicable patterns for the user's request.
+30+ specialized use cases with triggers, recommended mode, template, and pattern notes. Use when a Uni request matches one of these use cases; see the [prompt creation method](../../../methods/image-prompt-create.md).
 
 ---
 
@@ -35,13 +35,13 @@
 **Trigger:** aging, younger, older, age shift, de-age, time progression
 **Mode:** TEMPORAL
 **Template:** Cinematic Control
-**Pattern:** Bone structure persists. Skin, hair, posture change. Each age has appropriate context (toys for child, workspace for adult, garden for elder). Recompose for each age, do not just filter.
+**Pattern:** Keep the subject recognizable; proportions, skin, hair and posture change with age (see the [temporal methods](../../image-time-variation/temporal-methods.md)). Each age has appropriate context (toys for child, workspace for adult, garden for elder). Recompose for each age, do not just filter.
 
 ### UC 6: Group / Multi-Person Scene
 **Trigger:** group, team, couple, family, multiple people, together
 **Mode:** CREATE or FUSE
 **Template:** Cinematic Control or Fusion
-**Pattern:** Max 5 people for reliable consistency. Each person needs distinct description. Position each explicitly. Interaction/body language between them matters more than individual poses. Avoid default side-by-side lineup.
+**Pattern:** Fewer people hold consistency more reliably; check the selected model profile for current limits. Each person needs distinct description. Position each explicitly. Interaction/body language between them matters more than individual poses. Avoid default side-by-side lineup.
 
 ---
 
@@ -248,4 +248,4 @@ When analyzing a request, score applicable use cases:
 **For environments:** UC 27, 28, 29
 **For experimental:** UC 30, 31, 32, 33
 
-List 3-5 applicable use cases in your analysis to inform creative direction generation.
+List the applicable use cases in your analysis to inform creative direction generation.

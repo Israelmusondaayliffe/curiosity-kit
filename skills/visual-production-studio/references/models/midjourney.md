@@ -52,7 +52,7 @@ Surface: Web batch selection/HD variations
 conflicting_official_docs_and_dated_observation
 
 ### Controls
-Do not resolve by deleting Draft or hard-coding 25. Actual selected controls win; preserve requested Relax default and record acceptance separately from completion, folder/profile/style/source-prompt/selected-image identities.
+Do not resolve by deleting Draft or hard-coding 25. Actual selected controls win; preserve the requested speed mode and record acceptance separately from completion, folder/profile/style/source-prompt/selected-image identities.
 
 ### Multioutput
 Dedicated Draft guide says 24 images at 512² for V8.1/V8.2, web-only, with Vary/Remix to SD/HD. Intro sentence omits 8.2; Version table says Draft unsupported. Original workflow observed 25, not a universal count.
@@ -68,7 +68,7 @@ Official contradiction unresolved without current account-specific controls. No 
 
 ## Retained studio craft
 
-The user's Void Style Hunter workflow has observed draft batches of 25 and selected HD variations. That observation does not establish a universal batch size or queue limit. Default requested operations to Relax, verify the active control, and track submission acceptance separately from rendered output. Preserve style code, full source prompt, profile, folder and selected image identity during curation. See the selected batching method linked below for the complete process.
+The user's Void Style Hunter workflow has observed draft batches of 25 and selected HD variations. That observation does not establish a universal batch size or queue limit. Use the speed mode the user requests and verify the active control. Track submission acceptance separately from rendered output. Preserve style code, full source prompt, profile, folder and selected image identity during curation. See the selected batching method linked below for the complete process.
 
 ## Preserve V7 and choose the operation's grammar
 

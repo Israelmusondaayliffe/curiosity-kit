@@ -26,10 +26,10 @@ Preserve visual-reference and keyframe conditioning; articulate desired motion a
 Do not migrate the original Ray3 branch to Ray3.2 silently. Native audio not established by these sources.
 
 ### Primary evidence
-- [Luma Ray3 guide](https://lumalabs.ai/learning-hub/ray3-user-guide). primary guide body opened Publication/update: 2025-09-06. Access: 2026-10-09.
-- [Luma Ray3 FAQ](https://lumalabs.ai/learning-hub/ray3-faqs). primary page body opened Publication/update: not established. Access: 2026-10-09.
-- [Luma Ray3 Modify guide](https://lumalabs.ai/learning-hub/ray3-modify-user-guide). primary guide body opened Publication/update: not established. Access: 2026-10-09.
-- [Luma keyframes guide](https://lumalabs.ai/learning-hub/how-to-use-keyframes). primary guide body opened Publication/update: not established. Access: 2026-10-09.
+- [Luma Ray3 guide](https://lumalabs.ai/learning-hub/ray3-user-guide). primary guide body opened. Publication/update: 2025-09-06. Access: 2026-10-09.
+- [Luma Ray3 FAQ](https://lumalabs.ai/learning-hub/ray3-faqs). primary page body opened. Publication/update: not established. Access: 2026-10-09.
+- [Luma Ray3 Modify guide](https://lumalabs.ai/learning-hub/ray3-modify-user-guide). primary guide body opened. Publication/update: not established. Access: 2026-10-09.
+- [Luma keyframes guide](https://lumalabs.ai/learning-hub/how-to-use-keyframes). primary guide body opened. Publication/update: not established. Access: 2026-10-09.
 
 ## Ray3.2
 
@@ -54,7 +54,7 @@ Describe desired result while using actual frame anchors and preservation contro
 - Duration: Generation5/10s; edit source ≤18s, duration inherited
 - Keyframes: 1–64 output-frame anchors; edit anchors use separate video.edit fields; mutually exclusive with legacy start/end/loop
 - Resolution: 360p draft, 540p,720p,1080p; reframe1080p rolling out
-- Edit: Depth,face,normals,pose,trajectory controls and adhere/flex/reimagine strengths
+- Edit: depth, face, normals, pose, trajectory controls and adhere/flex/reimagine strengths
 - Hdr: Access required; EXR requires HDR
 - Loop: No 10s or HDR
 
@@ -62,7 +62,7 @@ Describe desired result while using actual frame anchors and preservation contro
 Indexed launch20s/16-keyframe claims differ from current API; use selected surface. Seed/negative/audio fields not established.
 
 ### Primary evidence
-- [Luma create generation API](https://docs.agents.lumalabs.ai/api/resources/generations/methods/create/). primary API body opened Publication/update: not established. Access: 2026-10-09.
+- [Luma create generation API](https://docs.agents.lumalabs.ai/api/resources/generations/methods/create/). primary API body opened. Publication/update: not established. Access: 2026-10-09.
 - [Luma Ray3.2 announcement](https://lumalabs.ai/news/introducing-ray-3-2). search-index body only; direct open failed Publication/update: 2026-06-09. Access: 2026-10-09.
 
 

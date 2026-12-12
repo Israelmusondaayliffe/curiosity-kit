@@ -9,7 +9,7 @@ Identify the exact current file, source/project revision, render time, requested
 ## Technical check
 
 ```bash
-python <METHOD_DIR>/scripts/inspect_delivery.py <video> --min-width 1080 --min-height 1080 --min-duration 5 --max-duration 7 --require-audio --output <report.json>
+python3 <METHOD_DIR>/scripts/inspect_delivery.py <video> --min-width 1080 --min-height 1080 --min-duration 5 --max-duration 7 --require-audio --output <report.json>
 ```
 
 Use only requirements actually requested. ffprobe is primary; macOS mdls is a weaker metadata fallback when available. A missing duration or unknown audio state cannot satisfy a requested constraint. Explicit silence is valid when requested. Check exact dimensions/aspect/fps, codec, frame count, container, color/alpha and sample rates with ffprobe as relevant; the bundled minimum-bound checker does not implement every platform spec. Reject nonfinite/inconsistent requested bounds. Metadata presence of an audio stream does not prove audible speech or correct sync.

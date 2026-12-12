@@ -12,7 +12,7 @@ For an underspecified low-risk brief, state useful assumptions and produce the c
 
 ## Build the smallest complete instruction
 
-Compare obligations by meaning, including within the same sentence, bullet or section, give each obligation one owning statement, and replace restatements in steps, tools or output requirements with references, preserving every distinct requirement and its specificity; examples may demonstrate rules.
+Apply [the duplication rule](../SKILL.md#boundaries-that-survive-every-route).
 
 Separate these concerns so they can be changed and tested independently:
 

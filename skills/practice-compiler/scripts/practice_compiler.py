@@ -5,7 +5,6 @@ Python 3.9+ standard library. No discovery, network, model, subprocess, or insta
 The CLI checks declared records. It cannot authenticate the person who consented.
 """
 import argparse
-import copy
 import datetime as dt
 import hashlib
 import json
@@ -27,6 +26,7 @@ KINDS = ('repeated-task', 'recurring-feedback', 'follow-up-instruction',
          'missed-tool', 'cost-decision', 'user-method')
 DIGEST = re.compile(r'^[a-f0-9]{64}$')
 SLUG = re.compile(r'^[a-z][a-z0-9-]{0,63}$')
+TYPED_ID = re.compile(r'(?:[epnslc]|scope)-[a-f0-9]{24}')  # Generated record IDs; the redactor keeps them intact
 UTC = dt.timezone.utc
 MARKERS = re.compile(r'(\[(?:PRIVATE|SECRET|URL|EMAIL|PATH|IDENTIFIER|NUMBER|LONG-TOKEN)\])')  # Redactor output
 # Known host-injected user wrappers. They are context, not attributable human feedback.
@@ -99,7 +99,7 @@ class Redactor:
 
     def clean(self, value):
         if isinstance(value, str):
-            if DIGEST.fullmatch(value) or re.fullmatch(r'(?:[epnslc]|scope)-[a-f0-9]{24}', value):
+            if DIGEST.fullmatch(value) or TYPED_ID.fullmatch(value):
                 return value
             # Whole sensitive spans first: a declared term must not erase the label (secret=, PRIVATE KEY,
             # a mail domain) that lets these patterns remove the value.
@@ -243,7 +243,9 @@ def load_manifest(path):
     require(isinstance(terms, list) and len(terms) <= 128, 'invalid_private_terms')
     for term in terms:
         text(term, 1000)
-        require(len(term) >= 4 and not DIGEST.fullmatch(term) and not re.fullmatch(r'[epnsc]-[0-9a-f]{24}', term), 'private_term_too_short_or_structural')
+        structural = term.casefold()
+        require(len(term) >= 4 and not DIGEST.fullmatch(structural) and not TYPED_ID.fullmatch(structural),
+                'private_term_too_short_or_structural')
     redactor = Redactor(terms)
     aliases = set()
     for src in sources:

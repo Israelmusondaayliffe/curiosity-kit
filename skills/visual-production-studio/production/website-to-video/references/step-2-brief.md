@@ -20,16 +20,16 @@ Engage the user with the questions below. Use your agent's question/answer UI if
 
 Present options based on what makes sense for the captured site:
 
-**Example (Not a required options)**
+**Example starting ranges (not fixed requirements; user-specified duration and measured narration govern):**
 
-- **Social ad** (15-20s). Instagram, TikTok, LinkedIn. Fast, punchy, hook in first 2s.
-- **Product demo** (30-60s). Walk through key features. Narrated, professional.
-- **Launch teaser** (15-25s). Build hype for a new feature or product. Dramatic reveal.
-- **Brand reel** (20-45s). Showcase the brand identity. Visual-forward, minimal narration.
-- **Feature announcement** (15-30s). Highlight a specific feature or update.
+- **Social ad** (roughly 10–15s). Instagram, TikTok, LinkedIn. Fast, punchy, hook in first 2s.
+- **Product demo** (roughly 30–60s). Walk through key features. Narrated, professional.
+- **Launch teaser** (roughly 10–20s). Build hype for a new feature or product. Dramatic reveal.
+- **Brand reel** (roughly 20–45s). Showcase the brand identity. Visual-forward, minimal narration.
+- **Feature announcement** (roughly 15–30s). Highlight a specific feature or update.
 - Or describe something else.
 
-This determines duration, beat count, narration density, and overall energy.
+These ranges are starting points for pacing, beat count, narration density, and overall energy; adapt them to the story, user duration, and measured narration.
 
 ### Question 2: What style/vibe?
 
@@ -75,9 +75,9 @@ Once those answers exist, **then** sketch the composed-beat directions, but grou
 > - [Alternative sketch with a different arc, e.g., "Reveal arc: dark canvas → particles converging → product wordmark drawn stroke-by-stroke as the first feature lands. No problem statement, pure announcement energy."]
 > - [If user wants demo: "Three composed UI panels: kanban, AI chat, command palette. Each in your palette with the brand logo stamped top-left. Narration walks through each. Closer holds the wordmark."]
 >
-> Brand accents I could layer in: [list 1-3 captured assets that *might* earn a place: the SVG logo for opener/closer, a hero illustration as a depth layer in one scene, a gradient image as an ambient bg wash. Note these are candidates, not assignments. Most beats won't need any.]"
+> Brand accents I could layer in: [list the captured assets that *might* earn a place, with no set count: the SVG logo for opener/closer, a hero illustration as a depth layer in one scene, a gradient image as an ambient bg wash. Note these are candidates, not assignments; the Step 3 Asset Audit decides.]"
 
-**Important:** Lead every direction with **what the beat communicates**, then with **how it's built** (which primitives). The narrow no-go: if your first instinct is "the product-UI screenshot flies in," flip it: compose the UI from divs and CSS instead. That's the slideshow pattern this skill exists to break. For captured logos, illustrations, and hero art, no flip is needed. They're valid primary visuals when the concept calls for them.
+Lead each option with what the beat communicates, then how it is built. Use captured imagery under METHOD.md §3: stage a screenshot when it makes product evidence clearer, not as a flat substitute for the video.
 
 The captured assets are a brand toolkit you reach for late in the storyboard, where they serve the concept, never as the starting point of the concept itself.
 
@@ -124,7 +124,7 @@ With that minimum in hand, still write an ambitious storyboard. "Surprise me" me
 
 - Asset Audit (Step 3). View contact sheets, justify USE/SKIP per asset.
 - Per-beat HTML evidence block (Step 5)
-- DoD checklist (Step 6): animation-map, per-warning WCAG verification, audio + motion playback (or explicit "deferred" disclosure)
+- DoD checklist (Step 6): installed animation-map check (or UNRUN disclosure + direct runtime seek/timeline review when not installed), per-warning WCAG verification, `w2h-verify.mjs` report, and audio + motion playback (or explicit "deferred" disclosure)
 - "What I did NOT verify" disclosure (Step 6)
 
 **Test for "preference vs quality gate":** if the answer changes the _content_ of the video (which voice? captions on? beat 3 cinematic or fast?), it's a preference. Auto mode decides. If the answer is "did the verification happen?", it's a quality gate. Auto mode does NOT apply. Reasoning "auto mode says bias toward action, so I'll skip the contact sheets" misuses auto mode.
@@ -155,7 +155,7 @@ Propose 2-3 brief creative directions (3-4 sentences each) with different **narr
 >
 > **Option C: Demonstration (narrated walkthrough):** Three composed UI scenes: kanban from cards-as-divs, AI chat with typewriter narration sync, command palette with character-typed search. Each in the brand palette with the captured logo stamped top-left as identity. CSS crossfades between. Narration walks each one. ~35s, full VO.
 
-Each option states: the arc, the primary visuals carrying it (composed or captured, whichever fits the beat), and any brand accents layered on top. **Never** an option whose primary content is a pasted product-UI screenshot. If you find yourself writing one, flip it: name what gets composed instead. Captured SVGs, illustrations, hero art, and brand photography are fine as primary visuals when the concept calls for them.
+State the arc, the primary visuals, and accents that serve it. Apply METHOD.md §3 to captured and composed imagery.
 
 Let the user pick one or combine elements.
 
@@ -169,10 +169,11 @@ Lock all of these before moving to Step 3. The first three are the strategic fra
 2. **Narrative arc**: Problem→Solution / Reveal / Demonstration / Vibe / Comparison / custom. (Required.)
 3. **Audience**: who's watching, where they're watching. (Required.)
 4. **Video type**: social ad / product demo / launch teaser / brand reel / feature announcement / etc. Infer from prompt.
-5. **Duration**: infer from type if not stated (demo: 30-45s, social: 15-20s, teaser: 15-25s).
+5. **Duration**: preserve the requested length. Otherwise start from METHOD.md §2 and reconcile with measured narration.
 6. **Style direction**: pace / mood / specifics from the user's words, layered onto the brand baseline from Step 1.
 7. **Specific requests**: any scenes/effects/beats they explicitly asked for.
 8. **Narration**: yes / no / minimal.
-9. **Format**: landscape unless specified otherwise.
+9. **Format**: landscape (1920×1080) unless specified otherwise.
+10. **Deliverable / export**: plan only, editable preview, or finished rendered export (plus requested container/resolution/quality when exporting).
 
-**Do not ask the user to confirm what they already said.** If the prompt was "make a product demo for huly.io, show the kanban board, dark cinematic feel, full narration", you already have type (demo), style (dark cinematic), specific requests (kanban board), and narration (full). Still need to derive or ask: the **message** ("the everything app for teams that hate context switches"), the **arc** (Demonstration), and the **audience** (small teams / fast-moving orgs). Proceed to Step 3 only when all 9 are locked.
+**Do not ask the user to confirm what they already said.** If the prompt was "make a product demo for huly.io, show the kanban board, dark cinematic feel, full narration", you already have type (demo), style (dark cinematic), specific requests (kanban board), and narration (full). Still need to derive or ask: the **message** ("the everything app for teams that hate context switches"), the **arc** (Demonstration), and the **audience** (small teams / fast-moving orgs). Proceed once the message, arc, and audience are settled and the other fields are known or explicitly recorded as assumptions. Unresolved authority remains open.

@@ -11,14 +11,14 @@ What makes this methodology distinctive:
 5. **Architectural/environmental drama**: Space, geometry, reflections as storytelling elements
 6. **Breaking photography rules**: Subject out of focus, occluded, as texture in larger scene
 
-**Key insight:** Each image in grid should feel like DIFFERENT PHOTO SHOOT.
+**Key insight:** Cells can differ like separate shoots when the brief wants range.
 
 ---
 
 
-## Workflow
+## Recipe parts
 
-### Step 1: Visual DNA Extraction
+### Visual DNA extraction
 
 Analyze uploaded image (or concept) and write:
 
@@ -32,7 +32,7 @@ Recognition Anchors: [features that must stay consistent]
 Narrative Potential: [what stories can this tell?]
 ```
 
-### Step 2: AR Reasoning
+### Aspect ratio reasoning
 
 Never hardcode. Reason about use case:
 
@@ -46,16 +46,16 @@ Never hardcode. Reason about use case:
 
 Default: 3:4 (professional campaign) or 9:16 (social).
 
-### Step 3: Grid Size Selection
+### Grid size
 
 **3×3 grid (9 images):** Full campaign variety, brand websites, comprehensive visual systems, maximum diversity.
 **2×3 grid (6 images):** Instagram carousels, focused series, when variety needs constraint.
 
-Default: 3×3 unless user specifies otherwise.
+Choose rows and columns from the intended use; 3×3 suits a full campaign set.
 
-### Step 4: Cell Concept Bank Selection
+### Cell concept banks
 
-Select 9 concepts per grid from these banks. Mix categories for diversity.
+Select one concept per cell from these banks. Mix categories when the brief wants range.
 
 **PRODUCT/OBJECT CONCEPTS:**
 - Iconic hero still life with bold composition
@@ -90,32 +90,13 @@ Select 9 concepts per grid from these banks. Mix categories for diversity.
 - Abstract crop (extreme close-up becoming abstract)
 - Light study (dramatic lighting as co-star)
 
-### Step 5: Planning Block
+### Exploration spread
 
-```
-**Visual DNA Extraction:**
-[Complete extraction]
+If the user asks for a spread of directions, label each by risk level; count follows the request.
 
-**AR Reasoning:**
-[Use case] → AR: [chosen ratio]
+### Grid prompt template
 
-**Ten Grid Themes:**
-1. [Theme + 9 cell concepts summary] - SAFE
-2-4. [Themes] - INVENTIVE
-5-7. [Themes] - BOLD
-8-10. [Themes] - EXPERIMENTAL
-
-**Anti-Boring Verification:**
-✓ [X] grids with non-centered subject
-✓ [X] grids with subject as small/barely visible
-✓ [X] grids with extreme environmental contexts
-✓ ZERO "subject on surface" descriptions
-✓ All grids have distinct themes
-```
-
-### Step 6: Write the requested grid prompts
-
-Use this structured template for EVERY prompt:
+A structured template for each requested grid prompt:
 
 ```
 Create a 3×3 grid in [AR] for a [CAMPAIGN TYPE] using the uploaded [subject] as the central subject.
@@ -159,16 +140,16 @@ Overall Feel:
 
 ## Tier Guidance
 
-### SAFE (1 prompt)
+### SAFE
 Classic commercial concepts. Hero shots, clean compositions, clear product focus. Professional but not boundary-pushing.
 
-### INVENTIVE (3 prompts)
+### INVENTIVE
 Creative commercial with editorial edge. Mix classic and unexpected. Subject clear but compositions more dynamic.
 
-### BOLD (3 prompts)
+### BOLD
 Strong art direction, compositional risks. Subject may be partially occluded or decentered. Extreme contexts, environmental drama.
 
-### EXPERIMENTAL (3 prompts)
+### EXPERIMENTAL
 Boundary-pushing, artistic expression priority. Subject may be barely visible, abstracted, or fragmented. Rules broken intentionally.
 
 ---

@@ -74,13 +74,7 @@ A plan is not an authorization source. If the user requested a plan only, delive
 
 Read the complete plan and brief at startup. Resolve contradictory constraints or unavailable essential inputs before dependent work. Correct a small plan defect inline only when the intended outcome and authority are clear; record a consequential interpretation and its evidence. Otherwise ask the material question.
 
-For each unit:
-
-1. Reopen the exact relevant task, constraints and source clauses. Memory of a summary is not a substitute for exact values.
-2. Inspect prerequisite outputs rather than trusting a worker's “done.”
-3. Perform the authorized work using the corresponding [research](research.md), [analysis/drafting](analyze-and-draft.md) or [review](review-and-repair.md) method.
-4. Inspect the output and run the relevant check. Read the result, including failure or unavailable evidence.
-5. Record the artifact/version, actual check, open finding and next action. Mark complete only when the named requirement has evidence.
+Do each unit with the matching [research](research.md), [analysis/drafting](analyze-and-draft.md) or [review](review-and-repair.md) method, working from the exact task and source clauses rather than a remembered summary. Check a unit's output before a later unit builds on it, and mark a unit complete only when its requirement has evidence.
 
 For work that may span sessions, bind progress to a stable task description or task ID, the actual brief/source locations and their relevant versions, intended output location, completed results and outstanding dependencies. File names alone are insufficient: two unrelated `plan.md` files do not share completion state. A later worker must be able to open the actual artifacts, not only a summary of them.
 

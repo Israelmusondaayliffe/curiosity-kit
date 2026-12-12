@@ -7,7 +7,7 @@
 Consistent element: [e.g., the character's face, body, and signature jacket, OR the product's silhouette and colorway].
 Axis varied across the series: [e.g., wardrobe, expression, pose, environment].
 Axes frozen: visual DNA of the consistent element, style of rendering, lighting character, mood register.
-Output count per prompt: [number within 8 ceiling].
+Output count per prompt: [requested count; confirm the selected tool's current limit in the model profile].
 Format: [System prompt operating contract / JSON envelope / Natural language].
 SEARCH active: [yes + topic] OR [no].
 ```
@@ -46,7 +46,7 @@ Aspect ratio: [W:H] for every image.
 <image_2 subject="[wardrobe variant 2 label]">
 [Spec for variant 2.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>
@@ -151,7 +151,7 @@ Aspect ratio: [W:H] for every image.
 <image_2 subject="[variant 2 attribute label]">
 [Spec for variant 2.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>
@@ -198,7 +198,7 @@ Aspect ratio: [W:H] for every image.
 <image_2 subject="[emotion 2 label]">
 [Spec for emotion 2.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>
@@ -245,7 +245,7 @@ Aspect ratio: [W:H] for every image.
 <image_2 subject="[room type 2]">
 [Spec for room 2.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>
@@ -291,7 +291,7 @@ Aspect ratio: [W:H] for every image.
 <image_2 subject="[beat 2 label]">
 [Spec for beat 2: how the story advances, what changes in the action.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>
@@ -337,7 +337,7 @@ Aspect ratio: [W:H] for every image.
 <image_2 subject="[time slice 2]">
 [Spec for slice 2.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>
@@ -421,14 +421,14 @@ VERIFY: Before showing output, verify subject identity and framing are consisten
 ```
 
 
-## Verbatim exemplar from the research
+## Verbatim exemplar 1 from the research
 
 ```
 Generate a full stamp-and-badge identity system from one product name. Bold, angular, industrial.
 ```
 
 
-## Verbatim exemplar from the research
+## Verbatim exemplar 2 from the research
 
 ```
 Japanese manga-style fantasy comic page and typography that celebrates global languages.

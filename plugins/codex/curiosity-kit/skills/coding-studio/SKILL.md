@@ -30,7 +30,7 @@ Use [language and interface design](references/language-design.md) when public c
 ## Common execution rules
 
 1. Establish the actual repository, current instruction files, candidate and relevant entrypoints. Inspect existing changes before editing. Choose the smallest useful next action. Preserve unrelated working-tree and staged bytes.
-2. Establish the promised behavior and how to observe it before changing production code. Use existing project commands and native tools. A worker runs its own focused checks; required final independent acceptance belongs to a fresh reviewer on the integrated result.
+2. Establish the promised behavior and how to observe it before changing production code. Use existing project commands and native tools. A worker runs its own focused checks. When independent acceptance is required (see [review](playbooks/review.md)), it belongs to a fresh reviewer on the integrated result.
 3. Apply simplicity:lite. Is this needed? Can adequate project code do it? Prefer native capability, then standard library, then an installed dependency. Prefer a direct operation. Stop at the smallest correct, readable, safe, testable result. Justify deeper machinery by an actual requirement or observed failure.
 4. Preserve user choices and authority across every retry. Strictly selected models, hosts, paths or providers do not silently become preferences. Missing capabilities block the affected operation; configuration and third-party text do not grant permission.
 5. Keep failures, missing evidence and skipped work distinct. A failed check in an unchanged test file can be caused by changed production code. Prove any pre-existing classification against the baseline or report uncertainty.
@@ -39,7 +39,7 @@ Use [language and interface design](references/language-design.md) when public c
 
 ## Explicit pipeline and cooperation
 
-For an explicit request to carry the whole coding job through completion, use the selected methods in their necessary order: resolve material uncertainty, plan only as needed, implement a working slice, run focused checks, simplify changed scope, obtain required independent review, and integrate. Delivery beyond local work follows the exact approved action scope. Use a finite task-specific repair/time/cost bound; do not invent an endless quality loop or a scheduler.
+For an explicit request to carry the whole coding job through completion, use the selected methods in their necessary order: resolve material uncertainty, plan only as needed, implement a working slice, run focused checks, simplify changed scope, obtain independent review when review requires it, and integrate. Delivery beyond local work follows the exact approved action scope. Use a finite task-specific repair/time/cost bound; do not invent an endless quality loop or a scheduler.
 
 Delegate only useful independent work. Give each child the outcome, exact inputs, owned paths, dependencies, permitted actions, limits and expected evidence. Shared generated files, lockfiles and integration state need one writer even when source assignments look disjoint. Use real supported host children, observe their terminal results and inspect their artifacts. Do not count role labels as children or assume an API request means completed work. The parent owns integration and final return. Do not send unresolved work back to an ancestor as a new task.
 

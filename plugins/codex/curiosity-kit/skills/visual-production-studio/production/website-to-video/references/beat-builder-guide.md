@@ -6,7 +6,7 @@ You are building ONE beat of a multi-beat video composition. This file tells you
 
 **Required (every beat):**
 
-1. **Load the `hyperframes` skill**: composition rules, data attributes, timeline contract, deterministic rendering. Read the whole skill.
+1. **Load the `hyperframes` skill**: composition rules, data attributes, timeline contract, deterministic rendering. Read only the parts this beat uses.
 2. **[capabilities.md](capabilities.md)**: full inventory of HyperFrames capabilities (24 sections). Read the Table of Contents first, then read in full the sections your beat needs.
 3. **The beat spec** the main agent gave you: concept, choreography, assets, brand values, timing.
 
@@ -105,13 +105,13 @@ hyperframes snapshot . --frames 3
 - Are assets at the right size and position?
 - Does the animation state match the beat spec at this timestamp?
 
-**If anything is wrong:** fix, re-snapshot, re-check. You are done ONLY when every frame matches the spec.
+**If anything is wrong:** fix, re-snapshot, re-check. If a defect survives repeated repairs to one cause or needs a decision outside the brief, flag it with the evidence and stop.
 
 ## Step 5: Report back honestly
 
 After lint passes, snapshots are taken, and you've fixed every issue you saw, report back to the main agent with concrete observations. Not "0 errors, looks good." That phrasing is what got prior videos shipped with mismatched brand colors, missing logos, and headlines too small to read.
 
-**The main agent will OPEN your composition file and read it top-to-bottom** to cross-check against DESIGN.md and STORYBOARD.md: does the brand bg/accent hex actually appear in your CSS, are the captured assets the storyboard called for actually referenced, is the headline ≥80px, does the GSAP timeline cover the full beat duration. You cannot pass that check by claiming things you didn't do; the file is on disk, the truth is in the file.
+The main agent checks actual CSS colors, captured asset paths, headline size against the canvas floor (80px at 1080p, 53px at 720p), and GSAP coverage against DESIGN.md and STORYBOARD.md.
 
 So in your report, name the hex codes you used, the captured asset paths you placed, the headline `font-size`, and the GSAP timeline's last `tl.fromTo(...)` timestamp. Brief, concrete, true. If anything diverges from DESIGN.md or the storyboard, say so explicitly. The main agent can decide whether to accept the divergence or send you back to fix it. Surprises caught at this hand-off cost minutes; surprises caught at Step 6 cost iterations.
 
@@ -135,7 +135,7 @@ FLAG: at beat-local t=1.2s the doc card is visible but its inner content is stil
        in compositions/beat-5-name.html line 234.
 ```
 
-The main agent MUST EITHER apply each FLAG's fix OR write a one-sentence rejection with reason. Silently dropping a FLAG is a verification failure that gets caught at Step 6 (or worse, in the user's preview).
+The main agent applies a FLAG’s fix or records why it was declined.
 
 ### Spec ambiguity: escalate, don't paper over
 

@@ -2,7 +2,7 @@
 
 Use this route for a Sites teaching resource, portfolio, report, workspace, dashboard, planner, gallery, catalog, prototype or small tool, including an artifact whose interface must follow a user-selected visual library. Sites supplies the available hosting and execution features. Web Product Studio owns the product, source decisions, implementation and acceptance. Use the user's chosen sources and visual preferences. A website that is not using Sites can use the other Web routes without this platform workflow.
 
-Load [the host contract](../references/host-contract.md) for the current Sites capabilities. Read the host's building and hosting instructions before their respective actions. Use supported tools, available project conventions and the smallest sufficient implementation. An unavailable platform action remains a named gap; it does not justify a donor installation or a new account. Keep the requested local, preview, private or public scope throughout.
+Read the host's own Sites instructions for its current capabilities, and its building and hosting instructions before their respective actions. Use supported tools, available project conventions and the smallest sufficient implementation. An unavailable platform action remains a named gap; it does not justify a donor installation or a new account. Keep the requested local, preview, private or public scope throughout.
 
 ## 1. Name the artifact's job
 
@@ -123,7 +123,7 @@ Use [verification](verify.md) for separate functional and visual verdicts. The S
 - Check all displayed counts against the actual content and all access promises from the intended viewer's perspective.
 - For updates that persist, read the durable effect back through a second request or consumer. A click animation is not a saved change.
 
-Give an independent evaluator the frozen brief, selected direction, exact build and fresh rendered artifact. Do not supply a desired verdict. Record their identity and evidence, including remaining disagreement. A builder's self-review or an `independent: true` field cannot establish independence. If independent review is unavailable, disclose the gap and do not claim this route's final acceptance.
+Set `brief.delivery.independent_review_required: true` in the accepted brief for a consequential nonpublic release. For that scope or any public delivery, give an independent evaluator the frozen brief, selected direction, exact build and fresh rendered artifact. Do not supply a desired verdict. Record their identity and evidence, including remaining disagreement. A builder's self-review or an `independent: true` field cannot establish independence. If the required review is unavailable, disclose the gap and do not claim final acceptance. For a low-stakes nonpublic artifact, review is optional. If waived, record `release.review.status: not-required`, null evidence and no evaluator.
 
 ## 8. Revise the named failure
 

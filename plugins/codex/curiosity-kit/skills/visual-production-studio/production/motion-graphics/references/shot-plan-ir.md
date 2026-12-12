@@ -11,9 +11,9 @@ The single contract between Director and Builder. One file: `PROJECT_DIR/shot-pl
   "canvas": { "w": 1080, "h": 1920, "aspect": "9:16" },
   "style": "free-form visual direction (mood / energy / reference)",
   "palette": ["#…"], // or "derive-from-asset"
-  "font": "<HF embed-list font>",
-  "beats": [12, 37], // optional accent frames/seconds
-  "export": "mp4", // or "alpha-overlay" (transparent webm/mov)
+  "font": "<verified available font>",
+  "beats": [12, 37], // optional accent frames/seconds (declare unit explicitly)
+  "export": "mp4", // or "alpha-overlay" (transparent webm; MOV is version-dependent, never assumed)
 
   // ── sourcing seam (Director Part 1) — [] means skip the source phase ──
   "asset_needs": [
@@ -47,11 +47,11 @@ The single contract between Director and Builder. One file: `PROJECT_DIR/shot-pl
 - `logo-reveal` → `{ logo: <asset path>, tagline, url }`
 - `lower-thirds` → `{ name, role, position, brand_colors[] }`
 - `webpage` → `{ url, capture, highlights: [ { selector|region, label } ] }` (step-highlight a real captured page)
-- `news` → `{ outlet, headline, body, keyword, layout: A|B, logo?, date?, subject? }` (article-highlight: lay text out readably with **no zoom**, then sweep a marker band over the keyword in place. Layout **A** = centered-emphasis 9:16 text-only; **B** = full article 16:9 with `logo` + `date` + `subject` (a person photo → `remove-background` cutout))
+- `news` → `{ outlet, headline, body, keyword, layout: A|B, logo?, date?, subject? }` (article-highlight: lay text out readably with **no zoom**, then sweep a marker band over the keyword in place. Layout **A** = centered-emphasis 9:16 text-only; **B** = full article 16:9 with `logo` + `date` + `subject` (a person photo prepared as a transparent cutout via an available background-removal tool))
 - `tweet` → `{ author, handle, avatar, text, metrics }`
 - `asset-fusion` → `{ data_type, asset: <path>, affordance, element_positions: {center, extent, safe[], avoid[]}, derived_palette[], connectors[] }`
 
-**Invariants:** `scenes` (if present) partition `[0, duration_s]` with no gaps/overlaps · empty `asset_needs` ⇒ Step 2 (source) is skipped · a named `block` ⇒ the Builder reuses + customizes it rather than hand-authoring.
+**Invariants:** `scenes` (if present) partition `[0, duration_s]` with no gaps/overlaps · empty `asset_needs` ⇒ [asset-first sourcing](../phases/source/guide.md) is skipped · a named top-level `block` ⇒ the [Builder](../agents/builder.md) reuses + customizes it (adding a new registry block only with user authorization) rather than hand-authoring.
 
 - `maps` → `{lane: vector|basemap, shot: highlight|flow|choropleth|labels|flag|pin-rollout|zoom-to, regions:[], points:[], basemap, palette, headline, overlays:[]}`. See the complete maps module.
 

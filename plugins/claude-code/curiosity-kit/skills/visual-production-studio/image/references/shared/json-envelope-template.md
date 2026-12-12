@@ -53,7 +53,7 @@ Instructional fragment from the source. Wrap the selected fields in a complete J
   // Lens and framing cluster
   "wide-angle distortion not in reference",
   "lens compression not in reference",
-  "cropping that removes intent"
+  "cropping that removes intent",
 
   // Style drift cluster
   "stylized realism",

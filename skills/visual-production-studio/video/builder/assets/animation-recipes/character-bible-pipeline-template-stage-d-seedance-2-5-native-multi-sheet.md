@@ -44,7 +44,7 @@ AUDIO:
 Do not change aspect ratio.
 ```
 
-### REFERENCE MAPPING Block (above the prompt, NOT inside it)
+### Reference mapping block (above the prompt, not inside it)
 
 Present the mapping in the response above the prompt code block. This is for the user's reference, not part of the Seedance prompt itself.
 
@@ -85,15 +85,15 @@ Do not change aspect ratio.
 
 ### Stage A / B / C Companion Templates (handoff prompts)
 
-When Stages A, B, or C are not yet complete, ship one prompt per missing stage as ADDITIONAL code blocks above the Stage D prompt. Each is a brief the user pastes into the relevant image model.
+When Stages A, B, or C are not yet complete, ship one prompt per missing stage as additional code blocks above the Stage D prompt. Each is a brief the user pastes into the relevant image model.
 
-**Stage A: Character hero shot prompt (target model: Nano Banana / GPT Image 2 / Midjourney)**
+**Stage A: Character hero shot prompt (target: the selected image model)**
 
 ```
 Create a single character hero shot. [Character: who they are, age, build, ethnicity, key identity markers, wardrobe, accessories.] [Pose: canonical pose that establishes silhouette.] [Lighting: register.] [Background: neutral so the character is the focus, or specific setting if appropriate.] [Style: cinematic 3D / illustrative / photoreal / etc.] [Aspect ratio: 3:4 portrait or 16:9 cinematic.] Render high detail, professional character design. This image becomes the persistent identity anchor for downstream video generation.
 ```
 
-**Stage B: Character bible composite prompt (target model: GPT Image 2)**
+**Stage B: Character bible composite prompt (target: the selected image model)**
 
 ```
 PLAN: Single composite character bible sheet for [character name]. Multi-region layout containing: full-body turnaround (front, 3/4, side, back, 3/4 back), expression study (6-8 core emotions: [list]), wardrobe breakdown (key garments with detail callouts), and cinematic portrait (hero pose). All regions share one visual DNA: same face, same build, same wardrobe baseline, same lighting register.
@@ -103,9 +103,9 @@ GENERATE: Design a single 16:9 production-board image presenting a complete char
 VERIFY: Before showing output, verify identity (face, build, hair) is identical across every region. Verify wardrobe is consistent across turnaround views. Verify expressions are distinct and non-repetitive. Verify layout reads cleanly as a designed sheet, not a collage.
 ```
 
-If the user wants four separate sheets instead of one composite, use the local image-series method for separate sheets instead of this composite Stage B prompt. That skill handles single-axis variation (turnaround alone, expressions alone, wardrobe alone) more cleanly. Choose separate sheets or one composite by actual readability and the selected surface’s available reference budget.
+If the user wants four separate sheets instead of one composite, use the [image-series method](../../../../image/methods/image-series.md) for separate sheets instead of this composite Stage B prompt. That method handles single-axis variation (turnaround alone, expressions alone, wardrobe alone) more cleanly. Choose separate sheets or one composite by actual readability and the selected surface’s available reference budget.
 
-**Stage C: Storyboard composite prompt (target model: GPT Image 2)**
+**Stage C: Storyboard composite prompt (target: the selected image model)**
 
 ```
 PLAN: Single storyboard composite sheet for [project name]. Grid layout, [N: typically 8-12, up to 15] panels in sequence. Each panel shows one beat of the action. Style: minimal stick-figure choreography OR simplified character renders OR ink-wash silhouette (pick one), clean lines. Panels include camera grammar tokens (lens, angle, distance, move), timing brackets, SFX cues, and brief action notes.
@@ -115,4 +115,4 @@ GENERATE: Design a single [16:9 or 4:3] storyboard sheet with [N] sequential pan
 VERIFY: Before showing output, verify panel count matches [N]. Verify each panel has visible timing bracket, camera grammar, and SFX cue. Verify the sequence reads as a coherent narrative arc. Verify panels are styled for legibility (not cluttered).
 ```
 
-If the user wants the canonical Stage 1 storyboard with full previs grammar (colored motion arrows, distinct camera tokens, SFX cue layering), use the local previs STORYBOARD-FROM-TEXT or STORYBOARD-FROM-IMAGE method. That skill is the deeper authority for Stage 1.
+If the user wants the canonical Stage 1 storyboard with full previs grammar (colored motion arrows, distinct camera tokens, SFX cue layering), use the [previs method](../../../methods/previs.md), sections 1 and 2 (storyboard from text or from image). That method is the deeper authority for Stage 1.

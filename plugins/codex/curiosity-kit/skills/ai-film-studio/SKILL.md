@@ -9,7 +9,7 @@ Make the requested film work: a scene, asset or performance design, shotlist, co
 
 ## Choose the work
 
-Select this skill explicitly through the actual host catalog. On Claude Code, use its installed qualified slash command, such as `/curiosity-kit:ai-film-studio` in the combined package or `/curiosity-kit-ai-film-studio-test:ai-film-studio` in the isolation package. On Codex, use the explicit installed skill/plugin mention, such as `$curiosity-kit:ai-film-studio` or `$curiosity-kit-ai-film-studio-test:ai-film-studio`. Resolve the installed namespace rather than assuming the test name. Natural wording such as "Use AI Film Studio" alone is not promised to load a protected Claude skill.
+Select this skill explicitly through the actual host catalog. On Claude Code use the installed qualified slash command; on Codex use the installed skill or plugin mention. Resolve the namespace from that host. An ordinary plain-text request alone is not explicit selection.
 
 After explicit selection, request the desired route; "Use Film Advisor" selects its bounded review method. Quoted, conditional, revoked or incidental mentions do not activate work. A deliberate invocation covers the needed internal playbooks; do not ask the user to invoke each former specialist separately.
 
@@ -36,7 +36,7 @@ Confirm the requested deliverable, project/output paths, reference rights, targe
 4. When references change, inspect status, refresh only affected bindings with current authority, recompile affected outputs and recheck. Keep successful unaffected work.
 5. Inspect supplied pixels or audio through supported host tools before making visual/audio judgments. Missing access produces a precise unverified result. Never infer unseen motion from two stills.
 
-The compiler checks declared structure, bindings and exact emitted content. It cannot judge acting, rights, physical plausibility or pixels. Human/agent craft review covers those matters explicitly. No script executes provider jobs or commands stored in project data.
+The compiler checks declared structure, bindings and exact emitted content. It cannot judge acting, rights, physical plausibility or pixels, and it supplies no target policy or safety approval. Author and reviewer check age and safety wording against the selected target’s actual policy; see the [formula](references/formula.md). No script executes provider jobs or commands stored in project data.
 
 ## Authority and return
 

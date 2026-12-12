@@ -30,6 +30,6 @@ For each gap, name the missing source, decision or permission and its clearing c
 
 ## Check before delivery
 
-A reader without the original conversation should find the authoritative source, current state, first permitted action, proof limits and stopping rule. Open the linked materials needed for that action and confirm enough content is available to use them. If a fresh reader checked this, state what they received and what they recovered. Otherwise label the check a same-context review; do not call it independent cold-read proof.
+A reader without the original conversation should find the authoritative source, current state, first permitted action, proof limits and stopping rule. Open the linked materials needed for that action and confirm enough content is available to use them. If a fresh reader checked this, state what they received and what they recovered; do not call a same-context check independent cold-read proof.
 
 When a required link fails, repair an allowed pointer or report the dependency gap. Do not change sharing permissions, retrieve withdrawn content or widen scope just to complete the packet.

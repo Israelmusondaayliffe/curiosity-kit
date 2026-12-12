@@ -1,6 +1,6 @@
 # Deepening
 
-How to deepen a cluster of shallow modules safely, given its dependencies. Assumes the vocabulary in [SKILL.md](../../playbooks/codebase-design.md): **module**, **interface**, **seam**, **adapter**.
+How to deepen a cluster of shallow modules safely, given its dependencies. Assumes the vocabulary in [the codebase-design playbook](../../playbooks/codebase-design.md): **module**, **interface**, **seam**, **adapter**.
 
 ## Dependency categories
 

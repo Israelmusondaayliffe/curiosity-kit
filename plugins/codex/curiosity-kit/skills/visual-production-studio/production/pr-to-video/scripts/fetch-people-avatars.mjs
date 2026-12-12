@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Step 1 — contributor avatar fetch (NETWORK; orchestrator-invoked).
+// PR grounding — contributor avatar fetch (NETWORK; orchestrator-invoked).
 //
 // The counterpart to ingest.mjs: ingest is a pure offline transform, THIS is the
 // one network step on the people front. It reads the people list ingest produced

@@ -17,8 +17,15 @@ HF uses relative paths from the composition's `index.html`, conventionally
 ```
 
 When translating, copy the asset from `remotion-src/public/x` to
-`hf-src/assets/x`. Multiple files can be batched with a setup script;
-see T2's `setup.sh` for an example pattern.
+`hf-src/assets/x`. To copy every referenced file at once, run this from the
+directory that holds both projects:
+
+```sh
+mkdir -p hf-src/assets
+cp -R remotion-src/public/. hf-src/assets/
+```
+
+Copy only the files the composition references if `public/` holds others.
 
 ## `<Audio>`
 
@@ -133,7 +140,7 @@ Inspect what the source barrier waits for. Map images to decode readiness, fonts
 ## When the asset isn't a file
 
 If Remotion's media source is a Buffer, dataURL, or URL.createObjectURL,
-the asset doesn't exist on disk and can't be copied via setup.sh. Two
+the asset doesn't exist on disk and can't be copied from `public/`. Two
 options:
 
 1. Materialize the asset at translation time; write the buffer to a file

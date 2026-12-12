@@ -1,21 +1,9 @@
 # agent-create recipes
 
 
-## Step 2: Creative Exploration Planning
+## Exploration spread
 
-```
-DIVERSITY PLAN:
-User intent: [what they asked for]
-Diversity mode: [OPEN / DIRECTED / PARTIALLY DIRECTED]
-Strategy: [how to ensure 10 genuinely different creative directions]
-
-1. [Concept] — SAFE
-2. [Concept] — INVENTIVE
-...
-10. [Concept] — EXPERIMENTAL
-
-Anti-sameness: No two prompts feel like the same shoot ✓
-```
+If the user asks for a spread of directions, label each by risk level; count follows the request.
 
 
 ## General Text-to-Image

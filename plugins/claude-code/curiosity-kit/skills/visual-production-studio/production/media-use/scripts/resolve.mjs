@@ -4,7 +4,15 @@ import {inside,hashFile} from "../../shared-storyboard/scripts/lib/safety.mjs";
 import { existsSync, mkdirSync, rmdirSync } from "node:fs";
 import { resolve, join, extname } from "node:path";
 import { parseArgs } from "node:util";
-import { appendRecord, findByPrompt, findByEntity, nextId, typeSubdir } from "./lib/manifest.mjs";
+import {
+  appendRecord,
+  findByPrompt,
+  findByEntity,
+  findRegisteredAsset,
+  isLiveManifestRecord,
+  nextId,
+  typeSubdir,
+} from "./lib/manifest.mjs";
 import { regenerateIndex } from "./lib/index-gen.mjs";
 import { cacheGet, cacheGetByEntity, importFromCache, promote } from "./lib/cache.mjs";
 import { getProvider, listTypes } from "./lib/providers.mjs";
@@ -88,31 +96,42 @@ const entity = args.entity || null;
 async function run() {
   // 1. project manifest — exact-prompt match
   const projectHit = findByPrompt(projectDir, intent, type);
-  if (projectHit && existsSync(inside(projectDir, projectHit.path)) && (!projectHit.sha256||hashFile(inside(projectDir,projectHit.path))===projectHit.sha256)) {
+  if (projectHit && isLiveManifestRecord(projectDir, projectHit)) {
     return result(projectHit, "cached");
   }
 
   // 1b. entity match in project
   if (entity) {
     const entityHit = findByEntity(projectDir, entity);
-    if (entityHit && entityHit.type === type && existsSync(inside(projectDir, entityHit.path)) && (!entityHit.sha256||hashFile(inside(projectDir,entityHit.path))===entityHit.sha256)) {
+    if (entityHit && entityHit.type === type && isLiveManifestRecord(projectDir, entityHit)) {
       return result(entityHit, "cached");
     }
   }
 
-  // 1c. scan existing assets/ directory for unregistered matches
+  // 1c. scan existing assets/ directory; reuse already registered local files by normalized path or SHA
   const existingAsset = findExistingAsset(projectDir, intent, type);
   if (existingAsset) {
+    const assetSha = hashFile(inside(projectDir, existingAsset.relativePath));
+    const registered = findRegisteredAsset(projectDir, {
+      path: existingAsset.relativePath,
+      sha256: assetSha,
+      type: existingAsset.type,
+    });
+    if (registered) {
+      return result(registered, "cached");
+    }
     const id = nextId(projectDir, type);
     const record = {
       id,
       type: existingAsset.type,
-      sha256:hashFile(inside(projectDir,existingAsset.relativePath)),
+      sha256: assetSha,
       path: existingAsset.relativePath,
       source: "existing",
       description: existingAsset.name.replace(/[-_]/g, " "),
-      duration:existingAsset.duration,width:existingAsset.width,height:existingAsset.height,
-      ...(entity&&{entity}),
+      duration: existingAsset.duration,
+      width: existingAsset.width,
+      height: existingAsset.height,
+      ...(entity && { entity }),
       provenance: { provider: "local", adopted: true, prompt: intent },
     };
     appendRecord(projectDir, record);
@@ -123,6 +142,8 @@ async function run() {
   // 2. global cache — exact-prompt or entity match
   const cacheHit = args["reuse-cache"] ? cacheGet(intent, type) : null;
   if (cacheHit) {
+    const alreadyLocal = findRegisteredAsset(projectDir, { sha256: cacheHit.sha, type });
+    if (alreadyLocal) return result(alreadyLocal, "cached");
     const id = nextId(projectDir, type);
     const ext = extname(cacheHit.cached_path);
     const localPath = `.media/${typeSubdir(type)}/${id}${ext}`;
@@ -137,6 +158,8 @@ async function run() {
   if (entity && args["reuse-cache"]) {
     const entityCacheHit = cacheGetByEntity(entity);
     if (entityCacheHit && entityCacheHit.type === type) {
+      const alreadyLocal = findRegisteredAsset(projectDir, { sha256: entityCacheHit.sha, type });
+      if (alreadyLocal) return result(alreadyLocal, "cached");
       const id = nextId(projectDir, type);
       const ext = extname(entityCacheHit.cached_path);
       const localPath = `.media/${typeSubdir(type)}/${id}${ext}`;

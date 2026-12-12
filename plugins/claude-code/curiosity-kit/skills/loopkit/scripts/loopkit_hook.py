@@ -4,12 +4,15 @@ import argparse
 import json
 import os
 import sys
-from lk_state import Fault, need, clean_path, locked, load, atomic
+# Load the sibling modules from this directory even under python3 -I or -P, and write no bytecode into the package.
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lk_state import Fault, need, locked, load, atomic
 from loopkit import checkpoint
 from lk_binding import resolve, canonical
 
-# SessionStart sources that restore a checkpoint. Claude Code reports `fork` for forked sessions
-# (since 2.1.214); Codex keeps its own set.
+# SessionStart sources that restore a checkpoint. Claude Code reports `fork` for forked sessions;
+# Codex keeps its own set.
 SESSION_SOURCES = {"claude-code": {"startup", "resume", "compact", "fork"},
                    "codex": {"startup", "resume", "compact"}}
 

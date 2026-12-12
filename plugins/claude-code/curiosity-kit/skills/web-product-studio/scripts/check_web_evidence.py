@@ -13,6 +13,15 @@ from urllib.parse import urlsplit
 KINDS = ('route', 'flow', 'visual-contract', 'visual-review', 'sites')
 STATUS = ('unrun', 'passed', 'failed', 'blocked')
 HASH = re.compile(r'^[0-9a-f]{64}$')
+# Edition setting: this edition has no default visual library for Sites
+# (playbooks/sites-artifact.md, section 3). A record may declare one in
+# sources.primary_library; a final record then inspects a source of that type or
+# gives the reason in the waiver field. Older records may carry
+# midjourney_waiver_reason, which still counts for a declared midjourney library.
+PRIMARY_LIBRARY = None
+PRIMARY_LIBRARY_WAIVER = 'primary_library_waiver_reason'
+LEGACY_WAIVER = 'midjourney_waiver_reason'
+SOURCE_TYPES = ('explicit-reference', 'visual-library', 'midjourney', 'google-flow', 'flora', 'local-file', 'public-research', 'generated')
 
 
 def _json(payload):
@@ -350,7 +359,12 @@ class Check:
         self.text(rid, at + '.reviewer.id')
         authors = self.texts(contract.get('author_ids'), at + '.contract.author_ids', 1)
         builders = self.texts(contract.get('builder_ids'), at + '.contract.builder_ids', 1)
-        if reviewer.get('independent') is not True or (isinstance(rid, str) and rid in authors + builders):
+        # The final review is the independent one. A spike review may be the builder's own
+        # check if it says so (independent: false); an independence claim must still hold.
+        self.boolean(reviewer.get('independent'), at + '.reviewer.independent')
+        if d.get('state') == 'final-reviewed' and reviewer.get('independent') is not True:
+            self.error(at + '.reviewer', 'final review must be independent')
+        if reviewer.get('independent') is True and isinstance(rid, str) and rid in authors + builders:
             self.error(at + '.reviewer', 'reviewer must be distinct from every builder and contract author')
         self.binding(reviewer.get('receipt'), at + '.reviewer.receipt')
         captures = self.items(d.get('captures'), at + '.captures', 1)
@@ -487,16 +501,23 @@ class Check:
         self.enum(delivery.get('audience'), audiences, at + '.brief.delivery.audience')
         self.boolean(delivery.get('anonymous_test_required'), at + '.brief.delivery.anonymous_test_required')
         public = delivery.get('audience') == 'public' or delivery.get('mode') == 'public'
+        if 'independent_review_required' in delivery:
+            self.boolean(delivery['independent_review_required'], at + '.brief.delivery.independent_review_required')
         if public and delivery.get('anonymous_test_required') is not True:
             self.error(at + '.brief.delivery', 'public delivery requires anonymous testing')
         sources = self.obj(d.get('sources'), at + '.sources')
         self.boolean(sources.get('inspection_complete'), at + '.sources.inspection_complete')
+        library = sources.get('primary_library')
+        if library is None:
+            library = PRIMARY_LIBRARY
+        else:
+            self.enum(library, SOURCE_TYPES, at + '.sources.primary_library')
         items = self.items(sources.get('items'), at + '.sources.items', 1)
         for sid, source in items.items():
             loc = at + '.sources.items.' + sid
             self.fields(source, ('locator', 'intended_role'), loc)
             for key, choices in {
-                'source_type': ('explicit-reference', 'midjourney', 'google-flow', 'flora', 'local-file', 'public-research', 'generated'),
+                'source_type': SOURCE_TYPES,
                 'access_class': ('public', 'signed-in', 'private', 'local'),
                 'ownership': ('user-owned', 'licensed', 'public-domain', 'third-party', 'unresolved'),
                 'prompt_status': ('exact', 'workflow', 'private', 'unavailable', 'not-applicable'),
@@ -591,8 +612,15 @@ class Check:
         self.enum(build.get('status'), STATUS, at + '.release.build.status')
         self.binding(build.get('evidence'), at + '.release.build.evidence', not final)
         review = self.obj(release.get('review'), at + '.release.review')
-        self.enum(review.get('status'), STATUS, at + '.release.review.status')
-        self.binding(review.get('evidence'), at + '.release.review.evidence', not final)
+        self.enum(review.get('status'), STATUS + ('not-required',), at + '.release.review.status')
+        review_waived = review.get('status') == 'not-required'
+        if review_waived and (public or delivery.get('independent_review_required') is True):
+            self.error(at + '.release.review', 'public or declared consequential delivery requires independent review')
+        if review_waived and review.get('evaluator') is not None:
+            self.error(at + '.release.review.evaluator', 'must be absent or null when review is not required')
+        if review_waived and review.get('evidence') is not None:
+            self.error(at + '.release.review.evidence', 'must be null when review is not required')
+        self.binding(review.get('evidence'), at + '.release.review.evidence', not final or review_waived)
         builder_ids = self.texts(review.get('builder_ids'), at + '.release.review.builder_ids', int(final))
         sites = self.obj(release.get('sites'), at + '.release.sites')
         self.enum(sites.get('deployment_status'), ('not-requested', 'unrun', 'pending', 'succeeded', 'failed'), at + '.release.sites.deployment_status')
@@ -612,8 +640,8 @@ class Check:
                     self.error(at + '.release.public_source_ids', 'source must be selected, inspected, allowed and explicitly projected')
         self.texts(release.get('unresolved_non_blocking'), at + '.release.unresolved_non_blocking')
         if not final:
-            for value, loc in ((build.get('status'), '.build.status'), (review.get('status'), '.review.status')):
-                if value != 'unrun':
+            for value, loc in ((build.get('status'), '.build.status'), (None if review_waived else review.get('status'), '.review.status')):
+                if value not in (None, 'unrun'):
                     self.error(at + '.release' + loc, 'planned record cannot claim execution')
             if sites.get('deployment_status') not in ('unrun', 'not-requested') or health.get('status') not in ('unrun', 'not-required') or access.get('anonymous_test_status') not in ('unrun', 'not-required'):
                 self.error(at + '.release', 'planned record cannot claim deployment/health/access success')
@@ -622,17 +650,24 @@ class Check:
             return
         if sources.get('inspection_complete') is not True:
             self.error(at + '.sources', 'final source inspection must be complete')
-        if not any(s.get('source_type') == 'midjourney' and s.get('inspected') is True for s in items.values()):
-            self.text(sources.get('midjourney_waiver_reason'), at + '.sources.midjourney_waiver_reason')
+        waiver = sources.get(PRIMARY_LIBRARY_WAIVER)
+        if waiver is None and library == 'midjourney':
+            waiver = sources.get(LEGACY_WAIVER)
+        if (isinstance(library, str) and library in SOURCE_TYPES
+                and not any(s.get('source_type') == library and s.get('inspected') is True for s in items.values())
+                and not (isinstance(waiver, str) and waiver.strip())):
+            self.error(at + '.sources.' + PRIMARY_LIBRARY_WAIVER, 'required when no inspected ' + library
+                       + ' source exists; give the reason it is not relevant, superseded by a supplied reference or unavailable')
         for sid in set(content_ids + authority_ids):
             if sid in items and (sid not in selected or items[sid].get('inspected') is not True):
                 self.error(at + '.sources.' + sid, 'final used source must be selected and inspected')
         self.fields(build, ('id', 'command'), at + '.release.build')
-        if build.get('status') != 'passed' or review.get('status') != 'passed':
-            self.error(at + '.release', 'final build and review must pass')
-        self.text(review.get('evaluator'), at + '.release.review.evaluator')
-        if isinstance(review.get('evaluator'), str) and review['evaluator'] in builder_ids:
-            self.error(at + '.release.review', 'evaluator must differ from builders')
+        if build.get('status') != 'passed' or (review.get('status') != 'passed' and not review_waived):
+            self.error(at + '.release', 'final build and required review must pass')
+        if not review_waived:
+            self.text(review.get('evaluator'), at + '.release.review.evaluator')
+            if isinstance(review.get('evaluator'), str) and review['evaluator'] in builder_ids:
+                self.error(at + '.release.review', 'evaluator must differ from builders')
         flow = self.linked(release.get('flow'), 'flow', at + '.release.flow', d.get('task_id'), True)
         flow_build = flow.get('build') if isinstance(flow.get('build'), dict) else {}
         if flow_build.get('id') != build.get('id') or flow_build.get('source') != release.get('source'):

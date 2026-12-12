@@ -1,7 +1,9 @@
 """Deterministic over-constraint scan of persistent context. Read-only.
 
 It finds the line-level patterns the context doctrine treats as model compensation
-and the file-level shapes that suggest progressive disclosure. Judgement about
+and the file-level shapes that suggest progressive disclosure. Advisory unhobbling
+categories (boosters, rituals, stacked review, scaffolds, delegation, fixed sequences,
+small caps) only flag lines for review; they never change the exit status. Judgement about
 user policy versus compensation stays with the agent; the scanner only supplies evidence.
 """
 from __future__ import annotations
@@ -83,6 +85,112 @@ RULES: dict[str, tuple[str, str, str, list[re.Pattern]]] = {
     )),
 }
 
+_N = r"(?:\d+|two|three|four|five|six|seven|eight|nine|ten)"
+
+# Advisory unhobbling signals: WARN or INFO with action "review", never FAIL, so they never change the exit
+# status. A match whose own sentence names the pattern to forbid or describe it (DESCRIPTIVE) is not flagged.
+ADVISORY: dict[str, tuple[str, str, list[re.Pattern]]] = {
+    "booster": (WARN, "Emphasis written for weaker models can make capable models over-cautious. Keep it only where it states real policy.", [
+        re.compile(r"(?i)\bbe (?:very |extra |really )?careful\b|\bextra careful\b|\bthink (?:very|really|extra) (?:carefully|hard|deeply)\b"),
+        re.compile(r"(?<!YOU )\bMUST\b(?! NOT)"),
+    ]),
+    "verification-ritual": (WARN, "Repeat-the-check rituals add cost without new evidence. One final check against written criteria usually suffices.", _rx(
+        r"\blook (?:it |them |this )?up again\b",
+        r"\bre-?check (?:every|each)\b",
+        r"\bre-?read (?:the|your) (?:output|answer|response|draft)\b",
+        r"\bgo back and (?:check|verify)\b",
+        r"\bconfirm (?:it |this )?(?:again|once more)\b",
+    )),
+    "stacked-review": (WARN, "Per-step or stacked reviewers add cost without accuracy gains. Prefer one final reviewer over a few rounds, unless a written policy requires more.", _rx(
+        rf"(?P<prohibition>\bnever\s+(?:use\s+)?)?\b{_N} (?:independent |separate |parallel )?(?:reviewers|judges|critics|verifiers)\b",
+        r"\breview(?:s|ed|ing)? (?:after|at|on|for) (?:each|every) (?:step|stage|phase|task|tool call|milestone|edit|change|commit)\b",
+        r"\breviewers? (?:for|per|on) (?:each|every)\b",
+        r"\bafter (?:each|every) (?:step|stage|phase|task|edit|change),? (?:run |have |get |do )?(?:a |an )?(?:independent )?review",
+    )),
+    "reasoning-scaffold": (WARN, "Prompted reasoning scaffolds duplicate the host's own reasoning. Prefer the host's reasoning or effort settings.", _rx(
+        r"<(?:brainstorm|think|analysis|thoughts?|inner_monologue)>",
+        r"\bthink tool\b",
+        r"\bwrite out (?:your |its )?(?:reasoning|thinking|thoughts)\b",
+        r"\bbefore (?:answering|responding|you answer|you respond),? (?:first )?(?:list|brainstorm|outline|write out)\b",
+    )),
+    "mandatory-delegation": (WARN, "Fixed team sizes and mandatory delegation mis-size work. Say when delegation helps and let the task set the count.", _rx(
+        r"\b(?:always|must) delegate\b",
+        rf"\bat least {_N} (?:sub-?agents|agents|workers|helpers)\b",
+        rf"(?P<prohibition>\bnever\s+)?\b(?:spawn|launch|use exactly|exactly) {_N} (?:sub-?agents|parallel agents|agents|workers)\b",
+        r"\b(?:each|every) (?:file|item|task|ticket) (?:to|gets) (?:its own|a separate|a) (?:worker|agent|sub-?agent)\b",
+    )),
+    "fixed-sequence": (INFO, "A fixed order without a stated reason narrows how a capable model works. Say when and why the order matters, or drop it.", _rx(
+        r"\bfollow (?:these|the) (?:\d+ |exact )?steps (?:in order|exactly)\b",
+        r"\bin exactly this order\b",
+    )),
+}
+SMALL_CAP = 20
+SMALL_TOKEN_CAP = 4000
+# Read a complete cap, not the first group of a number such as 8,000.
+# A suffix, decimal or exponent (8k, 8.5, 1e4) is not a supported literal, so no cap is read from it.
+CAP_NUMBER = r"(?:\d{1,3}(?:[,_]\d{3})+|\d+)(?!\w|[,_.]\d)"
+CAP = re.compile(rf"\bmax[_ -]?(?P<u1>turns|steps|iterations|tool[_ ]calls|tokens)\s*[:=]\s*(?P<n1>{CAP_NUMBER})"
+                 rf"|\bstop after (?P<n2>{CAP_NUMBER}) (?P<u2>turns|steps|tool calls|attempts|iterations)\b"
+                 rf"|\b(?:limit|cap)\b.{{0,40}}?\bto (?P<n3>{CAP_NUMBER}) (?P<u3>tool calls|turns|steps|iterations|tokens)\b", re.IGNORECASE)
+CAP_REASON = ("A small fixed cap can end useful work early. Size it to the task, give the run a time or progress signal, "
+              "and say how it reports a blocker.")
+STEP_HEAD = re.compile(r"^\s{0,3}(?:#{1,6}\s*|\*\*)(?:step|phase|stage)\s+\d+\b", re.IGNORECASE)
+REASON_WORD = re.compile(r"\b(?:because|so that|why|otherwise|the reason)\b", re.IGNORECASE)
+STEP_LIMIT = 5
+
+
+SENTENCE_END = re.compile(r"[.!?;]\s")
+
+
+ADVERSATIVE = re.compile(r"\s(?:but|however)\b", re.IGNORECASE)
+NEGATING = re.compile(r"not|don't|avoid|never write|never add|no need|do not (?:use|add|write|instruct)", re.IGNORECASE)
+
+
+def _described(line: str, start: int, end: int) -> bool:
+    """Whether the match at start..end is named to forbid or describe it (DESCRIPTIVE).
+
+    A negating word counts only inside the match's own clause, bounded by "but"/"however" on both
+    sides, so a prohibition in the other clause of a mixed sentence never hides a requirement in
+    either order. Other descriptive words (removed, legacy, rather than...) cover the whole sentence."""
+    before = [m.end() for m in SENTENCE_END.finditer(line, 0, start)]
+    begin = before[-1] if before else 0
+    after = SENTENCE_END.search(line, end)
+    stop = after.start() + 1 if after else len(line)
+    turns = [m.end() for m in ADVERSATIVE.finditer(line, begin, start)]
+    turn = ADVERSATIVE.search(line, end, stop)
+    clause = line[turns[-1] if turns else begin:turn.start() if turn else stop]
+    return bool(DESCRIPTIVE.search(clause)) or any(
+        not NEGATING.fullmatch(m.group(0)) for m in DESCRIPTIVE.finditer(line[begin:stop]))
+
+
+CLAUSE_END = re.compile(r"[.!?;,:]\s|\s(?:but|then|however)\s", re.IGNORECASE)
+# A plain negation earlier in the match's own clause forbids the action rather than requiring it.
+NEGATED = re.compile(r"\b(?:never|not|no|don't|avoid|without)\b", re.IGNORECASE)
+
+
+def _negated(line: str, start: int) -> bool:
+    ends = [m.end() for m in CLAUSE_END.finditer(line, 0, start)]
+    return bool(NEGATED.search(line[ends[-1] if ends else 0:start]))
+
+
+def _flagged(patterns: list[re.Pattern], line: str) -> bool:
+    return any(not m.groupdict().get("prohibition") and not _negated(line, m.start())
+               and not _described(line, m.start(), m.end())
+               for p in patterns for m in p.finditer(line))
+
+
+def _small_cap(line: str) -> bool:
+    for match in CAP.finditer(line):
+        if _described(line, match.start(), match.end()):
+            continue
+        unit = next(match.group(k) for k in ("u1", "u2", "u3") if match.group(k))
+        digits = next(match.group(k) for k in ("n1", "n2", "n3") if match.group(k))
+        number = int(digits.replace(",", "").replace("_", ""))
+        if number <= (SMALL_TOKEN_CAP if unit.lower() == "tokens" else SMALL_CAP):
+            return True
+    return False
+
+
 DESCRIPTIVE = re.compile(
     r"\b(?:not|never write|never add|avoid|remove[sd]?|removing|removal|delete[sd]?|cut|strip|ban(?:ned)?|"
     r"forbid(?:den)?|instead of|rather than|no need|legacy|obsolete|stale|used to|previously|anti-pattern|"
@@ -111,6 +219,8 @@ def scan_text(path: str, text: str, long_run: bool = False, verification_policy:
     prohibitions = 0
     examples = 0
     body_words = 0
+    steps = 0
+    reasons = 0
     catalogue = CATALOGUE in head
     for number, line in enumerate(lines, 1):
         marker = FENCE.match(line)
@@ -142,7 +252,22 @@ def scan_text(path: str, text: str, long_run: bool = False, verification_policy:
                 level, note = INFO, "Kept as the one test-your-work line under --verification-policy keep-one. " + reason
             findings.append({"file": path, "line": number, "category": category, "severity": level,
                              "text": line.strip()[:240], "reason": note, "action": action})
+        if STEP_HEAD.match(line):
+            steps += 1
+        if REASON_WORD.search(line):
+            reasons += 1
+        for category, (level, note, patterns) in ADVISORY.items():
+            if _flagged(patterns, line):
+                findings.append({"file": path, "line": number, "category": category, "severity": level,
+                                 "text": line.strip()[:240], "reason": note, "action": "review"})
+        if _small_cap(line):
+            findings.append({"file": path, "line": number, "category": "undersized-limit", "severity": INFO,
+                             "text": line.strip()[:240], "reason": CAP_REASON, "action": "review"})
     if not catalogue:
+        if steps >= STEP_LIMIT and not reasons:
+            findings.append({"file": path, "line": 0, "category": "fixed-sequence", "severity": INFO,
+                             "text": f"{steps} numbered step or phase headings and no reason line",
+                             "reason": ADVISORY["fixed-sequence"][1], "action": "review"})
         if prohibitions >= PROHIBITION_LIMIT:
             findings.append({"file": path, "line": 0, "category": "prohibition-density", "severity": WARN,
                              "text": f"{prohibitions} prohibition lines",

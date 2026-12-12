@@ -1,6 +1,6 @@
 # Anthropic: Claude model-specific prompting
 
-Checked 2026-10-09 UTC. Dates of guide publication/update were not displayed. Release dates below come from the [catalog](https://platform.claude.com/docs/en/models/overview) and model pages, not page freshness. Documentary guidance only; access and runtime behavior untested. Choose Claude API, Bedrock, Google Cloud, Managed Agents or Claude product before configuring. Only load the matching sections and linked compatibility material.
+Checked 2026-10-09 UTC. Dates of guide publication/update were not displayed. Two later engineering articles were read on 2026-12-11; see [harness structure and verification](#harness-structure-and-verification-engineering-articles-read-2026-12-11). Release dates below come from the [catalog](https://platform.claude.com/docs/en/models/overview) and model pages, not page freshness. Documentary guidance only; access and runtime behavior untested. Choose Claude API, Bedrock, Google Cloud, Managed Agents or Claude product before configuring. Only load the matching sections and linked compatibility material.
 
 ## Fable/Mythos 5.1 and inherited Fable 5
 
@@ -55,6 +55,14 @@ Original adjustment:
 Rechecked 2026-10-09 in the [Opus 5.5 guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#safeguard-refusals) and [Fable 5.1 guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1). Both models run safety classifiers. A decline is a normal response with `stop_reason: "refusal"` and `stop_details` naming the category; Opus 5.5 lists biology, cybersecurity and `reasoning_extraction`. A prompt, skill or tool description that asks the model to write out or reproduce its reasoning in the response may be declined as `reasoning_extraction`, and server-side fallback returns that category instead of retrying it. When migrating, remove such instructions and ask for a short explanation or action summary, or read `display: "summarized"` thinking blocks. Never reword a request to get past a classifier.
 
 Progress notes between tool calls arrive as `thinking` blocks whose text is empty under the default `display: "omitted"`, so a client that renders only `text` blocks looks silent. Check block handling and set `display: "updates"` (beta header `thinking-display-updates-2026-08-18`) before adding narration instructions to the prompt.
+
+## Harness structure and verification (engineering articles, read 2026-12-11)
+
+Lance Martin, [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/), 2026-12-08: remove redundant rechecks and routine intermediate reviewers that add no evidence. Check finished work against clear completion criteria, send specific failures back and bound retries. Keep actual approvals, hard limits and checks that prove a requirement. The reported cost example was a vendor toy support-desk benchmark, not a measurement of this workload.
+
+Addy Osmani, [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/), 2026-11-16: run the changed user workflow end to end when authorized and available. Run cheap checks first, use property or differential tests when they address a real risk, and keep the verifier independent of the change being judged. Carry evidence forward across review rounds and escalate persistent failures. The team’s three-round escalation is an example, not a global limit.
+
+Remove duplicate checks, not evidence. An authorized end-to-end run or a required independent judgment is not a ritual. If the necessary environment or permission is missing, state what was checked and what remains unverified.
 
 ## Shared application and coverage limits
 

@@ -13,7 +13,6 @@ import statistics
 import sys
 import tempfile
 import uuid
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

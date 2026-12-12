@@ -16,7 +16,7 @@
 //
 // CAPTION LOOK — two sources, picked automatically:
 //   1. PRESET SKIN (preferred). If a project-local `.hyperframes/caption-skin.html`
-//      exists (Step 2 copies the chosen frame-preset's skin into the project), it is
+//      exists (frame-setup copies the chosen frame-preset's skin into the project), it is
 //      the caption look.
 //      It is a brand-token-strict skin with three reserved holes; this script fills them
 //      and wraps the result in a <template> for the engine:
@@ -26,7 +26,7 @@
 //          frame.md (colors + fonts), mapped to a fixed semantic vocab every skin shares:
 //          --cap-ink / --cap-canvas / --cap-accent / --cap-accent-2 / --font-display /
 //          --font-body, plus --cap-band-top / --cap-band-height (the keep-out band).
-//      So the brand-token overlay from Step 2 flows into the captions automatically.
+//      So the brand-token overlay from frame-setup flows into the captions automatically.
 //   2. DEFAULT (fallback). No skin file → the built-in Roboto/black pill (buildCaptionsHtml).
 //
 // Grouping mirrors the proven heuristics (frame boundary · sentence-end punct ·
@@ -416,7 +416,7 @@ function brandFontFaces(framePath, hyperframesDir) {
 
 // frame.md colors:/typography: → a :root token block, mapped to the fixed semantic
 // vocab every preset skin references. Robust to per-preset key names: colors are
-// matched by name, then by luminance. Brand-token overlay (Step 2) flows through
+// matched by name, then by luminance. Brand-token overlay from frame-setup flows through
 // because the values come from the project's frame.md. No frame.md → band vars only.
 function frameTokensCss(framePath, H) {
   const band = captionBand(H);

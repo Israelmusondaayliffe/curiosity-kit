@@ -21,7 +21,7 @@ Use stable short item IDs when several outputs will reuse the same evidence. A s
 - Knowledge that could help later work. Distinguish observed facts, explanations, interpretations, procedures, stories and hypothetical examples.
 - Possible derivatives. Mark them as new writing or proposals, separate from faithful extraction.
 
-Read a short answer together with its question and recommendation. If their polarity makes the answer ambiguous, record the ambiguity. A third party's partial answer may settle a fact without approving a course of action. An agent-generated prototype is a proposal until acceptance is evidenced.
+An agent-generated prototype is a proposal until acceptance is evidenced.
 
 Preserve every contributing source's authorship and origin where known. A compilation in one voice does not make its compiler the author of all ideas or quotations. Unknown attribution remains unknown. Do not present a paraphrase in quotation marks. Preserve fictional material as fictional, and do not convert a proposed example into a reported customer incident.
 

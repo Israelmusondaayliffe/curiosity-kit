@@ -7,9 +7,9 @@ Structured format for multi-shot prompts. Cleaner than "SHOT 1 / SHOT 2" labels.
 
 ```
 Style: [STYLE_FAMILY + cinematic markers: 35mm anamorphic, 24fps, film grain]. Duration: [Ns].
-[0-8s] Shot 1: [Shot name]. [Subject + action]. Camera: [movement]. Lighting: [description]. End state: [...]. [Dialogue cue if any].
-[8-16s] Shot 2: [Shot name]. [Subject + action]. Camera: [movement]. Lighting: [description]. End state: [...].
-[16-24s] Shot 3: [Shot name]. [Subject + action]. Camera: [movement]. Lighting: [description]. End state: [...].
+[0-6s] Shot 1: [Shot name]. [Subject + action]. Camera: [movement]. Lighting: [description]. End state: [...]. [Dialogue cue if any].
+[6-14s] Shot 2: [Shot name]. [Subject + action]. Camera: [movement]. Lighting: [description]. End state: [...].
+[14-24s] Shot 3: [Shot name]. [Subject + action]. Camera: [movement]. Lighting: [description]. End state: [...].
 [24-30s] Shot 4: [Shot name]. [Closing beat]. End state: [...].
 Constraints: consistent faces and clothing, no deformation, realistic physics, stable proportions. Same face, same hairstyle, same outfit where visible unless the brief changes it. No subtitles, no background music.
 Audio: [ambient], [foreground sound], [music or score, or the [SOUND] foley-only directive].

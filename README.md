@@ -39,13 +39,13 @@ After installation, check `codex plugin list` or `claude plugin list`, then open
 Ask Work to fetch and install the [Work ZIP](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-chatgpt.zip) from this repository, then verify the installed plugin in a fresh Work chat. See [the guide](INSTALL.md#chatgpt-work) for the install message and help with any account controls that need your action.
 
 <a id="chatgpt-web"></a>
-The previous ChatGPT download URL still works; it now contains the 0.1.4 package. Use the plugin ZIP, not GitHub's whole-repository Download ZIP. Attaching a ZIP to a chat does not by itself install a plugin.
+The ChatGPT download link has not changed; it always serves the current package. Use the plugin ZIP, not GitHub's whole-repository Download ZIP. Attaching a ZIP to a chat does not by itself install a plugin.
 
 ### Claude app / Cowork
 
 Ask Claude to fetch and install the [Claude ZIP](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-claude.zip) from this repository, then verify Chief of Staff in a fresh session. See [the guide](INSTALL.md#claude-app--cowork) for the install message, repository alternative and any controls that need your action.
 
-Both ZIPs match the committed 0.1.4 host payloads and pass archive-integrity checks. This update does not claim a fresh native ZIP installation in either app. Existing account installations need their own update. Read [Data handling](#data-handling) and [Cloud and hooks](#cloud-and-hooks) before use.
+Both ZIPs match the committed host payloads, and the build tests check this. A matching ZIP does not prove a native installation in your app; [readiness](READINESS.md) records what each release verified. Existing account installations need their own update. Read [Data handling](#data-handling) and [Cloud and hooks](#cloud-and-hooks) before use.
 
 No separate Curiosity Kit installer or mandatory setup interview is needed. For removal, use `codex plugin remove curiosity-kit@curiosity-kit` or `claude plugin uninstall curiosity-kit@curiosity-kit`, or the app's plugin controls.
 
@@ -97,7 +97,7 @@ The links open each skill's full instructions. You don't need to read the whole 
 - [Strategy Room](skills/strategy-room/SKILL.md): examine assumptions, compare alternatives and work through decisions before committing.
 - [Knowledge Work Superpowers](skills/knowledge-work-superpowers/SKILL.md): investigate substantial questions across sources and produce complete, evidence-backed work.
 - [Last30Days](skills/last30days/SKILL.md): research recent public evidence and work with selected local research records and briefs.
-- [Founder Revenue Engine](skills/founder-revenue-engine/SKILL.md): interpret business signals, clarify customers and offers, and prepare commercial work.
+- [Founder Revenue Studio](skills/founder-revenue-engine/SKILL.md): interpret business signals, clarify customers and offers, and prepare commercial work.
 - [Matt method library](skills/matt-pocock-knowledge-work/SKILL.md): explicitly selected Matt Pocock methods for interviews, specifications, engineering, research, teaching and writing. It preserves 39 named methods through 38 local playbooks.
 
 ### Write, explain and create
@@ -189,7 +189,7 @@ The source is in `skills/`; `adapters/` supplies host metadata. Build with Pytho
 python3 -B build/package.py --out build/out
 ```
 
-The builder validates both combined packages and each standalone skill. It does not install anything. Committed `plugins/` payloads must match the build. See [contributor notes](AGENTS.md) and [readiness](READINESS.md).
+The builder validates both combined packages and each standalone skill. It does not install anything. Committed `plugins/` payloads must match the build. To regenerate the two ZIPs in `downloads/`, add `--zips downloads`; the same payload always gives the same ZIP bytes, and the build tests check this. See [contributor notes](AGENTS.md) and [readiness](READINESS.md).
 
 ## Credits and licenses
 

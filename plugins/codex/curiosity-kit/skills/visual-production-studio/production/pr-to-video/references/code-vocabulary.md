@@ -7,15 +7,15 @@ PR videos run on two kinds of moving picture: **code** (the lines that changed) 
 For code beats the registry ships purpose-built **code animation blocks** that render a diff, a typed-on snippet, a morph, a highlight, a scroll, or a 3D/particle/dissolve reveal; far better than hand-built motion.
 **Reach for one of these first** for any code beat; fall back to hand-authored composition only when none fits.
 
-- **Step 4 (visual design):** for each `diff` / `before_after` / code beat, name the block in the frame's `scene` (e.g. "the `request()` retry block, ~6 lines, `code-diff`"). One judgment call: which block.
-- **Step 5 (frame worker):** install the named block and fill it with the real diff/snippet (below). The block is the frame's centerpiece, composited onto claude's navy **Code Surface**.
+- **Visual design** ([visual-design.md](visual-design.md)): for each `diff` / `before_after` / code beat, name the block in the frame's `scene` (e.g. "the `request()` retry block, ~6 lines, `code-diff`"). One judgment call: which block.
+- **Frame building** ([frame-worker.md](../sub-agents/frame-worker.md)): reuse the orchestrator-installed block (registry additions require explicit user authorization and happen once before parallel workers) and fill it with the real diff/snippet (below). The block is the frame's centerpiece, composited onto claude's navy **Code Surface**.
 
 ## Install + use
 
-Every block installs the same way (confirmed `packages/cli/src/commands/add.ts`):
+Every block installs the same way via the resolved locally installed HyperFrames CLI (never an implicit `npx` download; adding a new registry block requires explicit user authorization):
 
 ```bash
-npx hyperframes add <block-name>     # writes compositions/<block-name>.html
+<hyperframes-cli> add <block-name>     # writes compositions/<block-name>.html
 ```
 
 It is a self-contained sub-composition (inlined engine; a paused GSAP timeline the engine seeks per frame). Mount it in the frame as a sub-composition clip:
@@ -63,7 +63,7 @@ The timeline registers synchronously at `window.__timelines[id]`. All blocks are
 
 ## The `code-snippet-*` theme family (standalone, not palettes)
 
-These are **NOT palettes you attach to the animation blocks**: each is its own ready-made ~11–12s composition rendering a full developer UI with baked typing and its own timeline. Use one when you want **ambient realistic context** (a real IDE or terminal on screen), not a focused diff. Install the specific one: `npx hyperframes add code-snippet-<name>`.
+These are **NOT palettes you attach to the animation blocks**: each is its own ready-made ~11–12s composition rendering a full developer UI with baked typing and its own timeline. Use one when you want **ambient realistic context** (a real IDE or terminal on screen), not a focused diff. Install the specific one with the resolved locally installed CLI only after explicit user authorization: `<hyperframes-cli> add code-snippet-<name>`.
 
 - **VS Code workbench (12):** full VS Code window (activity bar, file-tree, tabs, editor with per-char typing, integrated terminal running `pytest`, status bar) in each theme. `dark-plus`, `light-plus`, `dark-modern`, `light-modern`, `dark-2026`, `light-2026`, `monokai`, `solarized-light`, `visual-studio-dark`, `visual-studio-light`, `high-contrast`, `high-contrast-light`. (Each pulls a `background.jpeg` into `assets/`.)
 - **Apple Terminal (12):** macOS Terminal.app window typing a shell command per profile. `apple-terminal-` + `basic`, `clear-dark`, `clear-light`, `grass`, `homebrew`, `man-page`, `novel`, `ocean`, `pro`, `red-sands`, `silver-aerogel`, `solid-colors`.
@@ -80,7 +80,7 @@ A mechanism beat is **not** a registry `code-*` block. It is one of:
 - a **`flowchart` / `flowchart-vertical`** registry block: a process / pipeline / state flow; **or**
 - a **`data-chart`** registry block: a perf / metric comparison (two bars or timelines racing).
 
-`flowchart`, `flowchart-vertical`, and `data-chart` install exactly like a code block (`npx hyperframes add <name>`) and mount as a sub-composition, so when a `mechanism` frame names one in its `scene`, Step 5 pre-installs it alongside the `code-*` blocks. An invented SVG/GSAP diagram needs no install (the worker hand-builds it).
+`flowchart`, `flowchart-vertical`, and `data-chart` install the same way via the resolved locally installed CLI (`<hyperframes-cli> add <name>`, with explicit user authorization) and mount as a sub-composition, so when a `mechanism` frame names one in its `scene`, the orchestrator pre-installs it alongside the `code-*` blocks before frame building. An invented SVG/GSAP diagram needs no install (the worker hand-builds it).
 
 **What to animate, by what the change touches** (the menu story-design plans from):
 
@@ -94,7 +94,7 @@ A mechanism beat is **not** a registry `code-*` block. It is one of:
 | Refactor / migration            | a tangled call-graph untangling; same inputs → same outputs             | `flowchart` / invented |
 | New endpoint / pipeline / state | data flowing the new path; a state machine lighting up step by step     | `flowchart-vertical`   |
 
-Unlike a `code-*` block (which owns its own animation), the diagram's motion is **yours**; sequence ≥3 effects into entrance (draw the nodes / lanes) → development (run the flow) → settle (the resolved state + one coral emphasis). Never let it enter then freeze.
+Unlike a `code-*` block (which owns its own animation), the diagram's motion is **yours**; sequence the cited effects into entrance (draw the nodes / lanes) → development (run the flow) → settle (the resolved state + one coral emphasis). Never let it enter then freeze.
 
 ## PR beat → block cheat-sheet
 

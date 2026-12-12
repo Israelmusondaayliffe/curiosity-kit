@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Step 1 — PR ingest (deterministic; no subagent; NO network).
+// PR grounding — PR ingest (deterministic; no subagent; NO network).
 //
-// Pure transform. The orchestrator (SKILL.md Step 1) runs `gh` itself so auth /
+// Pure transform. The orchestrator (METHOD.md Ground the change) runs `gh` itself so auth /
 // not-found / private-repo errors surface with gh's own stderr; THIS script never
 // touches the network. It only folds the two gh artifacts into the synthetic
-// capture package the shared Gen-B backend (build-frame / captions / assemble-index)
-// expects — the same shape faceless-explainer's Step 1 writes by hand, so the
+// capture package the shared storyboard backend (build-frame / captions / assemble-index)
+// expects — the same shape faceless-explainer writes by hand, so the
 // whole downstream runs unchanged. `capture/extracted/` is kept (no website was
 // captured — the PR is ingested into the same folder the engine reads by default).
 //

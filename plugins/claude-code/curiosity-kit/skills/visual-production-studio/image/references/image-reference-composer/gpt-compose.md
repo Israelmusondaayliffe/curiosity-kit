@@ -1,7 +1,7 @@
 # agent-compose recipes
 
 
-## Step 1: Describe each upload
+## Describe each upload
 
 ```
 UPLOADED REFERENCES:
@@ -136,7 +136,7 @@ SEARCH active: [yes + topic] OR [no].
 ## Prompt templates: system prompt format (for compose batches)
 
 ```
-Generate [N up to 8] separate [aspect ratio] images as a coordinated multi-composition batch using the uploaded references. All [N] share one visual DNA. Composition and narrative context vary across the batch. Reference identities, role assignments, lighting unification hold.
+Generate [N: the requested count; confirm the selected tool's current limit in the model profile] separate [aspect ratio] images as a coordinated multi-composition batch using the uploaded references. All [N] share one visual DNA. Composition and narrative context vary across the batch. Reference identities, role assignments, lighting unification hold.
 
 <reference>
 Reference 1: [full identity description: face, hair, wardrobe, markers, style anchor].
@@ -245,7 +245,7 @@ VERIFY: Before showing output, verify wardrobe details match the reference. Veri
 ## Multi-character ensemble
 
 ```
-PLAN: Each character's identity anchor stated. Ensemble maximum: 4 references for fidelity. Spatial arrangement and unified lighting defined.
+PLAN: Each character's identity anchor stated. Reference count: [requested count; confirm the selected tool's current limit in the model profile]. Spatial arrangement and unified lighting defined.
 SEARCH: SKIP.
 GENERATE: Using the uploaded references of [Ref 1 details, Ref 2 details, Ref 3 details, Ref 4 details], create an ensemble scene. [Spatial arrangement]. [Interaction or unified activity]. [Environment]. [Unified lighting]. Preserve each character's identity. Note: limiting to 4 references maintains highest identity fidelity.
 VERIFY: Before showing output, verify each character's identity markers are intact. Verify lighting is unified across all four. Verify spatial positions match the stated arrangement.

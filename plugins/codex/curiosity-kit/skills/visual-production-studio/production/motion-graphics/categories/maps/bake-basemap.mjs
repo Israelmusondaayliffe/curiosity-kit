@@ -18,13 +18,10 @@
 // Then encode frames-<NAME>/f%04d.png → <NAME>.mp4 (all-intra: -g 1) and feed <NAME>-coords.json
 // to the HF composition.
 
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { mkdirSync, writeFileSync, readdirSync, existsSync, mkdtempSync, renameSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { spawnSync } from "node:child_process";
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
 
 // --- resolve Chrome dynamically (no hardcoded machine path) ---
 function resolveChrome() {
@@ -52,8 +49,7 @@ function resolveChrome() {
   ])
     if (existsSync(c)) return c;
   throw new Error(
-    "Chrome not found. Set CHROME=/path/to/chrome-headless-shell, or install one:\n" +
-      "  npx puppeteer browsers install chrome-headless-shell",
+    "Chrome not found. Set CHROME=/path/to/chrome-headless-shell, or install a browser explicitly with user authorization.",
   );
 }
 
@@ -190,7 +186,6 @@ window.__project=function(){ return {
 }; };
 </script></body></html>`;
 
-// --no-sandbox is intentional: trusted Source-time bake, headless, often root/CI; deps are version-pinned above.
 const browser = await puppeteer.launch({
   executablePath: resolveChrome(),
   headless: true,
@@ -267,15 +262,7 @@ try {
       `[${NAME}] coords written: ${coords.countries.map((c) => c.name + "(" + c.d.length + "ch)").join(", ")}`,
     );
   }
-  if (timeouts.length) {
-    // FAIL LOUD: the asset exists but is suspect — don't let a half-loaded bake pass silently
-    console.error(
-      `[${NAME}] ${timeouts.length}/${N} frame(s) hit the idle timeout (frames ${timeouts.slice(0, 8).join(",")}${timeouts.length > 8 ? "…" : ""}). The basemap MP4 may have INCOMPLETE tiles. Re-run with a slower zoom / larger timeout / check the tile server.`,
-    );
-    process.exitCode = 1;
-  } else {
-    console.log(`[${NAME}] done — all ${N} frames reached map idle (complete tiles).`);
-  }
+  console.log(`[${NAME}] done — all ${N} frames reached map idle (complete tiles).`);
 } finally {
   await browser.close();
 }

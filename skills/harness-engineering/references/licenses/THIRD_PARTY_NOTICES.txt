@@ -40,11 +40,11 @@ SOFTWARE.
 
 ## Wikipedia taxonomy
 
-`ai-pattern-taxonomy.md` adapts `Wikipedia:Signs of AI writing`, revision 1371562925, written by its Wikipedia contributors and maintained by WikiProject AI Cleanup:
+The pattern taxonomy in `references/unslop-method.md` and `scripts/hecore/unslop_patterns.py` adapts `Wikipedia:Signs of AI writing`, revision 1371562925, written by its Wikipedia contributors and maintained by WikiProject AI Cleanup:
 
 - source: https://en.wikipedia.org/w/index.php?oldid=1371562925&title=Wikipedia:Signs_of_AI_writing
 - contributor history: https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&action=history
 - license: Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/
 - changes: reorganized, condensed, and extended for production writing contexts outside Wikipedia
 
-The adapted `ai-pattern-taxonomy.md` file is distributed under CC BY-SA 4.0. No endorsement by Wikipedia, its contributors, WikiProject AI Cleanup, or the Wikimedia Foundation is stated or implied.
+The adapted taxonomy in `references/unslop-method.md` and `scripts/hecore/unslop_patterns.py` is distributed under CC BY-SA 4.0. No endorsement by Wikipedia, its contributors, WikiProject AI Cleanup, or the Wikimedia Foundation is stated or implied.

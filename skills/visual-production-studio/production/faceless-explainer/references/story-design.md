@@ -2,9 +2,9 @@
 
 # Story design: faceless explainer video
 
-Use this reference in Step 3 to write `STORYBOARD.md` and `SCRIPT.md` for a faceless explainer; a topic, concept, how-to, listicle, or narrative explainer built from text, with **no product, no website, and no captured assets**.
+Use this reference during story design to write `STORYBOARD.md` and `SCRIPT.md` for a faceless explainer; a topic, concept, how-to, listicle, or narrative explainer built from text, with **no product, no website, and no captured assets**.
 
-This file defines the story: what the video teaches, in what order, and why each frame exists. It does not define layout, visual effects, animation, or final markdown schemas. For exact file syntax, follow `../hyperframes-core/references/storyboard-format.md` and `../hyperframes-core/references/script-format.md`.
+This file defines the story: what the video teaches, in what order, and why each frame exists. It does not define layout, visual effects, animation, or final markdown schemas. For exact local storyboard and script syntax, follow [frame production](frame-production.md#design-and-storyboard-interface) (and installed external `hyperframes-core` format docs when present).
 
 ## Read first
 
@@ -15,7 +15,7 @@ Read these inputs before writing:
 3. `capture/extracted/visible-text.txt`: the article / notes / topic / brief (the source of **information**).
 4. `user_script.txt` and `VO_MODE`, when the user pasted a script.
 
-There is no `asset-descriptions.md` and no `capture/assets/` to inspect: this is faceless. Every visual is invented downstream (Steps 4-5); your job here is the **narrative**, not a visual asset list.
+There is no `asset-descriptions.md` and no `capture/assets/` to inspect: this is faceless. Every visual is invented downstream in [visual design](visual-design.md) and [frame building](../sub-agents/frame-worker.md); your job here is the **narrative**, not a visual asset list.
 
 ## Output
 
@@ -35,7 +35,7 @@ Reorder, merge, omit, and compress the source text into a clear teaching sequenc
 Strip the asides; surface the spine.
 **The single most common failure is paraphrasing the article in order: do not do that.** The input text is the source of information, not a story template.
 
-## Step 3 method
+## Story design method
 
 ### 1. Extract the teaching truth
 
@@ -44,7 +44,7 @@ From the brief and text, identify:
 - Audience, who the video is speaking to, and what they already (don't) know.
 - Gap or stakes: the confusion, question, or "why care" the explanation resolves.
 - Thesis: the one-line idea the viewer should walk away with.
-- Spine: the 3-6 ideas (mechanisms / steps / items / beats) that build to the thesis.
+- Spine: the key ideas (typically 3-6 mechanisms / steps / items / beats depending on scope and length; short pieces may use fewer) that build to the thesis.
 - Evidence: the concrete numbers, examples, comparisons, or worked cases that ground it.
 - Landing: the takeaway or the call to think / try / act.
 
@@ -70,7 +70,7 @@ Pick **one** structure (or explicitly name a compound). Do not splice phases fro
 | Structure           | "It is…"                                         | Use when the payload is…                                    | Body shape                                                           |
 | ------------------- | ------------------------------------------------ | ----------------------------------------------------------- | -------------------------------------------------------------------- |
 | `concept-explainer` | "what is X, and why does it matter"              | one idea/term/phenomenon the audience half-knows            | name concept → reveal mechanism layer by layer → land implication    |
-| `how-to-process`    | "here is how to do / how X works," ordered steps | a procedure or mechanism with a clear start→finish          | a 3-6 step sequence on a consistent visual stage, one move each      |
+| `how-to-process`    | "here is how to do / how X works," ordered steps | a procedure or mechanism with a clear start→finish          | an ordered sequence (often 3-6 steps) on a consistent visual stage, one move each |
 | `listicle`          | "N things about X"                               | a set of parallel, co-equal items (tips, mistakes, reasons) | hook → N roughly co-equal items → wrap; rule-of-three is strongest   |
 | `story-explainer`   | teach through a narrative arc                    | case studies, histories, cautionary tales                   | setup → tension → turn → resolution → lesson; the lesson generalizes |
 
@@ -159,8 +159,8 @@ Compound beats are often strongest, e.g. "Surprise + recognition", "Comprehensio
 
 ## The body is a sequence, not a single frame
 
-An explainer's core is almost always **3-6 body frames on a consistent visual stage**, each advancing one mechanism / step / item / layer, building understanding cumulatively.
-A single isolated body frame rarely teaches anything.
+An explainer's core is usually a **multi-frame sequence (often 3-6 body frames depending on length and complexity; concise pieces may use fewer) on a consistent visual stage**, each advancing one mechanism / step / item / layer, building understanding cumulatively.
+A single isolated body frame rarely teaches a multi-part mechanism.
 
 - **concept-explainer:** name the concept (`product_intro`) → reveal the mechanism layer by layer (a run of `feature_showcase`, interleaving `benefit_highlight` for "so what" and `social_proof` for a grounding example).
 - **how-to-process:** `feature_showcase` per step, ordered, on one stage. Carry the object being acted on across adjacent steps (see Continuity).
@@ -171,10 +171,10 @@ A single isolated body frame rarely teaches anything.
 
 This framework builds **one frame per worker**: there is no "continue run" that hands several frames to one worker. A sequence of frames reads as one continuous shot through two storyboard-level levers, both yours:
 
-1. **A consistent stage**: consecutive body frames share the same composition idea (same diagram growing, same number line, same desk), stated in each frame's `scene` so Step 4 and the workers keep the stage stable.
+1. **A consistent stage**: consecutive body frames share the same composition idea (same diagram growing, same number line, same desk), stated in each frame's `scene` so [visual design](visual-design.md) and the [frame workers](../sub-agents/frame-worker.md) keep the stage stable.
 2. **A consistent transition**: pick one seam type for a sequence (usually `push-slide <DIR>` for ordered steps, `crossfade` for a soft layer reveal) and repeat it across the run, so the frames feel like one flow rather than separate slides.
 
-When a single element genuinely _transforms_ between two ideas (a diagram node becomes a chart bar, a formula becomes its result), keep it within **one frame** as a development beat (entrance → the transform → settle) rather than splitting it across a seam; the worker owns that motion. Note the intent in the frame's `scene` / narrative; Step 4 turns it into `effects` / `blueprint`.
+When a single element genuinely _transforms_ between two ideas (a diagram node becomes a chart bar, a formula becomes its result), keep it within **one frame** as a development beat (entrance → the transform → settle) rather than splitting it across a seam; the worker owns that motion. Note the intent in the frame's `scene` / narrative; [visual design](visual-design.md) turns it into `effects` / `blueprint`.
 
 ## Transitions
 
@@ -182,14 +182,14 @@ Use only registry transition names in `transition_in`:
 
 `cut | crossfade | blur-crossfade | push-slide LEFT | push-slide RIGHT | push-slide UP | push-slide DOWN | zoom-through | squeeze`
 
-Pick 2-3 transition types for the whole video and repeat them. Frame 1 uses `cut` as a placeholder (there is no previous frame). Match the seam to the narrative: ordered steps → a consistent `push-slide`; a soft layer reveal or atmosphere shift → `crossfade` / `blur-crossfade`; zooming into a detail or pulling back → `zoom-through`; a clean topic switch or new list item → `cut`.
+Keep the transition palette small and consistent (often 1-3 transition types repeated across the video). Frame 1 uses `cut` as a placeholder (there is no previous frame). Match the seam to the narrative: ordered steps → a consistent `push-slide`; a soft layer reveal or atmosphere shift → `crossfade` / `blur-crossfade`; zooming into a detail or pulling back → `zoom-through`; a clean topic switch or new list item → `cut`.
 
 ## Faceless visuals: no asset inventory
 
 Every visual is invented downstream from each frame's `narrativeRole` / `keyMessage` / `scene`: typography, abstract graphics, diagrams, data-viz are all first-class. Therefore:
 
 - Do **not** write an `asset_candidates` line describing intended diagrams or typography as if they were files. Visual intent belongs in `scene` + `narrativeRole`; the visual phase reads those.
-- The **only** real asset is a user-supplied image already placed at `public/<basename>`. Then add one line `asset_candidates: public/<basename> — <≤25 words: what it is>`. Never invent paths or reference `capture/`.
+- The **only** real asset is a user-supplied image already placed under `assets/` (e.g. `assets/<basename>`). Then add one line `asset_candidates: assets/<basename> — <≤25 words: what it is>`. Never invent paths or reference `capture/`.
 
 ## Script rules
 
@@ -239,14 +239,14 @@ keyMessage: The one idea the viewer should remember.
 
 ## Final checklist
 
-Before asking for user approval, verify:
+Before presenting for user approval (when storyboard/script approval is still needed—skip forcing a review pause when the user supplied an approved plan or explicitly authorized end-to-end production, while keeping separate gates for new costs, providers, rights, or publishing), verify:
 
 - One explainer structure is named (compound only when explicitly named); the sequence is narrative-driven, not paragraph-order-driven.
 - The opening uses a named hook strategy.
-- Each frame has one job; the body builds cumulatively (a run of `feature_showcase` / `benefit_highlight` / `product_intro`), not a single isolated body frame.
+- Each frame has one clear job and the body builds cumulatively when teaching a multi-part mechanism.
 - Every frame has `type`, `persuasion` (a named technique from the catalog), and `beat` (specific, not generic).
 - The emotional arc has meaningful variation matching the structure.
-- Transitions use only registry names and repeat 2-3 types; frame 1 is `cut`.
+- Transitions use only registry names consistently; frame 1 is `cut`.
 - A consistent stage + consistent transition carry any multi-frame sequence; a genuine element transform stays inside one frame.
-- `asset_candidates` is absent (faceless) except a real user-supplied `public/<basename>`.
+- `asset_candidates` is absent (faceless) except a real user-supplied `assets/<basename>` (or `assets/<relpath>`).
 - `SCRIPT.md` contains only locked spoken narration; silent frames are intentional and omitted from it.

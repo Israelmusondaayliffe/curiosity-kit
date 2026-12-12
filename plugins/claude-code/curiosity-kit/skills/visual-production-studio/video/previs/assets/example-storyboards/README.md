@@ -1,6 +1,6 @@
 # Example Storyboards
 
-This folder is a pointer set, not a media library. The skill cannot host or redistribute the source storyboard images. Each entry below is an anchor case used by the DECONSTRUCT mode to test recognition rules in `../../references/in-the-wild-variants.md`.
+This folder is a pointer set, not a media library. The skill cannot host or redistribute the source storyboard images. Each entry below is an anchor case used by board reconstruction ([previs](../../../methods/previs.md), section 5) to test recognition rules in `../../references/in-the-wild-variants.md`.
 
 When a user uploads an existing storyboard, the agent matches it against these anchor cases to identify the variant family.
 
@@ -76,7 +76,7 @@ When a user uploads an existing storyboard, the agent matches it against these a
 - Panels: 9 (3 by 3)
 - Why canonical: Japanese-language template that codifies the "each panel = one shot" rule. Most reusable bare-bones skeleton.
 
-## Use in DECONSTRUCT mode
+## Use in board reconstruction
 
 When a user uploads a storyboard with intent to reverse-engineer it:
 

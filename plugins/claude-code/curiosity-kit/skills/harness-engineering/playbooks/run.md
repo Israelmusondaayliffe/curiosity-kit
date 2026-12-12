@@ -30,7 +30,7 @@ An empty `--delta` means the wave changed nothing; one such wave ends the run as
 
 ## Resume
 
-A fresh session starts with `python3 scripts/hectl.py run status --state RUN.json`. It reports the last step, unresolved count, whether the plan is unchanged, and the next allowed move. Re-observe the target before acting; do not repeat a recorded step.
+A fresh session starts with `python3 scripts/hectl.py run status --state RUN.json`. It reports the last step, unresolved count, seconds elapsed since the run started (`elapsed_seconds`, null when the record has no readable start time), whether the plan is unchanged, and the next allowed move. Re-observe the target before acting; do not repeat a recorded step.
 
 ## Stop
 

@@ -1,8 +1,8 @@
 {
-  "criterion_id": "Replace with a declared judgment id",
+  "criterion_id": "__REPLACE_ME__ Fill with a declared judgment id",
   "verdict": "unavailable",
-  "reviewer": "Replace with the actual reviewer identity/context",
+  "reviewer": "__REPLACE_ME__ Fill with the actual reviewer identity/context",
   "independent": false,
-  "evidence_path": "Replace with the actual scoped review artifact",
-  "reason": "Record the observed conclusion and its limits"
+  "evidence_path": "__REPLACE_ME__ Fill with the actual scoped review artifact",
+  "reason": "__REPLACE_ME__ Record the observed conclusion and its limits"
 }

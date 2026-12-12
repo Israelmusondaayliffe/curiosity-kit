@@ -2,7 +2,7 @@
 import hashlib
 import os
 from pathlib import Path
-from lk_state import Fault, need, load, locked, read_json, atomic, encoded, digest, clean_path
+from lk_state import need, load, locked, read_json, atomic, encoded, digest, clean_path
 
 OWNER = "loopkit.workspace-binding"
 TERMINAL = {"completed", "exhausted", "failed", "cancelled"}

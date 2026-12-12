@@ -44,7 +44,7 @@ Verify visual DNA is consistent across all pages before output.
 ## System prompt (single batch submission)
 
 ```
-Generate [N up to 8] separate images as a coordinated multi-page system for [SUBJECT NAME, type]. All [N] share one visual DNA backbone. Each image is a distinct page type. Visual DNA, palette, treatment, mood hold across the set.
+Generate [N: requested count; confirm the selected tool's current limit in the model profile] separate images as a coordinated multi-page system for [SUBJECT NAME, type]. All [N] share one visual DNA backbone. Each image is a distinct page type. Visual DNA, palette, treatment, mood hold across the set.
 
 <visual_dna>
 Subject: [name and type: brand, event, product, character, IP].

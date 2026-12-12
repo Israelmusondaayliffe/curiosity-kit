@@ -39,7 +39,7 @@ Using the uploaded portrait of [description], transform into [anime style: Studi
 Using the uploaded references of [describe person 1: hair, face, build, clothing], [person 2: same detail], and [person 3: same detail], create a group scene where [scenario]. Position [person 1] at [location], [person 2] at [location], [person 3] at [location]. All looking [direction/at each other/camera]. Unified lighting: [describe]. Each person maintains their distinctive [list key features for each]. [AR]
 ```
 
-**Limit**: 5 people maximum for reliable consistency
+**Limit**: fewer people hold consistency more reliably; check the selected model profile for current limits
 
 ### 4. Character Sheet (4-Angle Reference)
 
@@ -447,13 +447,13 @@ Recreate [historical photo description] but [in modern context/with modern techn
 
 ## ADVANCED PROMPTING TECHNIQUES
 
-These techniques emerged from power-user experimentation and were highlighted by Google as effective strategies for getting more from Nano Banana Pro.
+These techniques come from community experimentation recorded in the source; the model claims below are unverified source notes, not current profile facts.
 
 ### 41. Variable-Defined Composition (Pseudo-Code Prompting)
 
 **Trigger**: Complex multi-element scenes, technical diagrams, product sequences, anything requiring internal consistency across multiple objects
 
-**Why it works**: Gemini 3 Pro's reasoning engine treats labeled variables as stable containers. Defining elements upfront prevents attribute drift, accidental merging, or illogical resizing. Works especially well for spatial relationships and material consistency.
+**Why it works**: Labeled variables act as stable containers. Defining elements upfront prevents attribute drift, accidental merging, or illogical resizing. Works especially well for spatial relationships and material consistency.
 
 **Pattern (Text-to-Image)**:
 ```
@@ -483,7 +483,7 @@ Apply CHANGE_A to [location]. Apply CHANGE_B to [location]. Maintain [unchanged 
 ```
 
 **Key considerations**:
-- Use ALL_CAPS for variable names (mimics code convention, increases model attention)
+- Use ALL_CAPS for variable names (mimics code convention, so the names stand out)
 - Define 2-4 variables maximum. More creates confusion
 - Reference variables by exact name throughout prompt
 - Best for: technical illustrations, multi-object still life, product catalogs, architectural concepts
@@ -494,7 +494,7 @@ Apply CHANGE_A to [location]. Apply CHANGE_B to [location]. Maintain [unchanged 
 
 **Trigger**: Documentary style, vintage photography, lived-in realism, editorial authenticity. When output looks "too clean" or "AI sterile"
 
-**Why it works**: Nano Banana Pro defaults to clinical perfection. Real cameras create incidental artifacts: lens dust, shake blur, light leaks, uneven exposure. These imperfections signal authenticity. The key is specificity. Not "make it imperfect" but naming the exact type, cause, and intensity.
+**Why it works**: Image models often default to clinical perfection. Real cameras create incidental artifacts: lens dust, shake blur, light leaks, uneven exposure. These imperfections signal authenticity. The key is specificity. Not "make it imperfect" but naming the exact type, cause, and intensity.
 
 **Pattern (Text-to-Image)**:
 ```
@@ -532,7 +532,7 @@ Using the uploaded [explicit description], add [specific imperfection type] as i
 
 **Trigger**: Layered storytelling, spatial depth, conceptual photography, when single viewpoint feels flat
 
-**Why it works**: Instead of two separate views, you fold a secondary perspective into the scene's conceptual fabric. Gemini 3 Pro's reasoning harmonizes both constraints, reshaping composition, lighting, and spatial cues to incorporate both simultaneously. Creates depth and narrative tension impossible from single vantage.
+**Why it works**: Instead of two separate views, you fold a secondary perspective into the scene's conceptual fabric. The model reconciles both constraints, reshaping composition, lighting, and spatial cues to incorporate both simultaneously. Creates depth and narrative tension impossible from single vantage.
 
 **Pattern (Text-to-Image)**:
 ```
@@ -578,7 +578,7 @@ Using the uploaded [explicit description], reinterpret the composition by integr
 
 ## USE CASE SCANNING GUIDE
 
-When an image is uploaded, scan this list to identify 3-8 applicable patterns:
+When an image is uploaded, scan this list to identify the applicable patterns:
 
 **For portraits**: #1, #2, #3, #4, #22, #35, #37, #38
 **For products**: #5, #6, #7, #8, #41

@@ -25,7 +25,7 @@ Generate [N] separate [aspect ratio] images as a coordinated [task type]. All [N
 <image_2 subject="[brief subject label]">
 [Full spec for image 2.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>
@@ -68,7 +68,7 @@ Aspect ratio: [W:H] for every image.
 <image_2 subject="[wardrobe variant 2 label]">
 [Spec for variant 2.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>

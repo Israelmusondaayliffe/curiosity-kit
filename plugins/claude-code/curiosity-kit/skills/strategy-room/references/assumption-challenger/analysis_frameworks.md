@@ -1,6 +1,6 @@
 # Assumption Challenger: analysis frameworks
 
-Load for planning/challenge; consult only the applicable specialized portions. Apply [shared evidence and choice definitions](../evidence-and-choice.md) for evidence labels, confidence and authority. The five lenses organize tests, not mandatory objections. Record no material finding when appropriate. Use [phase contracts](phase-contracts.md) for artifact and gate responsibilities.
+Load for planning/challenge; consult only the applicable specialized portions. Apply [shared evidence and choice definitions](../evidence-and-choice.md) for evidence labels, confidence and authority. The five lenses organize tests, not mandatory objections. Record no material finding when appropriate. Use [phase contracts](phase-contracts.md) for worker hand-off responsibilities.
 
 ## 1. Hidden assumptions detector
 

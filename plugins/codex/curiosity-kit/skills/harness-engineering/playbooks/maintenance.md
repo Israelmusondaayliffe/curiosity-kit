@@ -1,6 +1,6 @@
 # Maintenance
 
-Audit fresh state, repair authorized drift and verify the result. This method includes its own prose-repair procedure; optional writing help does not become a dependency.
+Audit fresh state, repair authorized drift and verify the result. Prose repair uses this skill's own Unslop repair; optional writing help does not become a dependency.
 
 ## Inputs and diagnosis
 
@@ -22,14 +22,7 @@ Use the bundled operation tool with explicit roots, expected hashes, dry-run pre
 
 ## Local prose repair
 
-Use this procedure for authorized human-facing instruction/prose changes, not authentication, binary work, cache cleanup or version-only edits.
-
-1. Audit without rewriting. Establish purpose, stakes and source-supplied voice. Separate scanner matches from accepted defects; precise technical terms are not automatically defects.
-2. Freeze the text and protected fingerprints. Preserve commands, code, quotations, prompt blocks, identifiers, paths, links, structured data and frontmatter. Structural changes require their own scoped operation.
-3. Edit accepted findings: remove filler, unsupported significance, vague attribution, repetition and confusing phrasing. Prefer ordinary precise words. Preserve useful uncertainty, source rhythm and strong sentences. Never invent facts, opinions, experience or personality. Avoid global replacement across mixed prose and code.
-4. Rescan and compare meaning line by line. Restore voice or detail lost through overediting. Reconcile every accepted finding as repaired or protected with a reason and evidence.
-5. Apply the repair rubric: factual fidelity 2, protected material 2, scope 1.5, reconciliation 1.5, language 2, evidence 1. Minimum 8/10; target 10. Fabrication, protected drift, unapproved scope, unresolved findings, credibility/routing/placeholder corruption or authored em dashes block acceptance regardless of score.
-6. Review the integrated result. Use the skill's local repair taxonomy, workflow and validators for full repair-engine claims: [Unslop method](../references/unslop-method.md), [Unslop repair](unslop-repair.md) and `hectl unslop audit|freeze|scan|voice|verify`. Missing required components block that claim. An optional helper receives scope, protected constraints and the requested diff; it does not gain authority to promote its own result.
+For authorized human-facing instruction or prose changes (not authentication, binary work, cache cleanup or version-only edits), follow [Unslop repair](unslop-repair.md). It owns the procedure, rubric and gates; [Unslop method](../references/unslop-method.md) holds the patterns, rewrite rules and scoring. An optional writing helper receives scope, protected constraints and the requested diff; it does not gain authority to promote its own result.
 
 ## Model/context changes and cleanup
 

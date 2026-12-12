@@ -13,7 +13,7 @@ new_current_discovery
 Text brief or edit instruction; assign reference roles by position. Optional caption with <id> mentions plus JSON box rows appended inside prompt, not separate box API field.
 
 ### Controls
-15 fixed ratios orauto; resolution 768sq/1k/1.5k/2k/4k; version currentlylatest only. No n/seed/output_format established in schema.
+15 fixed ratios or auto; resolution 768sq/1k/1.5k/2k/4k; version currently latest only. No n/seed/output_format established in schema.
 
 ### Primary evidence
 - [FLUX 3 Image overview](https://docs.bfl.ai/flux_3/flux3_image_overview). Full substantive body lines 82–199 of 224. Publication/update: not established. Access: 2026-10-09.

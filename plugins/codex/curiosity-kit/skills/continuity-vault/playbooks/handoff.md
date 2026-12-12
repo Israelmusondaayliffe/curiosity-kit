@@ -41,7 +41,7 @@ If a named contribution was expected, account for it as delivered, blocked, miss
 
 Use a small decision index when several records would otherwise be hard to find. Each entry points to the canonical decision source and identifies its scope, acceptance status, and any superseding decision. The index helps navigation; it does not become a second decision authority.
 
-For a consequential short answer, read the question, recommendation, answer, and later correction together. Preserve the proposition the speaker actually accepted. If "Should we publish?" is paired with "I recommend keeping it private" and the answer is just "yes," keep publication unresolved. A third party's partial factual answer settles only that supported fact, not the user's chosen direction.
+For a consequential short answer, apply the [source contract](../references/source-contract.md) rule on ambiguous answers and preserve the proposition the speaker actually accepted.
 
 Compare the draft against load-bearing source details. Keep quantities, units, order of operations, negative requirements, defaults, exceptions, and acceptance conditions exact. If a formula, state model, schema, or accepted wording is more precise than prose, include the necessary permitted excerpt and a link to its full version. Generated prototype logic remains a proposal unless acceptance is evidenced. Inspecting code does not establish that it ran or passed.
 
@@ -103,11 +103,7 @@ Verify receiver access through available evidence without impersonating the rece
 
 Save only to the permitted destination using the host's collision-safe write and readback. Return the actual location. Creation, delivery, and the receiver's ability to open it are separate facts.
 
-A cold-read check gives a reader only the packet and its declared accessible source set. The reader should find the authoritative artifact, describe the current state, recover exact constraints, identify the first permitted action, and explain its verification and stopping rule without hints from the earlier conversation. The check is inspection, not permission to execute that action.
-
-Use a fresh native reader only when the host supports it and the current scope permits it. Do not require a named model, external service, paid call, or fixed reviewer count. Record the actual reader, inputs, findings, and repairs. A reader who received the prior conversation has performed same-context review, even if called a reviewer. It is not an independent cold read.
-
-Report only checks actually performed. If the only review was a same-context self-review, say "Same-context self-review completed; independent cold read pending." If even that review has not occurred, leave it pending too. Keep actual target-host or native execution proof separate and pending when it has not occurred. Good writing, link checks, and a mechanical validation result do not substitute for either result.
+Final check: could a reader with only this packet and its declared accessible sources find the authoritative artifact, current state, exact constraints, first permitted action, and its verification and stopping rule? The check is inspection, not permission to execute that action. A separate fresh reader is optional, used only when the host supports it and scope permits; a reader who received the prior conversation is not an independent cold reader. Report only checks actually performed, and keep native execution proof separate and pending when it has not occurred.
 
 ## Worked example
 
@@ -137,7 +133,7 @@ The draft comparison is complete in `draft-review.md`. The draft's "retry briefl
 
 The expired diagram prevents the diagram-dependent review. Its intended replacement and receiver access are unknown. Other source comparisons can proceed. Before retrying any operation mentioned in an older packet, first inspect its current status; this packet provides no evidence that such an operation needs repeating.
 
-This packet has a same-context self-review only. An independent cold read and actual native-host behavior proof remain pending. The example's stated file locations are illustrative, so it makes no claim that a real receiver has opened them.
+Actual native-host behavior proof remains pending. The example's stated file locations are illustrative, so it makes no claim that a real receiver has opened them.
 
 ## Resume, repairs, and stopping
 
@@ -145,4 +141,4 @@ On receipt, read the packet and current authority first. Reopen the current acce
 
 Repair a handoff by fixing the narrow failure: restore an omitted exception, link the canonical decision, label an ambiguous answer, distinguish an old receipt from current state, or name an inaccessible dependency. If more evidence is unavailable, narrow the claim and preserve the gap. Do not invent an owner, answer, successful effect, or permission to finish the prose.
 
-Stop when the packet is saved or returned as requested, its necessary links and claims have been checked to the available depth, and its next action and proof limits are explicit. A pending cold read, blocked dependency, or absent native proof must remain visible. Preparing a handoff does not start the resumed task unless the user separately requested that continuation within the same authorized scope.
+Stop when the packet is saved or returned as requested, its necessary links and claims have been checked to the available depth, and its next action and proof limits are explicit. A blocked dependency or absent native proof must remain visible. Preparing a handoff does not start the resumed task unless the user separately requested that continuation within the same authorized scope.

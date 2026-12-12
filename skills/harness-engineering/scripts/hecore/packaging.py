@@ -15,7 +15,7 @@ SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 CODEX_VERSION_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+codex\.\d+)?$")
 LINK_RE = re.compile(r"\]\((?!https?:|mailto:|#)([^)\s]+?)(?:#[^)]*)?\)")
 TICK_PATH_RE = re.compile(r"`((?:playbooks|references|scripts|assets)/[^`\s]+)`")
-PLACEHOLDER_RE = re.compile(r"\[(?:TODO|TBD|PLACEHOLDER)[:\]]|\[fill:|\{\{[^}]+\}\}|__REPLACE_ME__|lorem ipsum", re.IGNORECASE)
+PLACEHOLDER_RE = re.compile(r"\[(?:TODO|TBD|PLACEHOLDER)[:\]]|\[fill(?::|\])|\{\{[^}]+\}\}|__REPLACE_ME__|lorem ipsum", re.IGNORECASE)
 DESC_CAP = 1536
 EXCLUDE = {".DS_Store", "__pycache__", ".git", ".pytest_cache"}
 

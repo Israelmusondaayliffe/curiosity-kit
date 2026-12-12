@@ -4,9 +4,7 @@ DESIGN.md is a **brand-truth cheat sheet**: colors and fonts you'll **weave into
 
 DESIGN.md is the brand inflection sub-agents apply when building each beat: which color is "primary," which font is for headlines, what tone the brand carries. These are the load-bearing knobs they flip while building.
 
-**Target length: 250-350 lines.** Step 5 sub-agents read DESIGN.md to brand each beat. The more precise the component CSS values you encode here, the more brand-faithful the result. Going under 200 lines tends to produce generic dark-cinematic output because sub-agents have no brand component DNA to work from; going over 350 means you're over-investing in prose.
-
-**Fast-pacing exception:** For billboard-per-beat videos (short social ads where each beat is a single hero element on full-bleed background), a 50-line DESIGN.md with just colors + fonts + 3-5 do's/don'ts is enough. The Step 5 sub-agent prompt pastes brand values inline, so DESIGN.md depth only matters when the beats render full UIs.
+**Depth follows composition complexity.** Follow METHOD.md §1: simple billboard beats need the concrete brand values; full UI scenes need the component details the builder will reproduce. Do not pad to a line count.
 
 **User preferences always override brand rules.** If the user says "make it bright even though the site is dark" or "use serif fonts even though the brand is sans", follow the user. DESIGN.md describes the captured website. The video might deliberately break that.
 
@@ -306,9 +304,9 @@ If your draft has a rule like "all interactive elements require visible focus st
 
 ---
 
-## Quick User Check (before moving to Step 2)
+## Quick User Check (when a brand choice is open)
 
-30-second sanity check before Step 2:
+Ask only when a material brand choice remains open and the user has not delegated it; otherwise record the reading and continue:
 
 > "Here's what I extracted as [Brand Name]'s visual identity:
 >
@@ -330,4 +328,4 @@ A sub-agent reading just your Quick Reference + Iteration Guide should be able t
 2. Pick the right font/weight/size for any headline, body, metadata
 3. Know which 2-3 rules they cannot break without losing the brand
 
-That's the test. If they can answer those three questions from a 60-120 line doc, you've nailed it. If they need to read 400 lines of mood-board prose to find a color, you've buried the signal.
+That's the test: the builder can find and use the concrete brand values without guessing.

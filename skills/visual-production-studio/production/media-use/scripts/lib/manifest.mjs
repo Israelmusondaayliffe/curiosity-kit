@@ -1,5 +1,6 @@
-import { readFileSync, appendFileSync, mkdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, appendFileSync, mkdirSync, existsSync, realpathSync } from "node:fs";
+import { join, resolve, relative, sep } from "node:path";
+import { inside, hashFile } from "../../../shared-storyboard/scripts/lib/safety.mjs";
 
 const MANIFEST_FILE = "manifest.jsonl";
 const INDEX_FILE = "index.md";
@@ -76,6 +77,93 @@ export function findByEntity(projectDir, entity) {
   const lower = entity.toLowerCase();
   const records = readManifest(projectDir);
   return [...records].reverse().find((r) => r.entity && r.entity.toLowerCase() === lower) || null;
+}
+
+export function resolveProjectFile(projectDir, rawPath) {
+  if (typeof rawPath !== "string" || !rawPath.trim()) return null;
+  const cleaned = rawPath.replace(/\\/g, "/");
+  const bases = [resolve(projectDir)];
+  if (existsSync(bases[0])) {
+    try {
+      const real = realpathSync(bases[0]);
+      if (real !== bases[0]) bases.push(real);
+    } catch {
+      // ignore realpath errors
+    }
+  }
+  for (const base of bases) {
+    try {
+      const fullPath = inside(base, cleaned);
+      const normalizedPath = relative(base, fullPath).split(sep).join("/");
+      return { fullPath, normalizedPath };
+    } catch {
+      // try next base
+    }
+  }
+  return null;
+}
+
+export function isLiveManifestRecord(projectDir, record) {
+  if (!record?.path) return null;
+  const resolved = resolveProjectFile(projectDir, record.path);
+  if (!resolved || !existsSync(resolved.fullPath)) return null;
+  let liveSha;
+  try {
+    liveSha = hashFile(resolved.fullPath);
+  } catch {
+    return null;
+  }
+  const recordedSha = record.sha256 || record.sha || null;
+  if (recordedSha && recordedSha !== liveSha) return null;
+  return { ...resolved, liveSha };
+}
+
+export function findRegisteredAsset(
+  projectDir,
+  { path: targetPath = null, sha256: targetSha = null, type = null } = {},
+) {
+  let targetNorm = null;
+  let resolvedSha = targetSha || null;
+  if (targetPath) {
+    const target = resolveProjectFile(projectDir, targetPath);
+    if (target) {
+      targetNorm = target.normalizedPath;
+      if (!resolvedSha && existsSync(target.fullPath)) {
+        try {
+          resolvedSha = hashFile(target.fullPath);
+        } catch {
+          resolvedSha = null;
+        }
+      }
+    }
+  }
+  if (!targetNorm && !resolvedSha) return null;
+
+  const records = readManifest(projectDir);
+  const liveHashCache = new Map();
+  for (const record of [...records].reverse()) {
+    if (type != null && record.type !== type) continue;
+    const resolved = resolveProjectFile(projectDir, record.path);
+    if (!resolved || !existsSync(resolved.fullPath)) continue;
+
+    let liveSha = liveHashCache.get(resolved.fullPath);
+    if (liveSha === undefined) {
+      try {
+        liveSha = hashFile(resolved.fullPath);
+      } catch {
+        liveSha = null;
+      }
+      liveHashCache.set(resolved.fullPath, liveSha);
+    }
+    if (!liveSha) continue;
+
+    const recordedSha = record.sha256 || record.sha || null;
+    if (recordedSha && recordedSha !== liveSha) continue;
+
+    if (targetNorm && resolved.normalizedPath === targetNorm) return record;
+    if (resolvedSha && liveSha === resolvedSha) return record;
+  }
+  return null;
 }
 
 export function nextId(projectDir, type) {

@@ -1,9 +1,9 @@
-# Two independent writing reviews
+# Two independent reviews before publication
 
-The parent writer owns review for a complete post, article or substantial deliverable. Unless the user skips it, obtain two separate reviews against the same frozen draft and relevant brief, evidence and voice/style guidance. Tiny isolated edits and incidental replies do not launch reviewers. Child craft methods never launch more reviewers.
+The parent writer owns review. Before a post is published, unless the user skips it, obtain two separate reviews against the same frozen draft and relevant brief, evidence and voice/style guidance. A draft gets the one final check in [final pass](../playbooks/final-pass.md) instead. Tiny isolated edits and incidental replies do not launch reviewers. Child craft methods never launch more reviewers.
 
 1. Unslop/voice/readability reviewer: read the local Unslop and voice-check methods in diagnose mode. Identify generic phrasing, unsupported connective tissue, performed personality, revision residue, lost voice and missing explanation. Preserve useful detail and warranted uncertainty.
-2. Quality/value/context/intent/support reviewer: read developmental-edit and business-and-claims as relevant. Check the requested deliverable, audience, purpose, factual support, argument and reader payoff, including reasons, mechanisms or general premises added in the writer's voice that the sources do not contain. Do not demand a thesis, drama or call to action from a piece that needs none.
+2. Quality/value/context/intent/support reviewer: read developmental-edit and business-and-claims as relevant. Check the requested deliverable, audience, purpose, factual support, argument and reader payoff, including reasons, mechanisms or general premises added in the writer's voice that the sources do not contain. Do not demand a thesis, drama or call to action from a piece that needs none. When a particular audience matters, calibrate with [audience review](audience-review.md).
 
 Both return material findings with exact locations, evidence, consequence and a remedy. No defect quota or compulsory numerical score. Neither edits the shared draft, sees the other report first, saves lessons or starts children. A sound draft may yield no material findings.
 

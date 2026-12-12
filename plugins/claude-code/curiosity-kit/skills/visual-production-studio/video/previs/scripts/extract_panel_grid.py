@@ -6,11 +6,12 @@ Vision helper that attempts to detect panel boundaries in a storyboard composite
 image using basic edge detection and aspect-ratio heuristics. Reports detected
 panel count, detected grid shape (e.g., 3x4), and a confidence score.
 
-Falls back to "vision inference required" when confidence is low. Used by
-Mode 3 (VIDEO-FROM-STORYBOARD) and Mode 5 (DECONSTRUCT) agents.
+Falls back to "vision inference required" when confidence is low. Used as a
+heuristic by the previs method (video/methods/previs.md), sections 3 "Video from
+rendered storyboard" and 5 "Reconstruct from a board".
 
 Usage:
-    python extract_panel_grid.py path/to/storyboard.png
+    python3 extract_panel_grid.py path/to/storyboard.png
 
 Output (stdout, key=value lines):
     panel_count=12
@@ -22,11 +23,17 @@ Output (stdout, key=value lines):
     fallback=false
 
 When confidence is below threshold, fallback=true and the agent should fall back
-to direct vision inference.
+to direct vision inference. A single-row or single-column strip is scored on the
+axis that has gridlines.
 
-Dependencies: PIL (Pillow), numpy. Both available in the default container.
+Exit status: 0 when a result is printed (including fallback=true for missing
+dependencies or an unreadable image), 2 when the file does not exist or the
+arguments are invalid.
+
+Dependencies: Pillow and numpy. Without them the script prints fallback=true.
 """
 
+import argparse
 import sys
 import os
 
@@ -46,6 +53,7 @@ def import_deps():
         print(f"grid_cols=0")
         print(f"confidence=0.0")
         print(f"method=missing_dependencies")
+        print(f"aspect_ratio=0")
         print(f"fallback=true")
         print(f"error={e}", file=sys.stderr)
         sys.exit(0)
@@ -119,7 +127,7 @@ def detect_grid(arr, np):
     rows = len(h_inner) + 1
     cols = len(v_inner) + 1
 
-    # Sanity bounds: panels are 1x1 to 5x6
+    # Sanity bounds: up to 6 rows and 6 columns, 2 to 20 panels
     if rows < 1 or rows > 6 or cols < 1 or cols > 6:
         return 0, 0, 0.0, "out_of_bounds"
     if rows * cols < 2 or rows * cols > 20:
@@ -134,10 +142,12 @@ def compute_confidence(h_inner, v_inner, h, w, np):
     """
     Confidence = how uniformly the detected gridlines are spaced.
     Uniform spacing implies a real grid. Returns 0.0 to 1.0.
+    An axis with no inner lines (a single row or column) is not evidence
+    against a grid, so only the axis with lines is scored.
     """
     def uniformity(lines, dim):
         if len(lines) < 1:
-            return 0.0
+            return None
         # Include implicit edges
         positions = [0] + sorted(lines) + [dim]
         gaps = [positions[i + 1] - positions[i] for i in range(len(positions) - 1)]
@@ -154,15 +164,19 @@ def compute_confidence(h_inner, v_inner, h, w, np):
 
     u_h = uniformity(h_inner, h)
     u_v = uniformity(v_inner, w)
+    if u_h is None and u_v is None:
+        return 0.0
+    if u_h is None or u_v is None:
+        return round(u_v if u_h is None else u_h, 3)
     # Both axes must be uniform for a real grid
     return round((u_h * u_v) ** 0.5, 3)
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: extract_panel_grid.py <path_to_image>", file=sys.stderr)
-        sys.exit(2)
-    path = sys.argv[1]
+    parser = argparse.ArgumentParser(
+        description="Estimate the panel grid of a storyboard image (heuristic; confirm visually).")
+    parser.add_argument("image", help="path to the storyboard image")
+    path = parser.parse_args().image
     if not os.path.isfile(path):
         print(f"ERROR: file not found: {path}", file=sys.stderr)
         sys.exit(2)
@@ -176,6 +190,7 @@ def main():
         print(f"grid_cols=0")
         print(f"confidence=0.0")
         print(f"method=load_failure")
+        print(f"aspect_ratio=0")
         print(f"fallback=true")
         print(f"error={e}", file=sys.stderr)
         sys.exit(0)

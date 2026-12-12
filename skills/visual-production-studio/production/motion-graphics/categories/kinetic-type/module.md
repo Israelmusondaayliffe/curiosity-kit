@@ -14,6 +14,5 @@ Motion primitives + registry blocks: **`../../references/motion-vocabulary.md`**
 
 ## Build (reuse-first)
 
-- Prefer a **`caption-*` block** when one fits (`caption-kinetic-slam` / `caption-editorial-emphasis` / …): `npx hyperframes add` + set words / `emphasis_words` / palette / font.
-- Else hand-author: one full-duration `.clip`; a `.group` per scene (flex-centered); words as spans; `gsap.from()` entrances per the scene `motion`; emphasis words → `glow` / `scale_pulse` on the beat; **seek-safe reveal** (`autoAlpha`). Honor `../../references/builder-contract.md`.
-- Reference impl: prototype `v0-text-motion-demo` + `pipeline-demo`.
+- Prefer an installed **`caption-*` block** when one fits (`caption-kinetic-slam` / `caption-editorial-emphasis` / …): reuse it (or run the resolved locally installed `<hyperframes-cli> add <block>` only with explicit user authorization) + set words / `emphasis_words` / palette / font.
+- Else hand-author: one full-duration `.clip`; a `.group` per scene (flex-centered); words as spans; `gsap.from()` entrances per the scene `motion`; emphasis words → `glow` / `scale_pulse` on the beat; **seek-safe reveal** (`autoAlpha`). Honor [builder contract](../../references/builder-contract.md).

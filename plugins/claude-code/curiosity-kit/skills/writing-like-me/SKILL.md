@@ -7,7 +7,7 @@ description: Write, rewrite, edit or review articles, business documents, Linked
 
 Deliver the requested writing or findings. Use the current brief, supplied material and this host's selected guides. Sparse or absent guides never block a usable draft. Do not manufacture the writer's experiences, opinions, feelings, facts or confidence. Preserve purposeful roughness, humor, precise terms and uncertainty.
 
-Read [context](references/context.md) to resolve the actual writing sources and [review](references/review.md) for complete deliverables. This package is independent: all craft, Unslop, claim checks, guide templates and helpers are local. Optional outside help never replaces essential methods.
+Read [context](references/context.md) to resolve the actual writing sources and [review](references/review.md) before a post is published. This package is independent: all craft, Unslop, claim checks, guide templates and helpers are local. Optional outside help never replaces essential methods.
 
 ## Select the requested operation
 
@@ -41,7 +41,7 @@ The [former-name map](references/method-map.md) gives every original function an
 
 Respect the user's requested length, format and number of variants. Use [channels](references/channels.md) for business, articles, LinkedIn or X. The writer owns the thesis; do not replace it with your preferred argument. Factual corrections need evidence. Sources that support one example do not prove a general claim.
 
-For a complete post, article or substantial deliverable, default to two independent reviewers unless the user skips review: Unslop/voice/readability and quality/value/context/intent/support. A tiny correction or incidental reply needs no review team. Each sees the same frozen draft and relevant sources, not the other's findings. Missing reviewers are unavailable; a self-review is never independent. Integrate supported findings once and make at most one focused recheck for an identified repair.
+Before a post is published, get two independent reviews unless the user skips review: Unslop/voice/readability and quality/value/context/intent/support. A draft gets only the one final check below. A tiny correction or incidental reply needs no review team. Each reviewer sees the same frozen draft and relevant sources, not the other's findings. Missing reviewers are unavailable; a self-review is never independent. Integrate supported findings once and make at most one focused recheck for an identified repair.
 
 Perform one proportional final Unslop delivery check. Protect exact quotations, code, commands, structured data, citations, links and exact prompt blocks. The scanner supplies candidates, never authorship proof or editorial scores. Deliver the piece first; give only material limitations or requested explanation. Sending and publication require separate authority.
 

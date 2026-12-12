@@ -14,7 +14,7 @@ Inventory each consequential instruction, example and tool description:
 
 - Stable product requirement, factual source constraint, authority/safety rule, output contract or task-specific acceptance test. Preserve it unless the user approves a product change.
 - Model compensation or a workaround for an observed failure. Keep the evidence, then test whether the target still needs it.
-- Duplicate or conflicting wording: compare obligations by meaning, including within the same sentence, bullet or section, keep one owning statement per obligation, and replace other restatements with references while preserving every distinct requirement and its specificity; examples may demonstrate rules. For example, "Give every step a number. Use numbered steps." becomes "Use numbered steps."
+- Duplicate or conflicting wording: apply [the duplication rule](../SKILL.md#boundaries-that-survive-every-route). For example, "Give every step a number. Use numbered steps." becomes "Use numbered steps."
 - Obsolete interface setting, model reference or unavailable tool. Replace from applicable current evidence or mark blocked.
 - Unclear instruction. Name the ambiguity and its impact; do not optimize away meaning you have not established.
 

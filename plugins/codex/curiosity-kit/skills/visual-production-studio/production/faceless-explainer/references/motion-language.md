@@ -2,7 +2,7 @@
 
 # Motion language: explainer and PR visual-design judgment
 
-> The motion-judgment layer for **Step 4 (Visual design)**. You name **each shot's choreography, spring intent, beat rhythm, holds, stillness, and the idle-motion budget** while enriching `STORYBOARD.md` frames; the **frame worker** maps intent to concrete GSAP eases / ms / stagger / code (via `hyperframes-animation`). A good explainer feels like one continuous whole: one camera, one spring feel, **every shot directed across its full length**, not a pile of slides that animate once and freeze. You reference motion by **role**, never by curve: eases / durations resolve from `frame.md`'s motion tokens, named `entry` / `emphasis` / `exit` / `drift` (the pack's exact keys may differ); the worker maps the curve. Between-frame **transitions are not yours**. Story names `transition_in`; the harness injects it.
+> The motion-judgment layer for [Visual design](visual-design.md). You name **each shot's choreography, spring intent, beat rhythm, holds, stillness, and the idle-motion budget** while enriching `STORYBOARD.md` frames; the [frame worker](../sub-agents/frame-worker.md) maps intent to concrete GSAP eases / ms / stagger / code (using external `hyperframes-animation` recipes when installed, or hand-authored deterministic GSAP). A good explainer feels like one continuous whole: one camera, one spring feel, **every shot directed across its full length**, not a pile of slides that animate once and freeze. You reference motion by **role**, never by curve: eases / durations resolve from `frame.md`'s motion tokens, named `entry` / `emphasis` / `exit` / `drift` (the pack's exact keys may differ); the worker maps the curve. Between-frame **transitions are not yours**. [Story design](story-design.md) names `transition_in`; the harness injects it.
 
 ## A frame is a shot, not a slide
 
@@ -41,7 +41,7 @@ entrance → development → settle
 Everything _before_ the settle: including rich mid-shot development: is free and seek-safe.
 Build the development phase; skip only the exit (unless you are the final frame).
 
-When you name a **`blueprint`**, the development phases come from its recipe: write the composition note **shot-by-shot** to match. When you name **no blueprint**, the **≥3 cited effects ARE the phases**: sequence them (one enters, one develops, one emphasizes); **don't fire them all at t=0**.
+When you name a **`blueprint`**, the development phases come from its recipe: write the composition note **shot-by-shot** to match. When you name **no blueprint**, sequence the cited effects across the shot's phases (typically entering, developing, and emphasizing—using as many purposeful effects as the beat actually needs, with fewer allowed for restrained or intentionally still beats); **don't fire them all at t=0**.
 
 ## Spring intent (by role, not curve)
 
@@ -101,7 +101,7 @@ Narration shorter than the needed hold → the frame's `duration` should still g
 
 ## Stillness before climax: the marked exception
 
-A **0.3-0.75s pause** between the major action and its confirmation / result: the silence builds tension before the landing (the turn in a story, the "aha" after a build). It lands **because the rest of the video is choreographed**: stillness is a contrast against motion, so it only reads when motion is the baseline. **Allocate it to only 2-3 frames per video, named in the `## Video direction` block**, where the narration lands a payoff. Stamped on every frame it becomes a tic and flattens the rhythm. Name `stillness-before-climax` in that frame's motion note; even then the camera move continues (still ≠ frozen).
+A **0.3-0.75s pause** between the major action and its confirmation / result: the silence builds tension before the landing (the turn in a story, the "aha" after a build). It lands **because the rest of the video is choreographed**: stillness is a contrast against motion, so it only reads when motion is the baseline. **Allocate it selectively to key payoff or breather beats named in the `## Video direction` block** (rather than applying a fixed frame quota or stamping it on every frame, which turns it into a tic and flattens the rhythm). Name `stillness-before-climax` in that frame's motion note; even then the camera move continues (still ≠ frozen).
 
 ## The idle-life budget: what may move during the hold
 
@@ -130,7 +130,7 @@ The frame is a **paused GSAP timeline seeked frame-by-frame**, so some "continuo
 
 - Content animates in, then **freezes** for the rest of the shot (the PPT tell).
 - Only the entrance is animated; the remaining duration is a frozen hold under a drift.
-- The ≥3 cited effects **all fire at t=0** instead of sequencing into entrance / development / emphasis.
+- Cited effects **all fire at t=0** instead of sequencing into entrance / development / emphasis.
 - No mid-shot development on a non-still frame.
 
 **Screensaver (over-motion):**

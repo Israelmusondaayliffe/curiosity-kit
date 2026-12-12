@@ -2,9 +2,9 @@
 
 # Story design: PR → narrative
 
-Use this reference in Step 3 to write `STORYBOARD.md` and `SCRIPT.md` for a **PR-to-video**; a code change (the diff, commits, files, +/− stats, and the people behind it) turned into an explainer. There is **no website and no captured assets**; the PR was ingested into `capture/extracted/` in Step 1.
+Use this reference during story design to write `STORYBOARD.md` and `SCRIPT.md` for a **PR-to-video**; a code change (the diff, commits, files, +/− stats, and the people behind it) turned into an explainer. There is **no website and no captured assets**; the PR was ingested into `capture/extracted/` during [PR grounding](../METHOD.md#ground-the-change).
 
-This file defines the story: what the video explains, in what order, and why each frame exists. It does not define layout, effects, animation, or file syntax. For exact storyboard syntax follow `../hyperframes-core/references/storyboard-format.md` and `../hyperframes-core/references/script-format.md`.
+This file defines the story: what the video explains, in what order, and why each frame exists. It does not define layout, effects, animation, or file syntax. For exact local storyboard and script syntax follow [frame production](../../faceless-explainer/references/frame-production.md#design-and-storyboard-interface) (and installed external `hyperframes-core` format docs when present).
 
 ## Read first
 
@@ -33,7 +33,7 @@ Default to a **plain, technical, unhurried developer voice**: accurate, specific
 
 Choose **one** archetype (or name a compound). Each is a complete path through understanding a change; do not splice phases from different archetypes.
 
-- **Changelog**: "here's what shipped." Hook naming the headline → **2–4 roughly co-equal change items** → ship/wrap. Best for release PRs, multi-change PRs, "what's new in vN." Items are parallel → `cut` / `push-slide` between them. Rule-of-three is strongest when changes compress. An item with a visible behavior can be a `mechanism` mini-demo instead of a bare `diff`.
+- **Changelog**: "here's what shipped." Hook naming the headline → co-equal change items (typically 2–4, or as many key items as the release warrants) → ship/wrap. Best for release PRs, multi-change PRs, "what's new in vN." Items are parallel → `cut` / `push-slide` between them. Rule-of-three works well when changes compress. An item with a visible behavior can be a `mechanism` mini-demo instead of a bare `diff`.
 - **Feature-reveal**: "we built X; here's what it does." Hook (the new capability) → name it (`change`) → the new code typing on (`diff`) → **animate what it does (`mechanism`)** → why it matters (`impact`) → close. Best for a PR that adds **one notable feature**. The new code is the protagonist, but the `mechanism` beat is where the viewer _sees_ the feature work: not just reads its diff.
 - **Fix-explainer**: "this was broken; here's the fix." Symptom/bug (`problem`) → **animate the broken behavior (`mechanism`)** → the fix as a before→after (`diff`) → **the behavior now working (`mechanism`)** or the result (`impact`). Best for bugfix PRs. Seeing the bug _happen_ and then _not_ happen is the turn: a stronger shape (tension → turn → relief) than the diff alone.
 - **Refactor-walkthrough**: "same behavior, better shape." Hook (the smell / the why) → old shape vs new shape (`before_after`) → **the structure untangling, same inputs → same outputs (`mechanism`)** → payoff (`evidence`: lines removed, perf delta, files touched). Best for refactors, perf, cleanups, migrations. A `mechanism` animation _proves_ "same behavior, better shape" far better than asserting it.
@@ -99,7 +99,7 @@ Compound beats are often strongest: "Recognition _and_ relief" (a fix), "Curiosi
 
 ## The body is a sequence
 
-A PR video's core is **2–5 body frames**, each advancing one change / one before→after / one item, building cumulatively. **Alternate `diff` (the code) with `mechanism` (the behavior)**: don't stack code surfaces:
+A PR video's core is usually **several body frames (typically 2–5, or fewer for a concise one-line fix)**, each advancing one change / one before→after / one item, building cumulatively. **Alternate `diff` (the code) with `mechanism` (the behavior)** when the change has runtime behavior; don't stack code surfaces unnecessarily:
 
 - **changelog:** a `diff` (or a `mechanism` mini-demo) per change item; parallel → default `cut` / `push-slide`.
 - **feature-reveal:** `change` (name it) → `diff` (the code, often typing/morphing on) → `mechanism` (animate it working) → `impact`.
@@ -110,10 +110,10 @@ A PR video's core is **2–5 body frames**, each advancing one change / one befo
 
 This framework builds **one frame per worker**: there is no multi-frame "continue run." A sequence reads as one continuous shot through two storyboard-level levers, both yours:
 
-1. **A consistent stage**: consecutive body frames share one composition idea (the same navy code window filling in, the same before|after split, the same counter advancing), stated in each frame's `scene` so Step 4 and the workers keep the stage stable.
+1. **A consistent stage**: consecutive body frames share one composition idea (the same navy code window filling in, the same before|after split, the same counter advancing), stated in each frame's `scene` so [visual design](visual-design.md) and the [frame workers](../sub-agents/frame-worker.md) keep the stage stable.
 2. **A consistent transition**: pick one seam type for a run (`crossfade` for a soft code reveal, `push-slide` for the next change item) and repeat it.
 
-When a single element genuinely _transforms_ between two ideas (the failing test flips green, the old function becomes the new one), keep it **within one frame** as a development beat (entrance → transform → settle); the worker owns that motion (a `code-diff` or `code-morph` block). Note the intent in `scene` / narrative; Step 4 turns it into the block + `effects`.
+When a single element genuinely _transforms_ between two ideas (the failing test flips green, the old function becomes the new one), keep it **within one frame** as a development beat (entrance → transform → settle); the worker owns that motion (a `code-diff` or `code-morph` block). Note the intent in `scene` / narrative; [visual design](visual-design.md) turns it into the block + `effects`.
 
 ## Transitions
 
@@ -121,14 +121,14 @@ Use only registry transition names in `transition_in`:
 
 `cut | crossfade | blur-crossfade | push-slide LEFT | push-slide RIGHT | push-slide UP | push-slide DOWN | zoom-through | squeeze`
 
-Pick 2–3 for the whole video and repeat. Frame 1 is `cut` (no previous frame). Match the seam to the narrative: ordered change items → a consistent `push-slide`; a soft reveal / into-the-cause → `crossfade` / `blur-crossfade`; zooming into a code line or pulling back to the file tree → `zoom-through`; a clean new change item → `cut`.
+Keep the transition palette small and consistent (often 1–3 transition types repeated across the video). Frame 1 is `cut` (no previous frame). Match the seam to the narrative: ordered change items → a consistent `push-slide`; a soft reveal / into-the-cause → `crossfade` / `blur-crossfade`; zooming into a code line or pulling back to the file tree → `zoom-through`; a clean new change item → `cut`.
 
 ## The diff is the centerpiece
 
 Code beats live on the **navy code surface** (claude's Code Surface treatment), but the body is **not** all code (pair them with `mechanism` beats, next section). Plan the code beats deliberately:
 
-- **Feature 2–4 real diff hunks**, named in each frame's `scene`: each a small, legible snippet (~4–12 lines), **never a whole file**. Pull them from `capture/diff.patch` / the brief's "Representative diff."
-- Name **which code animation block** the frame wants in `scene` (the Step-4 visual phase and the worker read it). See `code-vocabulary.md` for the full map; the short version: before→after = `code-diff`; refactor/rename continuity = `code-morph`; new code written on = `code-typing`; spotlight one line = `code-highlight`; walk a long file = `code-scroll`; a hero reveal = `code-3d-extrude` / `code-particle-assemble`.
+- **Feature focused real diff hunks** (typically 2–4, or a single crisp hunk for a tiny fix), named in each frame's `scene`: each a small, legible snippet (~4–12 lines), **never a whole file**. Pull them from `capture/diff.patch` / the brief's "Representative diff."
+- Name **which code animation block** the frame wants in `scene` ([visual design](visual-design.md) and the worker read it). See [code-vocabulary.md](code-vocabulary.md) for the full map; the short version: before→after = `code-diff`; refactor/rename continuity = `code-morph`; new code written on = `code-typing`; spotlight one line = `code-highlight`; walk a long file = `code-scroll`; a hero reveal = `code-3d-extrude` / `code-particle-assemble`.
 - Numbers (`+1,204 / −318`, files touched, perf delta) belong on an `impact` / `evidence` frame as a `number-lockup`, **not** read aloud in narration.
 
 ## Show the behavior: the mechanism beat (not just the diff)
@@ -149,15 +149,15 @@ Plan **at least one `mechanism` beat** for any PR with a visible runtime behavio
 | Refactor / migration            | a tangled call-graph untangling into a clean one; same inputs → same outputs                       |
 | New endpoint / pipeline / state | data flowing through the new path; a state machine lighting up step by step (`flowchart-vertical`) |
 
-Name the mechanism in the frame's `scene` ("animate the request retrying: fire → 500 → backoff → 200, invented SVG flow") so Step 4 and the worker build it. The `diff` frame and the `mechanism` frame are **complementary**: the diff is the proof in code, the mechanism is the proof in motion; alternate them rather than stacking code surfaces.
+Name the mechanism in the frame's `scene` ("animate the request retrying: fire → 500 → backoff → 200, invented SVG flow") so [visual design](visual-design.md) and the worker build it. The `diff` frame and the `mechanism` frame are **complementary**: the diff is the proof in code, the mechanism is the proof in motion; alternate them rather than stacking code surfaces.
 
 ## Optional close: a credits / shipped-by scene
 
-A PR is shipped by people. `capture/extracted/people.json` lists real contributors (bot-filtered), and Step 1 downloaded each avatar to `assets/<login>.png` (the `avatarFetched: true` entries; confirm with `ls assets/`). `reviewDecision` (e.g. `APPROVED`) is honest grounding.
+A PR is shipped by people. `capture/extracted/people.json` lists real contributors (bot-filtered), and [PR grounding](../METHOD.md#ground-the-change) downloaded optional avatars to `assets/<login>.png` (the `avatarFetched: true` entries; confirm with `ls assets/`). `reviewDecision` (e.g. `APPROVED`) is honest grounding.
 
 > **The PR `author` only opened the PR; they did not necessarily write the code.** A teammate often authors most commits. Lead the credits with `committer`s by `commitCount`, not the opener.
 
-You **may** add one closing `credits` frame naming the humans: an avatar row with names + roles + an "approved" check. On that frame only, set `asset_candidates` to 2–6 entries of `assets/<login>.png — <login>, <role>` (commit authors by `commitCount` first, then reviewers; only `avatarFetched: true` logins). The body stays code-only: avatars appear **only** on this close, never decorating a diff frame. This is **optional and tasteful**: a one-line hotfix or a solo PR with no reviews doesn't need a credits roll; a feature or release the team rallied around earns one.
+You **may** add one closing `credits` frame naming the humans: an avatar row with names + roles + an "approved" check. On that frame only, set `asset_candidates` to verified `assets/<login>.png — <login>, <role>` entries (typically 2–6; commit authors by `commitCount` first, then reviewers; only `avatarFetched: true` logins). The body stays code-only: avatars appear **only** on this close, never decorating a diff frame. This is **optional and tasteful**: a one-line hotfix or a solo PR with no reviews doesn't need a credits roll; a feature or release the team rallied around earns one.
 
 Every other frame has **no** `asset_candidates` (the visuals are invented downstream from `scene` + the diff).
 
@@ -197,13 +197,15 @@ The `credits` frame additionally carries an `asset_candidates:` line (see the cr
 
 ## Final checklist
 
+Before presenting for user approval (when storyboard/script approval is still needed—skip forcing a review pause when the user supplied an approved plan or explicitly authorized end-to-end production, while keeping separate gates for new costs, providers, rights, or publishing), verify:
+
 - One archetype is named (compound only when explicit); the sequence is narrative-driven, not diff-order-driven.
 - The opening uses a named hook strategy; you do not read the PR description aloud.
-- Each frame has one job; the body builds cumulatively, **alternating `diff` (the code) with `mechanism` (the behavior)** + `impact` / `evidence`: not a single isolated body frame, and not an unbroken stack of code surfaces.
+- Each frame has one job; the body builds cumulatively, **alternating `diff` (the code) with `mechanism` (the behavior)** + `impact` / `evidence` when the PR has runtime behavior.
 - Every frame has `type` (PR-native), `persuasion` (a named technique), and `beat` (specific). The emotional arc matches the archetype (fix = frustration → relief; feature = curiosity → confidence).
-- **2–4 real diff hunks** featured, each a small legible snippet (not a whole file), each naming its `code-*` block in `scene`.
-- **At least one `mechanism` beat** animates what the change _does_ at runtime (an invented diagram, or a `flowchart` / `data-chart`), named in its `scene`: unless the PR genuinely has no visible behavior (a pure docs / config bump). The body is not an unbroken run of code surfaces.
-- Transitions use only registry names and repeat 2–3 types; frame 1 is `cut`.
-- `asset_candidates` is absent on every frame except an optional `credits` close (2–6 `assets/<login>.png` entries, `avatarFetched: true` only).
-- Each `script` fits the budget: ≤ 19 words / ≤ 9 s default, ≤ 2 frames at the ≤ 26 / ≤ 12 s exception; `duration = ceil(word_count / 2.2)`, not a guess.
+- Real, legible diff hunks are featured (never whole files), each naming its `code-*` block in `scene`.
+- At least one `mechanism` beat animates what the change _does_ at runtime (an invented diagram, or a `flowchart` / `data-chart`), named in its `scene`, unless the PR genuinely has no visible runtime behavior (a pure docs / config bump).
+- Transitions use only registry names consistently; frame 1 is `cut`.
+- `asset_candidates` is absent on every frame except an optional `credits` close (`assets/<login>.png`, `avatarFetched: true` only) or verified supplied media.
+- Spoken narration stays concise and matched to estimated duration (`ceil(word_count / 2.2)` as a starting guide before actual audio sync, respecting any user-supplied script/length).
 - `SCRIPT.md` contains only locked spoken narration; silent frames are intentional and omitted from it.

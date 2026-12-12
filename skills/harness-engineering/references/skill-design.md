@@ -79,7 +79,7 @@ Let the model choose and explain the appropriate method; let exact mechanisms en
 
 ## Freedom and instruction quality
 
-Use a fixed procedure for fragile operations, parameterized steps when variation is bounded, and judgment where several valid approaches exist. Preserve user policy and domain knowledge even if a capable model might often infer them. Do not make unsupported claims that a new model makes a safeguard unnecessary.
+Use a fixed procedure for fragile operations, parameterized steps when variation is bounded, and judgment where several valid approaches exist. Preserve user policy and domain knowledge even if a capable model might often infer them. Removing a safeguard needs evidence, as [context doctrine](context-doctrine.md) says.
 
 Front-load the action or decision. Explain why only when the reason changes behavior. Use familiar terms with concrete meaning; avoid invented jargon that needs a second manual. State the desired behavior positively when clearer, but retain necessary prohibitions at authority and safety boundaries.
 

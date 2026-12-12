@@ -32,13 +32,13 @@ Read [evaluation contract](../references/evaluation-contract.md) for exact imple
 Use a declared output root outside the source and candidate. Validate the suite before launching work:
 
 ```text
-python3 scripts/hectl.py eval suite-check SUITE.json
-python3 scripts/hectl.py eval snapshot --target SKILL_DIR --output SNAPSHOT.json
+python3 scripts/hectl.py eval suite-check ABS_SUITE.json
+python3 scripts/hectl.py eval snapshot --target ABS_SKILL_DIR --output ABS_SNAPSHOT.json
 ```
 
 Snapshot all files the execution depends on, with an explicit exclusion policy. Do not omit a helper or reference because the visible entry is unchanged. Preserve exact source, suite, fixture and adapter identities before and after the run. A same-named case with changed meaning is not a comparable case.
 
-Choose an explicit finite task budget with the host owner. Keep dispatched leads, helpers, retries and repairs visible; a interrupted or invalid launch remains consumed work. The local cycle ledger checks recorded limits but cannot observe unreported host calls. Long tasks use a supported persistent launcher with terminal capture, rather than a turn-bound background job whose disappearance could look like success.
+Choose an explicit finite task budget with the host owner. Keep dispatched leads, helpers, retries and repairs visible; an interrupted or invalid launch remains consumed work. The local cycle ledger checks recorded limits but cannot observe unreported host calls. Long tasks use a supported persistent launcher with terminal capture, rather than a turn-bound background job whose disappearance could look like success.
 
 ## Execute on the real available surface
 
@@ -84,7 +84,7 @@ Return one compact record of the decision, exact artifacts, case-level results, 
 
 ## Start from a complete suite
 
-[The fictional kit-note suite](../assets/templates/evaluation.json) is valid input to `eval suite-check`. It demonstrates exact target paths, task-specific finite limits, declared execution/judgment settings and fixed source/format criteria. It is a known training example, not a holdout or an automatic call budget. Copy it outside the target, replace every task-specific field with the approved case, and bind real fixture paths/hashes where source truth depends on them. An empty fixtures list is explicit absence of external fixture binding, not proof that source data was checked. The companion [author brief](../assets/examples/kit-note-brief.json) contains the complete referenced runtime files.
+[The fictional kit-note suite](../assets/templates/evaluation.json) is valid input to `eval suite-check` when passed by its absolute path. It demonstrates exact target paths, task-specific finite limits, declared execution/judgment settings and fixed source/format criteria. It is a known training example, not a holdout or an automatic call budget. Copy it outside the target, replace every task-specific field with the approved case, and bind real fixture paths/hashes where source truth depends on them. An empty fixtures list is explicit absence of external fixture binding, not proof that source data was checked. The companion [author brief](../assets/examples/kit-note-brief.json) contains the complete referenced runtime files.
 
 ## Summarize actual repeated runs
 

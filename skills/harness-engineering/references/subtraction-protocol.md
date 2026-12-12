@@ -1,6 +1,6 @@
 # Subtraction protocol
 
-Use this when shortening a harness, adapting it to a different model, or changing which skills are visible. The goal is the smallest default context that keeps measured behavior, not the shortest prompt. A reported reduction elsewhere is direction, never a quota.
+Use this when you claim a measured reduction: a shorter harness, adaptation to a different model, or a change in which skills are visible. Cutting anti-pattern text on the [unhobble](../playbooks/unhobble.md) ladder needs only the affected cases to pass; keep-list items still need this protocol's evidence. The goal is the smallest default context that keeps measured behavior, not the shortest prompt. A reported reduction elsewhere is direction, never a quota.
 
 ## Freeze first
 

@@ -1,10 +1,10 @@
 # asset-fusion: category module (search-driven · the net-new IP)
 
-**A real asset's geometry _becomes_ the chart**: RWA diegetic fusion (the straw becomes a gauge; a glass's liquid becomes a pie). Not in any catalog; the genuinely net-new capability. ~5–8s.
+**A real asset's geometry _becomes_ the chart**: real-world asset diegetic fusion (a straw becomes a gauge; a glass's liquid becomes a pie). Not in any catalog; the genuinely net-new capability. ~5–8s.
 
-## Source (Step 2)
+## Asset sourcing
 
-Search or generate one **hero asset** with strong geometric affordance. `asset_needs`: `{ kind: image, query|generate, treatment: cutout|none }`. Freeze it project-local.
+See [asset-first sourcing](../../phases/source/guide.md). Search or generate one **hero asset** with strong geometric affordance. `asset_needs`: `{ kind: image, query|source, treatment: cutout|none }`. Freeze it project-local.
 
 ## Plan (Director Part 2): the fusion logic
 
@@ -24,7 +24,7 @@ Search or generate one **hero asset** with strong geometric affordance. `asset_n
 - **Draw-on (`stroke-dashoffset`) must be `autoAlpha:0`-gated**: `getTotalLength()` can read 0 before layout → dash disabled → a solid line shows at t=0. Gate every draw-on element with `autoAlpha:0` until it draws, and fall back `getTotalLength() || <const>`.
 - **CSS var tween scope**: `gsap.to(":root", {"--x":..})` won't reach an element that has its own inline `--x`; tween the var on the element itself.
 - **No camera push under a fixed overlay**: scaling the image while the ring/wash stay fixed drifts the target out of the ring. Either skip the push or scale the whole scene together.
-- Lossless delivery: `--format mov` (ProRes); `mp4` is lossy.
+- Export format: verify supported lossless or alpha formats (such as `--format webm` or version-dependent `--format mov`) on the installed renderer before promising them; do not assume ProRes MOV support.
 
 ## Vocabulary / leans on
 
@@ -34,4 +34,4 @@ Search or generate one **hero asset** with strong geometric affordance. `asset_n
 
 ## Build (reuse-first + hand-author the affordance)
 
-**Two layers**: asset (z0, full-bleed) + data graphics (z1+) fused to its geometry, anchored by `element_positions`; connectors/scribble physically tie the data to the asset; asset stays visible. Reference impl: the prototype `fusion-demo/index-annotated.html` (straw → gauge + borrowed annotation kit).
+**Two layers**: asset (z0, full-bleed) + data graphics (z1+) fused to its geometry, anchored by `element_positions`; connectors/scribble physically tie the data to the asset; asset stays visible. For the ring/spotlight case, reuse [circle-highlight template](../../samples/asset-fusion/_ref-circle-highlight.html).

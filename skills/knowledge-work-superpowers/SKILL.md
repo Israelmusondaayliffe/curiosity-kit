@@ -22,7 +22,7 @@ Inspect relevant supplied inputs and settled context before asking questions. Na
 | Draft review, incoming feedback or a changed source | [Review and repair](playbooks/review-and-repair.md) | Separate requirement and evidence/quality verdicts, substantiated findings, useful corrections or justified rejection of bad advice. |
 | Completion claim, final packaging or continuation handoff | [Verify and deliver](playbooks/verify-and-deliver.md) | The exact final artifact, checks actually performed, meaningful limits and honest delivery state. |
 
-Read the selected method before using it. A substantial new task usually moves through frame, plan, research, claim analysis, drafting, review, final verification and delivery. Reuse phases whose valid outputs already exist. Do not force the full sequence onto a targeted audit or settled brief. Planning alone does not authorize implementation; review alone does not authorize editing or sending.
+Read the selected method before using it. Use the phases the task needs, and reuse phases whose valid outputs already exist. Planning alone does not authorize implementation; review alone does not authorize editing or sending.
 
 ## Evidence that survives writing
 
@@ -39,7 +39,7 @@ Read the selected method before using it. A substantial new task usually moves t
 
 When a substantial file deliverable requires a traceable evidence record, for example because the user asks for one or the governing completion gate requires a checkable record, keep that record in the shipped [evidence contract](references/evidence-contract.md) JSON format (see the [filled example](assets/evidence-example.json)). Before claiming completion, run `scripts/check_evidence.py RECORD --artifact FINAL_FILE`, resolved relative to this skill's actual directory, on the final file. Do not substitute a bespoke verifier or keep a duplicate Markdown record. Chat answers, small tasks and ordinary file drafts without that requirement need no JSON record. Python 3.9+ and authorized file access are prerequisites. The checker is read-only and network-free; it does not retrieve sources or write the deliverable.
 
-A successful structural check does not establish semantic support, correct arithmetic, source independence, freshness, complete claim coverage, rendered quality, authority, independent review, acceptance or delivery. Recompute relevant quantities with an appropriate actual tool and inspect the source passages and final artifact. Use format-specific opening/rendering when the task requires it. If a required tool is unavailable, finish useful independent work and identify the exact remaining check; do not rename Markdown as a completed PDF or claim an unrun checker passed.
+A passing structural check has the limits listed in the [evidence contract](references/evidence-contract.md). Recompute relevant quantities with an appropriate actual tool and inspect the source passages and final artifact. Use format-specific opening/rendering when the task requires it. If a required tool is unavailable, finish useful independent work and identify the exact remaining check; do not rename Markdown as a completed PDF or claim an unrun checker passed.
 
 ## Execution, cooperation and recovery
 
@@ -51,6 +51,6 @@ For long work, keep one compact progress record tied to the actual task, brief/s
 
 ## Completion and failure
 
-Review requirement coverage separately from evidence, reasoning and reader usefulness. Each can pass, fail or remain unverified. A polished document cannot compensate for missing required content; a valid schema cannot compensate for a false conclusion. Critical or Important unresolved defects block an unqualified completion claim. Inspect feedback instead of counting votes, then repair and recheck the affected work. Repeated failure calls for a better diagnosis, not a false pass or unbounded retries.
+Review requirement coverage separately from evidence, reasoning and reader usefulness. Each can pass, fail or remain unverified. A polished document cannot compensate for missing required content; a valid schema cannot compensate for a false conclusion. Critical or Important unresolved defects block an unqualified completion claim. Inspect feedback instead of counting votes, then repair and recheck the affected work. When repairs to the same finding stop making progress within a limit that fits the task, stop and hand the open findings to the user; never report them as passed.
 
 Return the actual requested artifact or answer first, its exact authorized location when applicable, meaningful checks and limits, and one useful next action if any. Distinguish completed, completed with named limits, partially completed and blocked. Explain what is missing without concealing useful finished work. File creation does not prove sharing or publication; those actions require applicable authority and an observed result. Never install tools, change accounts, create schedules, send, publish, purchase or delete as an implied phase of finishing knowledge work.

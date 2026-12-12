@@ -34,7 +34,7 @@ A branch closes only when it is answered, discoverable from a named source, expl
 
 Present the whole working model in one coherent view: user/work context, primary and other hosts, intended scope, workspace and project pattern, sources, capability needs, exclusions, accepted assumptions, authority, deterministic and qualitative proof, maintenance and unresolved decisions. Ask for corrections where confirmation is still required. Reuse an existing explicit end-to-end authorization where it already covers the settled plan; do not add ceremonial approvals between every internal phase.
 
-Start from `assets/templates/profile.json`. Drafts may be saved and checked while interviewing. Preserve schema1 fields and validate with:
+Start from `assets/templates/profile.json`. Drafts may be saved and checked while interviewing. Preserve schema 1 fields and validate with:
 
 ```text
 python3 scripts/hectl.py profile PROFILE.json

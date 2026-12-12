@@ -12,7 +12,7 @@ Surface: BytePlus ModelArk native API
 Public API documented; account/model activation not tested
 
 ### Source preservation
-Dedicated prompt-builder branch and distinct sd25-pe optimizer
+Dedicated prompt-builder branch and a distinct optimizer path (kit-authored forms; the publisher's sd25-pe text is not bundled)
 
 ### Model ids
 dreamina-seedance-2-5-260628
@@ -91,6 +91,6 @@ For 2.0, preserve English beat-by-beat or Chinese terse board-reference form. Au
 
 For visual/audio/camera editing, name the master video, target interval, change and protections. Authored audio-only intent: “In the supplied master video, replace only the room ambience with gentle rainfall outside; retain all visual frames and approved dialogue.” For extension, describe only the new segment and boundary position/motion; distinguish forward from backward extension. Do not satisfy edit-plus-extend by pretending one operation supports both.
 
-Retain controlled reveals, action relays, conditional long-duration planning, green-screen plates, compositing, two-clip joins, exact multilingual speaker/dialogue ledgers, DECONSTRUCT, REMIX and the distinct sd25-pe optimization path. Use [selected Seedance method](../../video/methods/seedance.md) and its operation-specific resources. These authoring capabilities are not blanket native support claims; ultra-long output, hard timings and uncommon audio/control routes still need the exact selected surface.
+Retain controlled reveals, action relays, conditional long-duration planning, green-screen plates, compositing, two-clip joins, exact multilingual speaker/dialogue ledgers, DECONSTRUCT, REMIX and the distinct optimizer path. Use [selected Seedance method](../../video/methods/seedance.md) and its operation-specific resources. These authoring capabilities are not blanket native support claims; ultra-long output, hard timings and uncommon audio/control routes still need the exact selected surface.
 
 Reference accounting is part of this branch: preserve the exact subject/asset cardinality, original labels, and unused-asset ledger. Do not invent additional characters or infer an attachment from a prose description. Reconcile every requested borrowed dimension with the selected version's actual role syntax.

@@ -17,7 +17,7 @@ SEARCH active: no.
 PLAN: [Composition intent: subject placement, depth, spatial relationships, key constraints.]
 SEARCH: SKIP.
 GENERATE: [Shot type and framing] of [subject with specific identifying details]. [Action or state]. [Environment with atmospheric detail]. [Lighting quality and direction]. [Key textures and materials where relevant]. [Mood and emotional register]. [Camera or lens quality if photographic]. [Aspect ratio as natural phrase].
-VERIFY: Before showing output, verify the axis has varied across all 7 outputs, frozen axes are consistent, and no keyword stacks appear in the prompt.
+VERIFY: Before showing output, verify the axis has varied across all requested outputs, frozen axes are consistent, and no keyword stacks appear in the prompt.
 ```
 
 

@@ -7,7 +7,6 @@ local integrity, not authentication, OS isolation or distributed exactly-once wo
 """
 from __future__ import annotations
 
-import base64
 from contextlib import contextmanager
 from copy import deepcopy
 from datetime import datetime, timezone

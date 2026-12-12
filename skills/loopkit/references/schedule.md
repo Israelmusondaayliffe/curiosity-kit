@@ -7,7 +7,7 @@ python3 scripts/loopkit.py schedule-prepare RUN --expected-generation N --note D
 python3 scripts/loopkit.py schedule-observe RUN --expected-generation N --note OBSERVATION.json
 ```
 
-Run these from the skill directory, using the current generation returned by `status`. They prepare or record local state; a successful record write is not a host scheduling operation.
+Invoke `loopkit.py` by its absolute path, as in [the CLI contract](cli.md), using the current generation returned by `status`. They prepare or record local state; a successful record write is not a host scheduling operation.
 
 ## Draft
 

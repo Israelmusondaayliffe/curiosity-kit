@@ -1,6 +1,6 @@
 # Evidence record and checker
 
-Use this record and helper whenever a substantial file deliverable requires a traceable evidence record, for example because the user asks for one or the governing completion gate requires a checkable record. Run it on the final artifact before claiming completion, without a parallel bespoke verifier or duplicate Markdown record. Chat answers, small tasks and ordinary file drafts without that requirement do not need JSON. The former seven-file Markdown bundle checker is replaced by this single record, not supported as a second interface. Preserve the useful source IDs, claim status and traceability checks without parsing arbitrary Markdown tables.
+Use this record and helper whenever a substantial file deliverable requires a traceable evidence record, for example because the user asks for one or the governing completion gate requires a checkable record. Run it on the final artifact before claiming completion, without a parallel bespoke verifier or duplicate Markdown record. Chat answers, small tasks and ordinary file drafts without that requirement do not need JSON. Preserve the useful source IDs, claim status and traceability checks without parsing arbitrary Markdown tables.
 
 ## Run it
 

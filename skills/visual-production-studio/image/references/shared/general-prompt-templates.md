@@ -1,28 +1,9 @@
 # General prompt recipes
 
 
-## Planning Block
+## Planning
 
-```
-DIVERSITY PLAN:
-User intent: [what they asked for]
-Diversity mode: [OPEN / DIRECTED / PARTIALLY DIRECTED]
-Strategy: [which categories to span, or how to vary within the directed dimension]
-
-1. [Concept] — SAFE
-2. [Concept] — INVENTIVE
-3. [Concept] — INVENTIVE
-4. [Concept] — INVENTIVE
-5. [Concept] — BOLD
-6. [Concept] — BOLD
-7. [Concept] — BOLD
-8. [Concept] — EXPERIMENTAL
-9. [Concept] — EXPERIMENTAL
-10. [Concept] — EXPERIMENTAL
-
-Anti-sameness check: No two prompts feel like the same shoot ✓
-Anti-paste check (if editing): Style transforms include pose/angle shift (or are exempt) ✓
-```
+If the user asks for a spread of directions, label each by risk level; count follows the request.
 
 
 ## Photorealistic Scenes

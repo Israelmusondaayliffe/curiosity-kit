@@ -1,6 +1,6 @@
 # Candidate Matcher and Brief Builder
 
-Use when explicitly selected or routed to match a bounded outcome to a person, agent, tool, product or service. The decision is who/what fits the job. Plugin ownership/discovery/installation belongs to Capability Operator, and broad strategic choices belong to other Strategy Room methods. Read the [common evidence/choice contract](../references/evidence-and-choice.md); use the [match and brief template](../assets/candidate-match.md).
+Use when explicitly selected or routed to match a bounded outcome to a person, agent, tool, product or service. The decision is who/what fits the job. Plugin authoring, packaging and installation belong to Harness Engineering, and broad strategic choices belong to other Strategy Room methods. Read the [common evidence/choice contract](../references/evidence-and-choice.md); use the [match and brief template](../assets/candidate-match.md).
 
 ## Define the job before the favorite
 

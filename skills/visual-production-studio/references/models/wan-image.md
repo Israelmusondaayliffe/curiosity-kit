@@ -10,7 +10,7 @@ Surface: Alibaba Model Studio image API, separate from Wan video
 new_current_discovery
 
 ### Prompting
-Scene content/style/light/composition; image roles use array numbering. Precise edits use native bbox_list, absolute pixel[x1,y1,x2,y2],maximum 2 boxes/image; not Seedream or FLUX coordinates.
+Scene content/style/light/composition; image roles use array numbering. Precise edits use native bbox_list, absolute pixel [x1,y1,x2,y2], maximum 2 boxes/image; not Seedream or FLUX coordinates.
 
 ### Multioutput
 Standard up to 4; enable_sequential true permits n 1–12 ceiling, actual count ≤n; thinking/color palette unavailable in sequence mode.

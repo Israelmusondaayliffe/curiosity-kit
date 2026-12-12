@@ -1,6 +1,6 @@
 ---
 name: harness-engineering
-description: Build, audit, improve and verify user-owned AI harnesses and reusable skills. Use for instruction files, skill or plugin authoring, Skill Creator Pro workflows, skill evaluation and regression repair, explicit Harness Meta Audit, measured context reduction, guarded apply/rollback, maintenance and harness prose repair. Produces complete local methods, useful tools and source-bound evidence. Excludes ordinary app development, general life stewardship and unrequested installation.
+description: Build, audit, improve and verify user-owned AI harnesses and reusable skills. Use for instruction files, skill or plugin authoring, Skill Creator Pro workflows, skill evaluation and regression repair, explicit Harness Meta Audit, measured context reduction, unhobbling after model changes, guarded apply/rollback, maintenance and harness prose repair. Produces complete local methods, useful tools and source-bound evidence. Excludes ordinary app development, general life stewardship and unrequested installation.
 ---
 
 # Harness Engineering
@@ -31,6 +31,7 @@ Read the selected playbook before performing its workflow. Each route owns its f
 | Drift, platform changes or guarded cleanup | [Maintenance](playbooks/maintenance.md) | Targeted repair or blocked finding |
 | AGENTS.md, CLAUDE.md or a connected-folder contract | [Instruction files](playbooks/instruction-files.md) | Correctly scoped, source-faithful instructions |
 | Shorter or reorganized persistent context | [Context subtraction](playbooks/context-subtraction.md) | Tested preservation or an unresolved tradeoff |
+| Instructions that now hold back capable models, after a model change or on request | [Unhobble](playbooks/unhobble.md) | Tested cuts with before/after evidence, or proposals awaiting a yes |
 | Create or improve a reusable skill, including Skill Creator Pro | [Skill authoring](playbooks/skill-authoring.md) | Complete independently usable capability |
 | Test a skill, build a suite, compare versions or tune triggering | [Skill evaluation](playbooks/skill-evaluation.md) | Real evidence, compatible comparison and limits |
 | Repair a skill from concrete evaluation failures | [Skill repair](playbooks/skill-repair.md) | Staged correction and current reviewed evidence |
@@ -47,14 +48,14 @@ Read [skill design](references/skill-design.md) when creating or restructuring a
 
 The same independence contract applies to generated skills: they work directly without personal siblings or a main mode, own their required methods, and declare genuine external tools. Optional delegation uses a bounded assignment with inputs, scope and expected evidence; the parent checks the result. Fixed model/provider names belong in run records, not permanent methods or default metadata. A user-selected model still wins.
 
-Keep user policy, meaningful verification and non-obvious domain knowledge. Treat suspected model compensation as a hypothesis, not permission to delete it. Sharpen weak routing pointers and completion criteria before adding machinery or splitting contexts. No universal tier, length ceiling, query quota or worker panel is required.
+Keep user policy, meaningful verification and non-obvious domain knowledge. Remove instructions only as [context doctrine](references/context-doctrine.md) allows: keep-list items need evidence, and anti-pattern text goes through the unhobble ladder. Sharpen weak routing pointers and completion criteria before adding machinery or splitting contexts. No universal tier, length ceiling, query quota or worker panel is required.
 
 ## Use the machinery for its concrete job
 
 The local CLI is `python3 scripts/hectl.py` from this skill directory, or its absolute path. Python 3.9 or newer is required. Read the relevant command's `--help`; never invent an option. Existing commands remain available:
 
 - `detect`, `audit`: scoped platform/inventory and redacted configuration evidence.
-- `profile`, `plan`: schema1 profile and operation-plan validation.
+- `profile`, `plan`: schema 1 profile and operation-plan validation.
 - `apply`, `rollback`: scoped, hash-guarded changes and recovery.
 - `context-scan`: review signals, not automatic deletion decisions.
 - `skill-check`, `plugin-check`, `parity`, `listing-budget`, `selfcheck`: structural checks, resource closure and identity comparison.

@@ -29,7 +29,7 @@ Look for the originating spec, in this order:
 1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched through an available authorized tracker adapter, or supplied local evidence.
 2. A path the user passed as an argument.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** axis will skip and report "no spec available".
 
 ### 3. Identify the standards sources
 
@@ -55,23 +55,23 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Spawn both sub-agents in parallel
+### 4. Review both axes
 
-Use two real independent leaf workers when available; each inspects its assigned axis directly and must not invoke this delegating playbook or spawn further reviewers. Give each the task, source snapshot, read-only scope, required result, and evidence requirements from the host contract. If unavailable, perform two separately recorded passes yourself and disclose reduced independence. Never label a role-play as an independent review.
+One reviewer checks both axes against the spec and the standards, keeping the two reports separate. Split the axes across two read-only leaf workers only when the diff is too large for one context; each then inspects its assigned axis directly and must not invoke this playbook or spawn further reviewers. Give a worker the task, source snapshot, read-only scope, required result, and evidence requirements from the host contract. Never label a role-play as an independent review.
 
-**Standards sub-agent prompt** should include:
+**Standards brief** should include:
 
 - The exact candidate snapshot, included layers, exclusions, commit list, and context paths.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
+- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (a worker has no other access to it).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Keep the report under 400 words; link a complete finding appendix if material findings need more space."
 
-**Spec sub-agent prompt** should include:
+**Spec brief** should include:
 
 - The same candidate snapshot identity, included layers, exclusions, and commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Keep the report under 400 words; link a complete finding appendix if material findings need more space."
 
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
+If the spec is missing, skip the Spec axis and note this in the final report.
 
 ### 5. Aggregate
 

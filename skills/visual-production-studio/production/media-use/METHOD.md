@@ -6,7 +6,7 @@ Resolve a composition's media need into an inspectable frozen local asset plus p
 
 1. Read the project inventory and actual brief: type, subject/entity, role, aspect, duration, language, transparency, rights and source constraints.
 2. Search exact project prompt/type identity, then the specified entity. Verify the current path exists and is still the intended asset.
-3. Adopt existing assets/ without network. Inspect dimensions, duration/codec, visible/audible suitability and rights. Filenames are retrieval hints, not proof of subject identity.
+3. Adopt existing assets/ without network. Inspect dimensions, duration/codec, visible/audible suitability and rights. Filenames are retrieval hints, not proof of subject identity. Resolve and adoption recognize already-registered project-local files by normalized path or live SHA-256 (including earlier manifest records) so retries reuse the existing record instead of appending duplicates.
 4. Only with explicit cross-project permission, read a selected cache directory. Match exact prompt/type or entity, verify content hash and complete marker, import a project-local copy and preserve provenance. Sensitive/private/licensed-restricted assets must not be promoted by default.
 5. On a local miss, select the actual approved acquisition adapter. Search/generate/capture are distinct operations. Candidate review is required where visual identity matters: do not confuse the bundled resolver's top-result choice with multi-candidate curation.
 6. Freeze accepted media, inspect it, register it, regenerate .media/index.md and reference its local path downstream. No render-time remote retrieval.

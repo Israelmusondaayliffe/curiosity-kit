@@ -616,7 +616,7 @@ def watch(args):
         if exc.code == 'conflict':
             fail('concurrent watch update; reload revision and retry', 'stale_revision')
         raise
-    return {'revision': state['revision'], 'topic': topics[name], 'status': 'updated', 'scheduler_status': 'unconfigured'}
+    return {'revision': state['revision'], 'topic': topics[name], 'status': 'created' if args.action == 'add' else 'updated', 'scheduler_status': 'unconfigured'}
 
 def delta(a, b):
     compatible = comparison_scope(a) == comparison_scope(b)

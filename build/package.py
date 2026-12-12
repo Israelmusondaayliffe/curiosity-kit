@@ -7,6 +7,10 @@ Outputs (default build/out/):
   test/<host>/<skill>/                  one-skill plugin per skill and host, for isolation tests
   build-manifest.json                   sha256 of every emitted file and the validation results
 
+With --zips DIR, a valid full build also writes the two download archives into DIR
+(downloads/ in a release): sorted entries, fixed timestamps and normalized modes, so the
+same payload always gives the same archive bytes.
+
 The build only copies and generates metadata. It never installs anything.
 """
 from __future__ import annotations
@@ -14,9 +18,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -26,6 +32,8 @@ from hecore.packaging import check_plugin  # noqa: E402
 
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", ".pytest_cache")
 HOSTS = {"claude-code": ".claude-plugin", "codex": ".codex-plugin"}
+ARCHIVES = {"claude-code": "curiosity-kit-claude.zip", "codex": "curiosity-kit-chatgpt.zip"}
+HOOK_SCRIPT = re.compile(r"\$\{(?:CLAUDE_PLUGIN_ROOT|PLUGIN_ROOT)\}/(skills/[^\s\"']+)")
 
 
 def source_provenance(repo: Path) -> tuple[str | None, bool | None]:
@@ -84,8 +92,12 @@ def emit(host: str, target: Path, skills: list[str], name: str | None = None) ->
             if skill not in metadata:
                 raise SystemExit(f"adapters/codex/skill-metadata.json has no entry for {skill}")
             out = target / "skills" / skill / "agents" / "openai.yaml"
+            generated = openai_yaml(metadata[skill])
+            # skill-metadata.json is the single source; a source copy that drifts would ship stale to Claude Code.
+            if out.is_file() and out.read_text(encoding="utf-8") != generated:
+                raise SystemExit(f"skills/{skill}/agents/openai.yaml differs from adapters/codex/skill-metadata.json")
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(openai_yaml(metadata[skill]), encoding="utf-8")
+            out.write_text(generated, encoding="utf-8")
     # Domain logic travels with the owning skill. Register the default hook file
     # once; an extra manifest hooks path would double-load it in Claude Code.
     hook_metadata = REPO / "adapters" / host / "hooks.json"
@@ -94,9 +106,17 @@ def emit(host: str, target: Path, skills: list[str], name: str | None = None) ->
         events = {}
         for skill in skills:
             for event, handlers in declarations.get(skill, {}).items():
-                script = target / "skills" / skill / "scripts" / "loopkit_hook.py"
-                if not script.is_file():
-                    raise SystemExit(f"{skill}: declared hook script is missing")
+                for hook in (h for handler in handlers for h in handler.get("hooks", [])):
+                    scripts = HOOK_SCRIPT.findall(hook.get("command", ""))
+                    if not scripts:
+                        raise SystemExit(f"{skill}: hook command names no script under skills/{skill}/")
+                    owner = (target / "skills" / skill).resolve()
+                    for script in scripts:
+                        resolved = (target / script).resolve()
+                        if owner not in resolved.parents:
+                            raise SystemExit(f"{skill}: declared hook script {script} resolves outside skills/{skill}/")
+                        if not resolved.is_file():
+                            raise SystemExit(f"{skill}: declared hook script {script} is missing")
                 events.setdefault(event, []).extend(handlers)
         if events:
             if "hooks" in manifest:
@@ -104,11 +124,29 @@ def emit(host: str, target: Path, skills: list[str], name: str | None = None) ->
             write_json(target / "hooks" / "hooks.json", {"hooks": events})
 
 
+def write_archive(root: Path, dest: Path) -> None:
+    """Zip a host payload reproducibly: sorted paths, 1980-01-01 times, mode 644 or 755."""
+    files = sorted((p for p in root.rglob("*") if p.is_file() and not IGNORE(p.parent, [p.name])
+                    and "__pycache__" not in p.parts), key=lambda p: p.relative_to(root).as_posix())
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    partial = dest.with_name(dest.name + ".partial")
+    with zipfile.ZipFile(partial, "w") as archive:
+        for path in files:
+            info = zipfile.ZipInfo(path.relative_to(root).as_posix(), date_time=(1980, 1, 1, 0, 0, 0))
+            info.external_attr = (0o100755 if path.stat().st_mode & 0o111 else 0o100644) << 16
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, path.read_bytes())
+    os.replace(partial, dest)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", default=str(REPO / "build" / "out"))
     parser.add_argument("--skill", action="append", help="limit to these skills (default: every skill in skills/)")
+    parser.add_argument("--zips", help="after a valid full build, write the two download archives into this folder")
     args = parser.parse_args()
+    if args.zips and args.skill:
+        parser.error("--zips needs the full skill set; drop --skill")
     revision, dirty = source_provenance(REPO)
     out = Path(args.out).resolve()
     skills = args.skill or sorted(p.parent.name for p in (REPO / "skills").glob("*/SKILL.md"))
@@ -132,9 +170,16 @@ def main() -> int:
     report = {"schema_version": 1, "source_revision": revision, "source_dirty": dirty, "skills": skills,
               "packages": results, "files": files}
     write_json(out / "build-manifest.json", report)
+    ok = all(r["ok"] for r in results)
+    archives = []
+    if args.zips and ok:
+        for host, name in ARCHIVES.items():
+            dest = Path(args.zips).resolve() / name
+            write_archive(out / host / "curiosity-kit", dest)
+            archives.append(str(dest))
     print(json.dumps({"out": str(out), "packages": results, "files": len(files), "source_revision": revision,
-                      "source_dirty": dirty}, indent=2))
-    return 0 if all(r["ok"] for r in results) else 1
+                      "source_dirty": dirty, "archives": archives}, indent=2))
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

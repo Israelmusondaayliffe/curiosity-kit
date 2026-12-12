@@ -1,6 +1,6 @@
 # Challenge Findings: [subject]
 
-Raw findings are candidates, not verified conclusions. Follow [challenger responsibilities](../../references/assumption-challenger/phase-contracts.md#phase-3-challenger--raw-findings). Use the common finding block for each material result and add the relevant lens fields; do not multiply findings to fill sections.
+Raw findings are candidates, not verified conclusions. Serial work follows the playbook's [Challenge section](../../playbooks/assumption-challenger.md#2-challenge-target-the-critique-and-make-claims-inspectable); add the [challenger responsibilities](../../references/assumption-challenger/phase-contracts.md#phase-3-challenger--raw-findings) only for an explicitly requested native worker handoff. Use the common finding block for each material result and add the relevant lens fields; do not multiply findings to fill sections.
 
 **Effort mode:** [Light / Standard / Deep]
 **Findings date:** [YYYY-MM-DD]
@@ -55,9 +55,8 @@ A repeated premise may affect several decisions without adding confidence. State
 
 For each considered lens with nothing material, state that result and the bounded basis. Mark lenses omitted in light mode explicitly. Preserve null/disconfirming hypothesis results where they affect the verdict.
 
-## Gate and Handoff
+## Handoff
 
 - **Hypotheses covered/unresolved:** [H IDs and outcome]
 - **Finding inventory:** [unique IDs handed to verification]
 - **New gaps requiring repair:** [specific missing evidence or none]
-- **Checks:** [case-specific claims; traceable support or explicit hypothetical status; concise rationale; no padding; contradictions and common origins visible; no raw finding treated as final]

@@ -12,7 +12,7 @@ For material edits, a short before/problem/change list helps the writer revert i
 
 ## Simplify
 
-First state privately what the source actually means, including conditions and limits. Replace jargon with plain equivalents or define a necessary term on first use. Turn nominalizations into actions, unpack nested clauses, make relationships explicit and place the point where the reader needs it. A supported example or clearly labeled hypothetical can make abstraction concrete; never insert invented statistics as an apparent fact.
+Keep the source's meaning, conditions and limits intact. Replace jargon with plain equivalents or define a necessary term on first use. Turn nominalizations into actions, unpack nested clauses, make relationships explicit and place the point where the reader needs it. A supported example or clearly labeled hypothetical can make abstraction concrete; never insert invented statistics as an apparent fact.
 
 Preserve precision, nuance, voice and warranted uncertainty. If a shorter replacement changes mechanism or scope, keep the precise term and explain it. A complex idea can require several clear sentences; simplification is not a word-reduction target or childish tone. Return usable text with only a useful note about substantive changes.
 

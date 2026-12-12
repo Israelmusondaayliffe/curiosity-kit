@@ -2,9 +2,9 @@
 
 # Effects Breakdown Reference
 
-Calibration example. Every output from BUILD and REMIX agents should match this level of specificity, structure, and detail. This is the gold standard.
+Calibration example of detailed timing; match detail to the brief.
 
-Reference: Hoka Athletic Brand Film, 21.2 seconds.
+Reference: Hoka Athletic Brand Film (source runtime recorded as 21.2 seconds; the timeline below covers 00:00 to 00:20).
 
 ## Shot-by-Shot effects timeline
 

@@ -6,7 +6,7 @@ import subprocess
 import time
 import uuid
 from pathlib import Path
-from lk_state import Fault, need, nonempty, scoped, artifacts, file_hash, digest, edit, load, clean_path, within
+from lk_state import Fault, need, nonempty, scoped, artifacts, file_hash, digest, edit, clean_path, within
 
 TERMINAL = {"completed", "exhausted", "failed", "cancelled"}
 
@@ -33,6 +33,8 @@ def remaining(s):
 def available(s):
     need(s["status"] not in TERMINAL, "terminal", "Run is terminal")
     need(s["status"] not in {"paused", "waiting_input", "blocked"}, "resume-required", "Resolve the prerequisite and resume explicitly")
+    need(not (s["pending"] and s["pending"].get("interrupted")), "interrupted-batch",
+         "A batch stopped before a command started; repair the cause and rerun the same command, or reconcile it")
     need(s["pending"] is None, "uncertain-action", "Reconcile the pending attempt before any execution")
 
 
@@ -105,8 +107,18 @@ def execute(run, generation, action, execute_allowed, unit_id=None):
     """run-unit / check on the current unit; with unit_id, a check-only recheck of a committed unit (never its actions)."""
     need(execute_allowed, "execution-opt-in", "Review exact contract commands and authority; supply --execute to run")
     need(not (action and unit_id), "recheck-only", "A committed unit is rechecked with check --unit; its actions are never replayed")
+    batch_kind = "run" if action else ("recheck" if unit_id else "check")
+    prior = {}
     def begin(s, root):
+        p = s["pending"]
+        if p and p.get("interrupted") and s["status"] == "running":
+            # Continue the same batch in the same iteration; commands it already recorded are skipped below.
+            need(p["kind"] == batch_kind and (not unit_id or p["unit"] == unit_id), "interrupted-batch",
+                 "Continue the interrupted batch with the command that started it, or reconcile it")
+            s["events"].append({"event": "batch-continued", "batch": p["batch"], "after": p.pop("interrupted")})
+            return True
         available(s)
+        prior.update({k: s[k] for k in ("iterations", "rechecks", "status", "started_epoch", "next_action") if k in s})
         target = committed(s, unit_id) if unit_id else unit(s)
         if unit_id:
             # A recheck only re-reads evidence: it spends wall-clock time, never a work iteration or no-progress count.
@@ -120,7 +132,7 @@ def execute(run, generation, action, execute_allowed, unit_id=None):
         s["started_epoch"] = s["started_epoch"] or time.time()
         s["iterations"] += 0 if unit_id else 1
         s["status"] = "running"
-        s["pending"] = {"batch": uuid.uuid4().hex, "unit": target["id"], "kind": "run" if action else ("recheck" if unit_id else "check"),
+        s["pending"] = {"batch": uuid.uuid4().hex, "unit": target["id"], "kind": batch_kind,
                         "attempt": None, "started_epoch": time.time()}
         return True
     s, began = edit(run, generation, "iteration-start", begin)
@@ -130,16 +142,23 @@ def execute(run, generation, action, execute_allowed, unit_id=None):
     jobs = [("actions", x) for x in u["actions"]] if action else []
     jobs += [("checks", x) for x in u["checks"]]
     batch = s["pending"]["batch"]
-    for kind, name in jobs:
+    done = [(r["kind"], r["name"]) for r in s["results"] if r["batch"] == batch]
+    need(done == jobs[:len(done)], "interrupted-batch", "Recorded batch results do not match this unit's commands")
+    for kind, name in jobs[len(done):]:
         spec = lookup(s, kind, name)
-        call = invocation(s, spec)
         token = uuid.uuid4().hex
-        def intent(v, root):
-            need(v["pending"] and v["pending"]["batch"] == batch, "attempt-changed", "Attempt changed")
-            need(remaining(v) > 0, "budget-exhausted", "Run time budget exhausted")
-            v["pending"]["attempt"] = {"id": token, "kind": kind, "name": name,
-                                        "invocation": call, "before": artifacts(v)}
-        s, _ = edit(run, s["generation"], "command-intent", intent)
+        try:
+            # Resolved just before use, so a check may read an input that an earlier action created.
+            call = invocation(s, spec)
+            def intent(v, root):
+                need(v["pending"] and v["pending"]["batch"] == batch, "attempt-changed", "Attempt changed")
+                need(remaining(v) > 0, "budget-exhausted", "Run time budget exhausted")
+                v["pending"]["attempt"] = {"id": token, "kind": kind, "name": name,
+                                            "invocation": call, "before": artifacts(v)}
+            s, _ = edit(run, s["generation"], "command-intent", intent)
+        except (Fault, OSError) as exc:
+            not_started(run, s, batch, name, exc, prior)
+            raise
         before = s["pending"]["attempt"]["before"]
         observed = capture(clean_path(run), token, call, min(spec["timeout"], remaining(s)),
                            s["contract"]["limits"]["max_output_bytes"])
@@ -157,6 +176,8 @@ def execute(run, generation, action, execute_allowed, unit_id=None):
                  "attempt-changed", "Pending identity changed; result not committed")
             v["results"].append(result)
             v["pending"]["attempt"] = None
+            # This observation includes the command's own declared writes, so a later stop does not report them as drift.
+            v["last_artifacts"] = after
         s, _ = edit(run, s["generation"], "command-result", record)
         if kind == "actions" and not result["passed"]:
             break
@@ -186,6 +207,43 @@ def execute(run, generation, action, execute_allowed, unit_id=None):
             v["next_action"] = "Budget exhausted with required checks unfinished"
     s, _ = edit(run, s["generation"], "iteration-end", end)
     return s
+
+
+def not_started(run, s, batch, name, exc, prior):
+    """A command failed before its intent was committed, so it did not start. If no earlier command of the batch ran,
+    undo the batch and its iteration in one edit. Otherwise keep the recorded results and mark the batch interrupted:
+    rerunning the same command continues it without replaying them. A command whose intent was committed stays
+    pending for reconciliation, because its effects are uncertain."""
+    cause = getattr(exc, "code", type(exc).__name__)
+    def op(v, root):
+        need(v["pending"] and v["pending"]["batch"] == batch and v["pending"]["attempt"] is None,
+             "attempt-changed", "Pending batch changed")
+        ran = [r["name"] for r in v["results"] if r["batch"] == batch]
+        if ran and remaining(v) <= 0:
+            # The frozen time limit cannot recover, so a retry could never start this command. Nothing is in flight.
+            v["pending"] = None
+            v["status"], v["budget_reached"] = "exhausted", True
+            v["next_action"] = ("Budget exhausted before " + name + " started; " + ", ".join(ran) +
+                                " ran once and stay recorded. Report the unfinished work; nothing is rerun")
+            v["events"].append({"event": "batch-exhausted", "batch": batch, "unfinished": name, "completed": ran})
+        elif ran:
+            v["pending"]["interrupted"] = {"command": name, "cause": cause, "completed": ran}
+            v["next_action"] = ("Batch stopped before " + name + " (" + cause + "); " + ", ".join(ran) +
+                                " ran once and stay recorded. Repair the cause and rerun the same command to continue"
+                                " the batch; recorded commands are not run again")
+        else:
+            v["pending"] = None
+            for key in ("iterations", "rechecks", "status", "started_epoch", "next_action"):
+                if key in prior:
+                    v[key] = prior[key]
+                else:
+                    v.pop(key, None)
+        v["events"].append({"event": "command-not-started", "batch": batch, "command": name, "cause": cause,
+                            "rolled_back": not ran})
+    try:
+        edit(run, s["generation"], "preflight-failed", op)
+    except (Fault, OSError):
+        pass  # State moved or is unavailable: the pending batch stays for explicit reconciliation.
 
 
 def result_fresh(s, root, r):
@@ -349,5 +407,8 @@ def reconcile(run, generation, note):
             s["pending"] = None
         s["status"] = "blocked"
         s["last_artifacts"] = artifacts(s)
-        s["next_action"] = "Recheck artifacts; resume explicitly. Reconciliation is not verification or permission to replay"
+        s["next_action"] = ("Outcome still unknown: inspect the batch's real effects and reconcile it again as observed-complete"
+                            " or observed-not-applied. Execution and resume stay refused until then"
+                            if s["pending"] else
+                            "Recheck artifacts; resume explicitly. Reconciliation is not verification or permission to replay")
     return edit(run, generation, "reconciled", op)[0]

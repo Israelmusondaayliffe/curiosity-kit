@@ -22,7 +22,7 @@ TEMPLATE_RE = re.compile(r"YYYY|\bMM-DD\b|\{[^}/]+\}")
 # A single absolute segment with no extension reads as a slash command (/contract-check, /plugin:skill).
 COMMAND_RE = re.compile(r"/[A-Za-z][\w:-]*")
 SECRET_VALUE = re.compile(r"(?i)(sk-|key|token|secret|bearer|password)")
-PLACEHOLDER_RE = re.compile(r"\[fill:[^\]]*\]|\[(?:TODO|TBD|PLACEHOLDER)[^\]]*\]|\{\{[^}]+\}\}|<(?:REPLACE|FILL)[^>]*>", re.IGNORECASE)
+PLACEHOLDER_RE = re.compile(r"\[fill(?::[^\]]*)?\]|\[(?:TODO|TBD|PLACEHOLDER)[^\]]*\]|\{\{[^}]+\}\}|<(?:REPLACE|FILL)[^>]*>", re.IGNORECASE)
 
 
 def detect_platform_details() -> dict[str, Any]:

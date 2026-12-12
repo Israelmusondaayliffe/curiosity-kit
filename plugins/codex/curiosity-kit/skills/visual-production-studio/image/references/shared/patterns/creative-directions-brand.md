@@ -1,7 +1,7 @@
 # Creative Directions for Brand Design
 
 
-Brand-specific creative starters organized by transformation axis. Use during Phase 3 to generate diverse directions and during Phase 5 to differentiate Prompt B (creative push) from Prompt A (clean execution).
+Brand-specific creative starters organized by transformation axis. Use when generating brand directions with the [brand interpretation method](../../../methods/image-brand-interpretation.md), and to separate a creative-push variant from a clean-execution variant.
 
 ---
 

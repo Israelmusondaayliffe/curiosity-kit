@@ -23,7 +23,7 @@ Evidence labels describe prompting documentation, not access, execution or quali
 | Z-Image / Turbo; Omni-Base / Edit announced | [z-image](z-image.md) | E/U: Model-card examples; announced entries unavailable |
 | Adobe Firefly Image 5 / 4 / 4 Ultra | [firefly-image](firefly-image.md) | G: Product guide; API parity unverified |
 | Microsoft MAI Image 2.6 / Flash; 2.5 / Flash / Pro | [mai-image](mai-image.md) | E: Foundry preview schema/examples |
-| Grok Imagine Image 2.0 / quality / pro / 1.0 | [grok-image](grok-image.md) | E: Quality/pro alias retirement scheduled 2 Nov 2026 |
+| Grok Imagine Image 2.0 / quality / pro / 1.0 | [grok-image](grok-image.md) | E: As of 9 Oct 2026, quality/pro alias retirement scheduled 2 Nov 2026; recheck |
 | Runway Gen-4 Image / Turbo / References | [runway-image](runway-image.md) | G: Base and reference-mode guidance differ |
 | Reve 2.1; generation/edit/layout | [reve](reve.md) | E/U: Official release; current API guide inaccessible |
 | Amazon Nova Canvas | [amazon-canvas](amazon-canvas.md) | G: Inpaint/outpaint mask roles differ |

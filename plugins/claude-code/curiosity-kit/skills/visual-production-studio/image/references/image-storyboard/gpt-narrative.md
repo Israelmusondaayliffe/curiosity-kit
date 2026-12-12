@@ -1,7 +1,7 @@
 # agent-narrative recipes
 
 
-## Step 1: Declare the narrative brief
+## Declare the narrative brief
 
 ```
 NARRATIVE BRIEF:
@@ -30,7 +30,7 @@ SEARCH active: [yes + topic] OR [no].
 ## Multi-panel manga (system prompt)
 
 ```
-Generate [N up to 8] separate [aspect ratio] panels as a coordinated sequential manga sequence. All [N] share one visual DNA. Story beat varies across the panels. Character identities, art tradition, line work, palette hold.
+Generate [N: the requested count; confirm the selected tool's current limit in the model profile] separate [aspect ratio] panels as a coordinated sequential manga sequence. All [N] share one visual DNA. Story beat varies across the panels. Character identities, art tradition, line work, palette hold.
 
 <visual_dna>
 Protagonist: [exact identity: name, age, hair, signature feature, wardrobe].
@@ -60,7 +60,7 @@ Aspect ratio: [W:H] for every panel.
 <image_2 subject="[story beat 2 label]">
 [Spec for beat 2.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>
@@ -77,7 +77,7 @@ Before showing output, confirm for ALL [N] panels:
 ## Western comic continuity (system prompt)
 
 ```
-Generate [N up to 8] separate [aspect ratio] panels as a coordinated Western comic page. All [N] share one visual DNA. Story beat and panel composition vary across the panels. Character identities, house art style, color treatment hold.
+Generate [N: the requested count; confirm the selected tool's current limit in the model profile] separate [aspect ratio] panels as a coordinated Western comic page. All [N] share one visual DNA. Story beat and panel composition vary across the panels. Character identities, house art style, color treatment hold.
 
 <visual_dna>
 Protagonist: [identity description].
@@ -104,7 +104,7 @@ Aspect ratio: [W:H] for every panel.
 <image_2 subject="[story beat 2 label]">
 [Spec for beat 2.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>
@@ -122,7 +122,7 @@ Before showing output, confirm for ALL [N] panels:
 ## Storyboard sequence (system prompt)
 
 ```
-Generate [N up to 8] separate [aspect ratio] frames as a coordinated film storyboard. All [N] share one visual DNA. Camera position and story moment vary across the frames. Protagonist identity, visual treatment, palette hold.
+Generate [N: the requested count; confirm the selected tool's current limit in the model profile] separate [aspect ratio] frames as a coordinated film storyboard. All [N] share one visual DNA. Camera position and story moment vary across the frames. Protagonist identity, visual treatment, palette hold.
 
 <visual_dna>
 Protagonist: [identity description].
@@ -149,7 +149,7 @@ Aspect ratio: [W:H, typically 16:9 or 2.39:1] for every frame.
 <image_2 subject="[camera position 2, e.g. medium two-shot]">
 [Spec for frame 2.]
 </image_2>
-[continue through image_N within the 8-output ceiling]
+[continue through image_N; N is the requested count; confirm the selected tool's current limit in the model profile]
 </images>
 
 <verify>
@@ -233,21 +233,21 @@ VERIFY: Before showing output, verify the story is readable without any text. Ve
 ```
 
 
-## Verbatim exemplars from the research
+## Verbatim exemplar 1 from the research
 
 ```
 Japanese manga-style fantasy comic page and typography that celebrates global languages.
 ```
 
 
-## Verbatim exemplars from the research
+## Verbatim exemplar 2 from the research
 
 ```
 Manga-style fantasy comic page, Page 1 of 4, showing the protagonist discovering a hidden temple. Use Seinen style with high contrast ink work.
 ```
 
 
-## Verbatim exemplars from the research
+## Verbatim exemplar 3 from the research
 
 ```
 Cute Chinese Expeditionary Force Storyboard.

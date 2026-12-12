@@ -6,9 +6,9 @@ Read [skill evaluation](../playbooks/skill-evaluation.md) for the evaluation met
 
 ## Versions and commands
 
-The new JSON contracts use their own `kind` plus `schema_version: 1`. This is independent of `hecore.common.SCHEMA_VERSION` and does not upgrade any accepted legacy profile, operation plan, apply receipt, rollback manifest, bounded-run state or verifier receipt. No separate installed schema2 helper is assumed. Existing commands keep their behavior.
+The new JSON contracts use their own `kind` plus `schema_version: 1`. This is independent of `hecore.common.SCHEMA_VERSION` and does not upgrade any accepted legacy profile, operation plan, apply receipt, rollback manifest, bounded-run state or verifier receipt. No separate installed schema 2 helper is assumed. Existing commands keep their behavior.
 
-Run `python3 scripts/hectl.py author --help` or `python3 scripts/hectl.py eval --help` from the Harness Engineering skill directory. All paths supplied to the new helpers must be explicit absolute paths. New evidence outputs must not already exist. A state file may change only through its bounded cycle operation. Errors return exit1 with a JSON error; successful mechanical commands return exit0 even when the recorded evaluation contains failures. Read the result's status and coverage, not just the process exit.
+Run `python3 scripts/hectl.py author --help` or `python3 scripts/hectl.py eval --help` from the Harness Engineering skill directory. All paths supplied to the new helpers must be explicit absolute paths. New evidence outputs must not already exist. A state file may change only through its bounded cycle operation. Errors return exit 1 with a JSON error; successful mechanical commands return exit 0 even when the recorded evaluation contains failures. Read the result's status and coverage, not just the process exit.
 
 | Operation | Exact interface | What it establishes |
 |---|---|---|
@@ -31,7 +31,7 @@ Run `python3 scripts/hectl.py author --help` or `python3 scripts/hectl.py eval -
 
 ## A complete authored brief
 
-`he-author-brief` has schema1, `name`, a single-line `description`, complete Markdown `instructions`, `status` (`draft` or `candidate`), and `files`. Each file has a relative `path`, UTF-8 `content` and optional integer `mode` (420 for0644 or493 for0755). Resources use playbooks/, references/, scripts/, assets/ or agents/. Paths cannot escape, alias by case, conflict as files/directories or target .git. The output basename must match the skill name and must be new.
+`he-author-brief` has schema 1, `name`, a single-line `description`, complete Markdown `instructions`, `status` (`draft` or `candidate`), and `files`. Each file has a relative `path`, UTF-8 `content` and optional integer `mode` (420 for 0644 or 493 for 0755). Resources use playbooks/, references/, scripts/, assets/ or agents/. Paths cannot escape, alias by case, conflict as files/directories or target .git. The output basename must match the skill name and must be new.
 
 Write the actual method and its meaningful examples before materializing a candidate. A draft can contain unfinished instructions but is returned as authored-draft with validation problems. A candidate with broken references/placeholders is refused. Both return behavioral_qualification=not-run. A structurally valid but useless or inaccurate method still fails the task's qualitative acceptance. Generated skills must remain independent and model-neutral under the authoring playbook; format checking alone cannot establish that.
 
@@ -57,7 +57,7 @@ Use source references and fixture hashes together for claims whose truth depends
 
 Before a host run, freeze the suite identities from suite-check, the declared target snapshot digest and the complete execution-tree snapshot digest. Execute the requested case through an actually available host/tool and retain its real output, tool evidence and terminal outcome outside the target. Native model calls must use the model/settings and sandbox constraints recorded for that run. Do not replace unavailable native execution with synthetic observations.
 
-`he-eval-observations` contains schema1, run_id, suite_digest, target_digest, execution_tree_digest, adapter_digest, judge_digest, execution and cases. Execution contains:
+`he-eval-observations` contains schema 1, run_id, suite_digest, target_digest, execution_tree_digest, adapter_digest, judge_digest, execution and cases. Execution contains:
 
 - origin: host-attested, imported or fixture. These labels describe the source's claim; record always marks the saved run evidence_origin=declared-import
 - complete and adapter_available: actual Booleans
@@ -111,7 +111,7 @@ Preparation needs the original stage manifest, a current passing run on the exac
 
 The he-eval-promotion envelope has its own kind/schema/digest and contains the original source snapshot, candidate snapshot, suite/run/stage/review identities, a scoped legacy operation plan and exact base64 payloads with per-file modes and hashes. Its top level deliberately lacks required legacy plan fields: passing the envelope directly to ordinary `hectl apply` is rejected. Preparation does not apply anything or manufacture authority. The nested plan carries no payload, so ordinary `hectl apply` refuses it too; do not try to complete it by hand after a failed promotion gate. Apply rebuilds the whole envelope from its bound suite, passing run, stage, review and current source/candidate trees and requires an exact match before any write. A resealed envelope that swaps the candidate, payloads, roots or suite away from the reviewed run is refused.
 
-An application record is he-eval-approval schema1 with status=approved, authority=user, nonempty evidence, exact promotion_digest and approved_paths equal to the operation target set. It is a declared record of actual permission, not a cryptographic signature or a substitute for the user's required consent. A field saying user cannot create authority by itself.
+An application record is he-eval-approval schema 1 with status=approved, authority=user, nonempty evidence, exact promotion_digest and approved_paths equal to the operation target set. It is a declared record of actual permission, not a cryptographic signature or a substitute for the user's required consent. A field saying user cannot create authority by itself.
 
 Application rechecks the current source/candidate/suite/run/review/approval and exact payload immediately before invoking existing guarded file operations. It materializes frozen payloads in a new backup area and uses existing write-ahead manifests and unique backups. Existing files retain their mode; explicitly created files receive the reviewed0644/0755-style mode. Source directories are never replaced. .git, unrelated files and later user edits are preserved. Deletion and mode changes to existing files require separate authorized recovery contracts and are refused here.
 
@@ -121,6 +121,6 @@ These are cooperative process checks, not filesystem sandboxing against another 
 
 ## Limits and targeted proof
 
-JSON inputs are limited to16MiB and individual evidence/payload files to64MiB; the final serialized promotion must also fit the JSON limit. These are defensive parser/export bounds, not skill word/file ceilings. Reduce a declared transaction scope or use a separately designed larger-file adapter instead of truncating evidence. All helpers are Python3.9+ standard library; optional review adapters load only in their route.
+JSON inputs are limited to 16 MiB and individual evidence/payload files to 64 MiB; the final serialized promotion must also fit the JSON limit. These are defensive parser/export bounds, not skill word/file ceilings. Reduce a declared transaction scope or use a separately designed larger-file adapter instead of truncating evidence. All helpers are Python 3.9+ standard library; optional review adapters load only in their route.
 
 Use local subprocess tests to prove real file outcomes, malformed-result rejection, missing/unknown metrics, identity mismatches, symlinks, overlap, source/candidate drift, approval binding, .git preservation and interruption/rollback. Native dispatch, full instruction-following, independent qualitative judging and installed behavior require actual host evidence. Do not count known synthetic fixtures or helper-only execution as those proofs.

@@ -1,7 +1,7 @@
-import {hashFile} from "../../../shared-storyboard/scripts/lib/safety.mjs";
+import { inside, hashFile } from "../../../shared-storyboard/scripts/lib/safety.mjs";
 import { readdirSync, statSync, existsSync } from "node:fs";
 import { join, extname, basename } from "node:path";
-import { readManifest, appendRecord, nextId } from "./manifest.mjs";
+import { appendRecord, findRegisteredAsset, nextId } from "./manifest.mjs";
 import { regenerateIndex } from "./index-gen.mjs";
 import { probe } from "./probe.mjs";
 
@@ -70,19 +70,18 @@ export function adoptExistingAssets(projectDir) {
   const existing = scanExistingAssets(projectDir);
   if (existing.length === 0) return [];
 
-  const manifest = readManifest(projectDir);
-  const knownPaths = new Set(manifest.map((r) => r.path));
-
   const adopted = [];
   for (const asset of existing) {
-    if (knownPaths.has(asset.relativePath)) continue;
+    const fullPath = inside(projectDir, asset.relativePath);
+    const sha256 = hashFile(fullPath);
+    if (findRegisteredAsset(projectDir, { path: asset.relativePath, sha256 })) continue;
 
     const id = nextId(projectDir, asset.type);
     const record = {
       id,
       type: asset.type,
       path: asset.relativePath,
-      sha256:hashFile(join(projectDir,asset.relativePath)),
+      sha256,
       source: "existing",
       description: asset.name.replace(/[-_]/g, " "),
       ...(asset.duration != null && { duration: asset.duration }),

@@ -3,7 +3,7 @@
 Selected recipe: use only relevant fields, supplied assets and the exact model profile. Descriptive tags and JSON are not universal native controls; preserve requested count/style/copy.
 
 
-Verify extension input/output limits on the selected surface. Preserve source frames and describe only new footage. Full workflow guidance (controlled reveal, action relay) is T6 in [Seedance patterns](../seedance-25-templates.md).
+Verify extension input/output limits on the selected surface. Preserve source frames and describe only new footage. For a controlled reveal, end the source clip on the frame the reveal starts from and describe only what becomes visible next. For an action relay, name the action still in progress at the final frame and continue it in the same direction and pace before adding a new beat.
 
 ```
 [What happens in the new segment only, written as a continuation of the final frame.] Camera: [movement]. Style: [maintain established style]. Extend the video naturally, smooth motion continuity, no hard cuts, nothing appears out of thin air. Audio: [diegetic continuation]. Do not change aspect ratio.

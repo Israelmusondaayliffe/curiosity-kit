@@ -18,7 +18,7 @@ Before drafting, separate these things in the working evidence:
 - An interpretation of that evidence, with its uncertainty and counterevidence.
 - A proposed procedure or change, which has not become an accepted decision.
 
-Keep original quantities, units, exclusions, ordering, defaults and exceptions. Read a terse answer beside the question, recommendation and later correction. If "yes" could affirm either a question or its opposite recommendation, leave the choice unresolved. An agent-authored note or ready-for-work label cannot supply missing user approval.
+Keep original quantities, units, exclusions, ordering, defaults and exceptions. An agent-authored note or ready-for-work label cannot supply missing user approval.
 
 Preserve each observation's date separately from the date of extraction. Group repeated reports by their underlying event where known. A ticket, transcript and three summaries of one incident provide one incident's evidence. Different URLs or reviewers do not prove independence.
 
@@ -36,7 +36,7 @@ The output is a usable operating note or a reviewable change proposal. It can in
 
 Example, using fictional source labels: accepted review B4 requires a source next to each financial estimate. Output: "Before delivering this project's pricing comparison, place the source date, currency and tax assumption beside each estimate. If a material assumption is missing, mark that row unresolved. Basis: B4, review comment 6. This project rule is proposed for the comparison guide; it is not an instruction-file change."
 
-Check the note against one representative output. Can the reader tell when the rule applies and what failing evidence looks like? Repair vague language or an overly broad scope. Stop at the note or proposal unless exact destination editing is separately authorized.
+Stop at the note or proposal unless exact destination editing is separately authorized.
 
 ## Move 2. Audit a bounded workflow
 
@@ -52,7 +52,7 @@ The output is a prioritized roadmap with enough detail for a future worker to ca
 
 Example: "Two of the five supplied onboarding records waited for the same approval. Review whether that approval can move earlier before changing the process. First compare the two delayed cases with one undelayed case and record their approval prerequisites. Done means a sourced comparison identifying whether the prerequisite existed earlier. Effect on total cycle time is unknown. No team process change is approved."
 
-Check that every recommendation follows from the bounded evidence and has a concrete next step. Repair rankings that rely on unmeasured impact. If a missing source controls the recommendation, label that move blocked and finish independent findings.
+If a missing source controls a recommendation, label that move blocked and finish the independent findings.
 
 ## Move 3. Mine a source-backed vault
 
@@ -68,7 +68,7 @@ The output is the selected notes and, when useful, an index. Each note should ca
 
 Example: "The two trial interviews describe setup time as a barrier. Evidence: interview A, 08:12-09:05; interview B, lines 40-45. These are two interviewees in the supplied trial cohort, not a market-wide finding. Future use: choose which onboarding question to test next. Related note: the trial's accepted recruitment criteria."
 
-Read back representative notes and all load-bearing claims. Repair unsupported titles, broken locators or lost exceptions. Stop when the selected material is retrievable and faithful. Do not manufacture dozens of notes, a graph, a permanent store or a capture routine.
+Stop when the selected material is retrievable and faithful. Do not manufacture dozens of notes, a graph, a permanent store or a capture routine.
 
 ## Move 4. Prepare a bounded goal
 
@@ -84,7 +84,7 @@ The output is a complete goal brief suitable for an authorized worker. An availa
 
 Example: "Compare the supplied export specification with the three selected sample outputs. Produce a discrepancy note in the approved review folder. Read-only inputs; no production export or installation. Success: every required field is accounted for, each discrepancy cites the specification and sample, and untestable requirements are named. Stop if the specification version cannot be established. Any repair is a separate step."
 
-Check whether success could be falsely claimed with a heading-only file or irrelevant green test. Tighten the evidence requirement if so. Stop at the brief if execution, resource use or a destination remains unapproved.
+Stop at the brief if execution, resource use or a destination remains unapproved.
 
 ## Move 5. Record an approach
 
@@ -100,7 +100,7 @@ The output is one usable approach record with source pointers and a narrowly sup
 
 Example: "On sample revision R2, rerunning the export after reopening the file produced the expected header. The earlier failure was not reproduced under the same conditions, so reopening is an observed workaround, not a proven fix. Next time, preserve the failing file and error before retrying; compare the inputs and application state. Stop claiming a cause until that comparison is available. Source: run receipt E7 and its saved output."
 
-Check that a future reader could identify when to use the procedure and what would disprove its applicability. Narrow overgeneralized rules. Do not install an automatic recorder or write global guidance as a side effect.
+Do not install an automatic recorder or write global guidance as a side effect.
 
 ## Decide whether and where to promote
 
@@ -124,6 +124,6 @@ Instruction-file changes need an explicit request for that layer, an inspected c
 
 Deliver the actual requested artifact, not only a route decision or a list of headings. Include the evidence and limitations close to the claims they constrain. A short promotion paragraph is enough; do not impose a universal form.
 
-Compare the result with the original evidence for lost numbers, negatives, conditional decisions, author attribution and fictional status. Check source accessibility for the intended reader without expanding sharing permissions. Confirm the output root and read back any file you wrote. Report the real artifact location and any blocked part.
+Compare the result with the original evidence for lost numbers, negatives, conditional decisions, author attribution and fictional status. Check source accessibility for the intended reader without expanding sharing permissions. For the move you ran, also confirm: a distilled rule says when it applies and what failing evidence looks like; each audit recommendation follows from the bounded evidence, has a concrete next step and is not ranked on unmeasured impact; mined notes have supported titles, working locators and their exceptions; a goal brief's success cannot be claimed with a heading-only file or an irrelevant green test; an approach record says when to use it and what would disprove it. Repair what fails. Confirm the output root and read back any file you wrote. Report the real artifact location and any blocked part.
 
 Repair only affected assertions when evidence changes. Keep supported statements and authorized history. Return a completed no-promotion outcome when nothing merits a new durable record. Stop with a named source, permission, selection or authority gap when it prevents the dependent work, while delivering any independent permitted result.

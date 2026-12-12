@@ -30,10 +30,19 @@ def probe_with_ffprobe(video: Path) -> dict:
         duration = None
     if duration is not None and (not math.isfinite(duration) or duration <= 0):
         duration = None
+    fps = None
+    num, _, den = str(video_stream.get("avg_frame_rate") or "").partition("/")
+    try:
+        fps = float(num) / float(den or 1)
+    except (ValueError, ZeroDivisionError):
+        fps = None
+    if fps is not None and (not math.isfinite(fps) or fps <= 0):
+        fps = None
     return {
         "provider": "ffprobe",
         "width": video_stream.get("width"),
         "height": video_stream.get("height"),
+        "fps": round(fps, 3) if fps is not None else None,
         "duration": duration,
         "audio_streams": len(audio_streams),
         "readable": bool(video_stream),
@@ -128,6 +137,7 @@ def main() -> int:
         "bytes": args.video.stat().st_size,
         "width": width,
         "height": height,
+        "fps": probe.get("fps"),
         "duration_seconds": duration,
         "audio_streams": audio_streams,
         "checks": checks,

@@ -2,16 +2,16 @@
   "name": "curiosity-kit",
   "version": "0.1.4",
   "description": "Curiosity Kit, the ever-curious: independent domain skills, each with its own playbooks, references and tools.",
-  "author": {"name": "Curiosity Kit contributors"},
-  "keywords": ["harness", "skills", "personal"],
+  "author": {"name": "Original author"},
+  "keywords": ["skills", "research", "writing", "coding", "workflows"],
   "skills": "./skills/",
   "interface": {
     "displayName": "Curiosity Kit",
     "shortDescription": "the ever-curious",
     "longDescription": "Curiosity Kit provides 26 independent skills for research, writing, decisions, software, creative work and multi-step projects. Start with Chief of Staff to choose an approach, or select a specialist directly. Available tools, permissions and host support determine which workflows can run.",
-    "developerName": "Curiosity Kit contributors",
+    "developerName": "Original author",
     "category": "Productivity",
     "capabilities": ["Interactive", "Write"],
-    "defaultPrompt": ["Audit my Codex harness.", "Check this skill folder for problems."]
+    "defaultPrompt": ["Use Chief of Staff to turn these notes into a one-page update.", "Use Harness Engineering to check this skill folder for problems."]
   }
 }

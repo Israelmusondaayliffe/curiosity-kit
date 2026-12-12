@@ -88,11 +88,3 @@ Use Date Accessed for external retrieval and Date Inspected for local/supplied i
 ## Limitations
 
 [Actual missing access, incomplete bodies, currentness gaps, selection, private facts and unassessed dimensions. None within scope may be stated if true.]
-
-## Self-Validation
-
-- [ ] Claims and researcher inferences are distinguished; each material D finding resolves to actual S records.
-- [ ] Covered dimensions are unique and relevant; omissions and unresolved coverage are honest.
-- [ ] Claim-specific currency, unknown/future dates and shared origins are accounted for.
-- [ ] Contrary evidence effort and disagreement state reflect what actually happened.
-- [ ] Assessment and proceeding scope reflect evidence limits; no quotas or structural pass substitute for judgment.

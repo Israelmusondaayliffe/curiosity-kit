@@ -10,6 +10,14 @@ Start with the actual target-state change and unresolved required work. Validato
 
 For a small change, run relevant checks and report inline. Reserve durable evidence packets for installation, release or consequential changes. Do not invent checks for unchanged surfaces.
 
+## Check order and review
+
+Check the result once, at the end, against the written criteria. Add a milestone check only when later work depends on that result. Prefer checks the change cannot edit, such as frozen tests, fixtures and criteria held outside the candidate, and run the cheapest decisive ones first: scripts and tests before prose review. When one check is blocked, finish the others and report what was not checked and why.
+
+Where review is needed, use one reviewer over a few rounds rather than a stack of reviewers. Set the round limit for the task before review starts. When it is reached with findings still open, stop and hand them to the user; a review limit escalates and never marks work done. It is separate from a run's no-progress stop, which is a safety stop and stays as written.
+
+Judge each finding on its merits: fix a real defect, keep reasoning that holds and record why, and investigate when unsure. Make a missed issue a standing rule or check only after it has been seen twice, and prune rules that no longer catch anything when the owner reviews the method. Review the reviewers too: one whose findings keep failing to hold, or who misses what a check later catches, needs a better brief, not another reviewer.
+
 ## Executable interface
 
 Use this package's local CLI, `scripts/hectl.py`, for structure, resource closure and source-to-loaded-payload comparison: `skill-check DIR --host claude-code|codex`, `plugin-check DIR --host claude-code|codex`, `parity SOURCE INSTALLED`, `listing-budget PATH --context-tokens N`, `audit` for the instruction chain and inventory, `selfcheck` for this skill's own files, and `unslop verify` for a prose repair. Inspect `python3 scripts/hectl.py <command> --help` when options are uncertain. Supply explicit roots, host, expected hashes and evidence destinations where the command requires them. Record invocation, exit status, diagnostics and actual outputs. Missing tools, unsupported flags, malformed output and timeouts are failures, not empty passes.
@@ -37,14 +45,14 @@ Registration is not execution. Before calling hooks or routines operational on a
 1. Discover the current install, version and enabled state from the host's own listing.
 2. Review hook trust or enablement through the host's supported surface. Where no supported reader exists, record the state as unknown rather than parsing private app storage. `hectl audit --readiness` reports these checks as pass, fail or unknown; add `--native-hooks` on Codex to query `codex app-server`, `--registry` for a runtime registry and `--routine-state` for a routine's receipt proof.
 3. On an isolated, disposable fixture with its own state root and a bound run, trigger native startup and pre-compaction events through the real host. Accept evidence only from the host's own event records, such as hook responses or transcript lines naming the hook. A direct script invocation proves the script, not native delivery. Remove the fixture binding afterwards.
-4. Run each routine twice by hand, then observe one native scheduled or run-now occurrence, and reopen the artifact it actually produced.
+4. Run the routine by hand until it passes once cleanly, then observe one native scheduled or run-now occurrence, and reopen the artifact it actually produced.
 5. Record the host version, permission mode as observed (not assumed after an edit), scope, timezone, failure and stop behavior, output identity and recovery. Treat a run marked successful without its required artifact as a failure. Preserve any classifier or permission denial verbatim.
 
 An unattended routine that keeps state must fail closed on invalid state, write it atomically, bound each subprocess, and read the exact receipt path the tool reports. Keep each host's evidence separate; one host's pass is not another host's qualification.
 
 ## Verdict and recovery
 
-Return one compact receipt (for a bounded run, in the shape of `assets/templates/verifier-receipt.json`, which `hectl run stop --as completed` checks): candidate identity, host/version, target-state change, unresolved count, each required check's action, expected and observed result, evidence and status; separate functional and qualitative results; and recovery state. Record a check that could not be observed as `unknown`, not `pass`.
+Use the evidence ladder in [proof](../references/proof.md) to decide how far each load-bearing claim needs to go. Return one compact receipt (for a bounded run, in the shape of `assets/templates/verifier-receipt.json`, which `hectl run stop --as completed` checks): candidate identity, host/version, target-state change, unresolved count, each required check's action, expected and observed result, evidence and status; separate functional and qualitative results; and recovery state. Record a check that could not be observed as `unknown`, not `pass`.
 
 Open the verdict with the requested target and its outcome, then any required criterion still open. State a cause only when this evidence establishes it.
 

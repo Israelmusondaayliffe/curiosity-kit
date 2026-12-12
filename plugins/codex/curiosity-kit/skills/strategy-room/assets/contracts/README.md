@@ -81,8 +81,4 @@ Tier is A/B/C/D; D emits a warning and cannot alone substantiate a material clai
 
 Dates are YYYY-MM-DD or unknown (n/a accepted). Publication, retrieval (Date Accessed), event and local inspection dates remain separate. Invalid/future dates fail. Unknown publication dates remain in the recent-fraction denominator. Windows use calendar months (12/36/60 by pace), not 30-day approximations. Slow foundational evidence never fails merely for being old; all freshness relevance is reviewed against the claim. Unknown or unavailable data is not invented to satisfy the checker.
 
-Report `evidence_ready` is always null for valid bounded evidence (not certified), false for incomplete/invalid. A structurally valid incomplete dossier may be handed on only as an explicit limitation or missing-input result under the method's phase gate; exit zero never silently converts it to complete evidence.
-
-## Adaptation provenance
-
-Coordinator checks retain the useful responsibilities of original blobs `936eba2e939c4ce379381bee472fba1ab29a2b43` and the richer personal synthesis validator `9e444f24b60b71cdbdeeaa3a6634a0e3cc67965c`. Markdown dossier checking adapts `0d39980e7c10b0f44dc4f2b270eeed2776310c10`. Intentional changes are explicit artifact-specific checks instead of a generic schema dialect; stable typed choice IDs with authority references; honest empty lists and gaps; register evidence/history; explicit Markdown exception states and provenance; and diagnostic counts/recency instead of padded quotas. This is repaired structural checking, not measured equivalence of reasoning or native-host execution.
+Report `evidence_ready` is always null for valid bounded evidence (not certified), false for incomplete/invalid. A structurally valid incomplete dossier may be handed on only as an explicit limitation or missing-input result; exit zero never silently converts it to complete evidence.

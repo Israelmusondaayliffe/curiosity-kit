@@ -10,21 +10,72 @@
 // paste alongside.
 //
 // Usage:
-//   node skills/website-to-video/scripts/w2h-verify.mjs <project-dir>
+//   node <METHOD_DIR>/scripts/w2h-verify.mjs <project-dir> [--json]
+//   (resolve <METHOD_DIR> relative to skills/visual-production-studio/production/website-to-video)
 //
 // Exit codes:
-//   0 = all gates pass
-//   1 = one or more gates failed
-//   2 = script error (project-dir missing, etc.)
+//   0 = all gates pass (never returned by static-only runs because Motion/audio review is UNRUN)
+//   1 = one or more static gates failed
+//   2 = usage / script error (missing or invalid arguments, project-dir missing, etc.)
+//   3 = incomplete verification (no FAIL, but one or more UNKNOWN/BLOCKED/UNRUN checks,
+//       including unrun manual playback)
 
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import { join, resolve, relative, isAbsolute } from "node:path";
 import { existsSync } from "node:fs";
 
-const PROJECT_DIR = resolve(process.argv[2] || ".");
+function parseCliArgs(argv) {
+  let json = false;
+  let help = false;
+  const positional = [];
+  for (const arg of argv) {
+    if (arg === "--json") {
+      json = true;
+    } else if (arg === "--help" || arg === "-h") {
+      help = true;
+    } else if (arg.startsWith("-")) {
+      return { error: `Unknown option: ${arg}` };
+    } else {
+      positional.push(arg);
+    }
+  }
+  if (help) return { help: true };
+  if (positional.length === 0) return { error: "Missing required <project-dir> argument." };
+  if (positional.length > 1) return { error: `Unexpected extra argument: ${positional[1]}` };
+  return { projectDir: resolve(positional[0]), json };
+}
+
+function usageText() {
+  return [
+    "Usage: node <METHOD_DIR>/scripts/w2h-verify.mjs <project-dir> [--json]",
+    "",
+    "Exit codes:",
+    "  0 = all gates pass (unreachable on static-only runs while playback is UNRUN)",
+    "  1 = one or more gates failed",
+    "  2 = usage / script error",
+    "  3 = incomplete verification (UNKNOWN, BLOCKED, or UNRUN checks remain)",
+  ].join("\n");
+}
+
+const CLI = parseCliArgs(process.argv.slice(2));
+if (CLI.help) {
+  console.log(usageText());
+  process.exit(0);
+}
+if (CLI.error) {
+  console.error(`✗ ${CLI.error}`);
+  console.error(usageText());
+  process.exit(2);
+}
+
+const PROJECT_DIR = CLI.projectDir;
+const JSON_OUTPUT = CLI.json;
 
 // Thresholds — change here, not by interpretation.
-const HEADLINE_MIN_PX = 80; // 80px floor for primary headline at 1920×1080
+// Headline floor: 80px on a 1080px short side, scaled to the actual canvas
+// (root data-width/data-height in index.html), so portrait, square, 720p and
+// 4K canvases get a proportional floor instead of a fixed pixel count.
+const HEADLINE_MIN_PX_AT_1080 = 80;
 const TIMELINE_COVERAGE_MIN = 0.7; // max GSAP event position must reach ≥70% of beat duration
 const SFX_DRIFT_TOLERANCE_S = 0.1; // 3 frames at 30fps; matches step-5 evidence rule + step-6 playback floor
 const BEAT_DURATION_DRIFT_TOLERANCE_S = 0.5;
@@ -54,22 +105,68 @@ async function main() {
     console.error(`✗ Project directory not found: ${PROJECT_DIR}`);
     process.exit(2);
   }
+  const info = await stat(PROJECT_DIR);
+  if (!info.isDirectory()) {
+    console.error(`✗ Project path is not a directory: ${PROJECT_DIR}`);
+    process.exit(2);
+  }
 
   const results = [];
   results.push(await checkRequiredArtifacts());
-  results.push(await checkBrandVisualsUsed());
-  results.push(await checkPerBeatHeadlineSize());
-  results.push(await checkPerBeatTimelineCoverage());
-  results.push(await checkShaderTransitionsConsistency());
-  results.push(await checkSfxTimestampConsistency());
-  results.push(await checkBeatDurationConsistency());
+  const manifestCheck = await checkManifestValidity();
+  if (manifestCheck) {
+    results.push(manifestCheck);
+  } else {
+    results.push(await checkBrandVisualsUsed());
+    results.push(await checkPerBeatHeadlineSize());
+    results.push(await checkPerBeatTimelineCoverage());
+    results.push(await checkShaderTransitionsConsistency());
+    results.push(await checkSfxTimestampConsistency());
+    results.push(await checkBeatDurationConsistency());
+  }
   results.push(await checkMp4Exists());
 
-  results.push({name:'Motion/audio review',status:'UNRUN',detail:'Static source checks do not observe motion, speech, SFX audibility or visual fidelity. Attach independent playback/seek evidence.'});
-  if(process.argv.includes('--json')) console.log(JSON.stringify({schema:1,scope:'static-source-analysis',results},null,2));else printReport(results);
+  results.push({
+    name: "Motion/audio review",
+    status: "UNRUN",
+    detail:
+      "Static source checks and silent frame samples do not observe 1.0x audiovisual playback, speech, SFX audibility or full-rate motion. Attach independent 1.0x visual+audio playback evidence.",
+  });
 
-  const anyFail = results.some((r) => r.status === "FAIL");
-  process.exit(anyFail ? 1 : results.some(r=>['UNKNOWN','BLOCKED','UNRUN'].includes(r.status)) ? 3 : 0);
+  const summary = summarizeResults(results);
+  if (JSON_OUTPUT) {
+    console.log(
+      JSON.stringify(
+        {
+          schema: 1,
+          scope: "static-source-analysis",
+          exitCode: summary.exitCode,
+          summary,
+          results,
+        },
+        null,
+        2,
+      ),
+    );
+  } else {
+    printReport(results, summary);
+  }
+
+  process.exit(summary.exitCode);
+}
+
+async function checkManifestValidity() {
+  try {
+    await readManifest();
+    await readBeatCompositions();
+    return null;
+  } catch (err) {
+    return {
+      name: "Manifest / beats",
+      status: "FAIL",
+      detail: err instanceof Error ? err.message : String(err),
+    };
+  }
 }
 
 // ─── Checks ──────────────────────────────────────────────────────────────────
@@ -101,7 +198,7 @@ async function checkBrandVisualsUsed() {
   //   - a favicon / apple-touch-icon
   // i.e., hero-*.jpg, image-*.png, illustrations, photographs, svgs/<icons>.svg
   const brandRegex =
-    /capture\/assets\/(?!fonts\/)(?:svgs\/)?(?!.*(?:logo|favicon|apple-touch-icon))[\w-]+\.(?:jpg|jpeg|png|svg|webp|gif)/gi;
+    /capture\/assets\/(?!fonts\/)(?:svgs\/)?(?![^\s"'()<>\/]*(?:logo|favicon|apple-touch-icon))[^\s"'()<>\/]+\.(?:jpg|jpeg|png|svg|webp|gif)(?![\w.])/gi;
   const beatsUsingBrand = [];
   for (const beat of compositions) {
     const matches = beat.content.match(brandRegex) || [];
@@ -140,11 +237,14 @@ async function checkPerBeatHeadlineSize() {
   }
 
   // Only flag beats where the LARGEST font-size is in the "aspiring headline
-  // but too small" range (40–<80px). Below 40px = the beat has no headline by
-  // design (UI labels, code text, decorative). ≥80px = proper headline.
+  // but too small" range (half the floor up to the floor; 40–<80px at 1080).
+  // Below that = the beat has no headline by design (UI labels, code text,
+  // decorative). At or above the floor = proper headline.
   // This skips legitimate non-headline beats (terminal beats, SVG-only beats,
   // pure-image beats) without losing the real "headline too small" signal.
-  const HEADLINE_FLOOR_FOR_CHECK = 40;
+  const canvas = await readCanvas();
+  const HEADLINE_MIN_PX = Math.round((HEADLINE_MIN_PX_AT_1080 * Math.min(canvas.width, canvas.height)) / 1080);
+  const HEADLINE_FLOOR_FOR_CHECK = HEADLINE_MIN_PX / 2;
   const offenders = [];
   const skipped = [];
   for (const beat of compositions) {
@@ -170,9 +270,10 @@ async function checkPerBeatHeadlineSize() {
   return {
     name: "Headline font-size",
     status: pass ? (skipped.length ? "UNKNOWN" : "PASS") : "FAIL",
-    detail: pass
+    detail: (pass
       ? `${checked}/${compositions.length} beats with a headline-sized text element, all ≥${HEADLINE_MIN_PX}px`
-      : `${offenders.length} beat(s) with headline-sized text below ${HEADLINE_MIN_PX}px floor`,
+      : `${offenders.length} beat(s) with headline-sized text below ${HEADLINE_MIN_PX}px floor`) +
+      ` (canvas ${canvas.width}×${canvas.height}${canvas.assumed ? ", assumed: no root data-width/data-height" : ""})`,
     extra: pass
       ? null
       : [
@@ -393,7 +494,7 @@ async function checkSfxTimestampConsistency() {
   const manifest = await readManifest();
   const sfxRefs = manifest ? (manifest.sfx||[]).map(s=>({file:s.file.split("/").pop(),storyboardT:s.start})) : [];
   for (const line of (manifest ? [] : storyboard.split("\n"))) {
-    const fileMatch = line.match(/sfx\/([\w-]+\.mp3)/);
+    const fileMatch = line.match(/sfx\/([\w-]+\.(?:mp3|wav|ogg|m4a|aac))/i);
     // Require trailing `s` so we capture the time column, not the volume column.
     const timeMatch = line.match(/(?:\|\s*|\bat\s+|\bt\s*=\s*)(\d+(?:\.\d+)?)s\b/);
     if (fileMatch && timeMatch) {
@@ -419,7 +520,7 @@ async function checkSfxTimestampConsistency() {
   let tagMatch;
   while ((tagMatch = audioTagRegex.exec(index)) !== null) {
     const tag = tagMatch[0];
-    const srcMatch = tag.match(/src=["'](?:[^"']*\/)?sfx\/([\w-]+\.mp3)["']/);
+    const srcMatch = tag.match(/src=["'](?:[^"']*\/)?sfx\/([\w-]+\.(?:mp3|wav|ogg|m4a|aac))["']/i);
     const dsMatch = tag.match(/data-start=["']([0-9.]+)["']/);
     if (!srcMatch || !dsMatch) continue;
     const file = srcMatch[1];
@@ -481,7 +582,7 @@ async function checkBeatDurationConsistency() {
   if (buildBeatIds.length === 0) {
     return {
       name: "Beat durations",
-      status: "INFO",
+      status: "UNKNOWN",
       detail: "no numbered beat data-duration in index.html",
     };
   }
@@ -610,7 +711,7 @@ async function checkMp4Exists() {
     name: "Rendered MP4",
     status: "INFO",
     detail:
-      "no .mp4 found — preview-only delivery; if claiming verified motion, render is required (Path 2 of audio+motion verification)",
+      "no .mp4 found — preview-only delivery; audiovisual verification still requires actual-speed 1.0x visual+audio playback (static checks and silent frame samples never pass playback)",
   };
 }
 
@@ -690,6 +791,24 @@ function extractTopLevelPositionArgs(content) {
   return positions;
 }
 
+// Canvas size from the root composition in index.html: the first rendered element that
+// carries data-composition-id. Other elements (previews, samples) never set it, and
+// inactive markup (comments, script/template/style/noscript/textarea contents) is skipped.
+// Falls back to 1920×1080 and says so in the report when the root has no usable size.
+async function readCanvas() {
+  const indexPath = join(PROJECT_DIR, "index.html");
+  if (existsSync(indexPath)) {
+    const html = (await readFile(indexPath, "utf-8"))
+      .replace(/<!--[\s\S]*?(?:-->|$)/g, "")
+      .replace(/<(script|template|style|noscript|textarea)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi, "");
+    const root = html.match(/<[a-z][^>]*\bdata-composition-id=["'][^>]*>/i);
+    const w = root && root[0].match(/\bdata-width=["'](\d+)["']/);
+    const h = root && root[0].match(/\bdata-height=["'](\d+)["']/);
+    if (w && h && +w[1] > 0 && +h[1] > 0) return { width: +w[1], height: +h[1], assumed: false };
+  }
+  return { width: 1920, height: 1080, assumed: true };
+}
+
 // Returns a map of { "beat-1-name": durationInSeconds, ... } from index.html.
 // Cached per-process (one-shot CLI, no invalidation needed).
 let _beatDurationsCache = null;
@@ -723,8 +842,21 @@ async function readBeatDurationsFromIndex() {
 
 // ─── Report ──────────────────────────────────────────────────────────────────
 
-function printReport(results) {
-  const cols = { name: 26, status: 8, detail: 60 };
+function summarizeResults(results) {
+  const pass = results.filter((r) => r.status === "PASS").length;
+  const fail = results.filter((r) => r.status === "FAIL").length;
+  const unknown = results.filter((r) => r.status === "UNKNOWN").length;
+  const blocked = results.filter((r) => r.status === "BLOCKED").length;
+  const unrun = results.filter((r) => r.status === "UNRUN").length;
+  const notApplicable = results.filter((r) => r.status === "NOT_APPLICABLE").length;
+  const info = results.filter((r) => r.status === "INFO").length;
+  const incomplete = unknown + blocked + unrun;
+  const exitCode = fail > 0 ? 1 : incomplete > 0 ? 3 : 0;
+  return { pass, fail, unknown, blocked, unrun, notApplicable, info, incomplete, exitCode };
+}
+
+function printReport(results, summary = summarizeResults(results)) {
+  const cols = { name: 26, status: 16, detail: 60 };
   const line = "─".repeat(cols.name + cols.status + cols.detail + 6);
 
   console.log("");
@@ -755,19 +887,31 @@ function printReport(results) {
   }
 
   console.log(line);
-  const pass = results.filter((r) => r.status === "PASS").length;
-  const fail = results.filter((r) => r.status === "FAIL").length;
-  const info = results.filter((r) => r.status === "INFO").length;
-  console.log(`SUMMARY: ${pass} PASS · ${fail} FAIL · ${info} INFO`);
+  const parts = [
+    `${summary.pass} PASS`,
+    `${summary.fail} FAIL`,
+    `${summary.unknown} UNKNOWN`,
+    `${summary.blocked} BLOCKED`,
+    `${summary.unrun} UNRUN`,
+  ];
+  if (summary.notApplicable > 0) parts.push(`${summary.notApplicable} NOT_APPLICABLE`);
+  parts.push(`${summary.info} INFO`);
+  const outcome =
+    summary.exitCode === 1
+      ? "FAIL"
+      : summary.exitCode === 3
+        ? "INCOMPLETE — static checks only; UNKNOWN/BLOCKED/UNRUN need evidence"
+        : "PASS";
+  console.log(`SUMMARY: ${parts.join(" · ")} (exit ${summary.exitCode}: ${outcome})`);
 
-  if (fail > 0) {
+  if (summary.fail > 0) {
     console.log("");
     console.log("Step 6 NOT done. Fix FAIL items, OR include this report verbatim in your final");
     console.log("summary's \"What I did NOT verify\" section so the user knows what's broken.");
   } else {
     console.log("");
     console.log(
-      "Static report only. UNKNOWN/UNRUN checks need evidence; this is not a complete quality pass.",
+      "Static report only (exit 3). UNKNOWN/BLOCKED/UNRUN checks — including playback review — need independent evidence; never treat this as a complete pass.",
     );
   }
   console.log("");

@@ -10,11 +10,11 @@ Use the smallest operation that helps: prepare a concrete next action; give a bo
 
 ## Prepare a next action
 
-1. Find the actual commitment and source. Confirm who owns it, what outcome remains and the deadline or explicit unknown. A reported commitment and a request from somebody else have different authority.
-2. Separate completed work, current progress, external waiting and blockers. Opening a page, drafting a message or receiving a reminder is not completion. Use an observed result or the user's completion report, with attribution.
-3. Find the smallest useful step that moves the outcome: a source-linked answer, prepared document, exact next click, bounded research gap or a decision with a recommendation. Do that authorized preparation rather than repeatedly telling the user to act.
-4. Rank by real consequence, verified timing and the user's current priorities. A date without timezone or a phrase like “Friday” may need clarification before acting as a deadline. Do not invent availability from an empty calendar block.
-5. Present the useful material and one clear next action. If the next step needs a decision or permission, say exactly which one. Keep sensitive case details out of a general reminder; retain the milestone and useful source link.
+- The actual commitment and its source establish who owns it, what outcome remains and the deadline or explicit unknown. A reported commitment and a request from somebody else have different authority.
+- Separate completed work, current progress, external waiting and blockers. Opening a page, drafting a message or receiving a reminder is not completion. Use an observed result or the user's completion report, with attribution. When reporting your own work as complete, check the actual deliverable or effect against the request. If the necessary verification is unavailable, report the limit rather than calling it verified.
+- Useful preparation moves the outcome with the smallest concrete step: a source-linked answer, prepared document, exact next click, bounded research gap or a decision with a recommendation. Do that authorized preparation rather than repeatedly telling the user to act.
+- Priority follows real consequence, verified timing and the user's current priorities. A date without timezone or a phrase like “Friday” may need clarification before acting as a deadline. Do not invent availability from an empty calendar block.
+- Present the useful material and one clear next action. If the next step needs a decision or permission, say exactly which one. Keep sensitive case details out of a general reminder; retain the milestone and useful source link.
 
 ## Give a bounded morning or day brief
 

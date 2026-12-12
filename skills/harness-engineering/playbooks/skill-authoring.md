@@ -34,7 +34,7 @@ A complete fictional [kit-note brief](../assets/examples/kit-note-brief.json) de
 
 ## Exercise and improve
 
-Use [skill evaluation](skill-evaluation.md) to freeze meaningful cases, execution conditions and evidence. New-skill/no-skill comparison can answer whether the method adds value; an existing skill uses its corresponding old method as a baseline. Our own builder expansions compare the union of all source capabilities, not only a convenient no-skill arm.
+Use [skill evaluation](skill-evaluation.md) to freeze meaningful cases, execution conditions and evidence. New-skill/no-skill comparison can answer whether the method adds value; an existing skill uses its corresponding old method as a baseline.
 
 Run an ordinary task without telling the agent which helper to invoke unless the real user request would do so. Inspect whether it discovered the method, read essential resources, used the machinery correctly and delivered the useful artifact. Keep a resource-dependent branch and a meaningful failure/authority case. A cloud self-check is useful but is not native host or independent reviewer proof.
 
