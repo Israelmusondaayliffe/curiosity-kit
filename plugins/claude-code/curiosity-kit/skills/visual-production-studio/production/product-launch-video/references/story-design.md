@@ -2,9 +2,9 @@
 
 # Story design: product launch video
 
-Use this reference in Step 3 to write `STORYBOARD.md` and `SCRIPT.md` for a product launch, promo, feature reveal, or marketing video.
+Use this reference during story design to write `STORYBOARD.md` and `SCRIPT.md` for a product launch, promo, feature reveal, or marketing video.
 
-This file defines the story: what the video says, in what order, and why each frame exists. It does not define layout, visual effects, animation, or final markdown schemas. For exact file syntax, follow `../hyperframes-core/references/storyboard-format.md` and `../hyperframes-core/references/script-format.md`.
+This file defines the story: what the video says, in what order, and why each frame exists. It does not define layout, visual effects, animation, or final markdown schemas. For exact local storyboard and script syntax, follow [frame production](../../faceless-explainer/references/frame-production.md#design-and-storyboard-interface) (and installed external `hyperframes-core` format docs when present).
 
 ## Read first
 
@@ -16,7 +16,7 @@ Read these inputs before writing:
 4. `capture/extracted/asset-descriptions.md`: the only source for captured asset inventory.
 5. `user_script.txt` and `VO_MODE`, when present.
 
-Do not inspect `capture/assets/`, contact sheets, screenshots, or raw captured files during Step 3. Treat `asset-descriptions.md` as the canonical asset list. Do not invent asset filenames.
+Do not inspect `capture/assets/`, contact sheets, screenshots, or raw captured files during story design. Treat `asset-descriptions.md` as the canonical asset list. Do not invent asset filenames.
 
 ## Output
 
@@ -33,7 +33,7 @@ A website is an information layout. A video is an emotional sequence.
 
 Do not follow page order. Reorder, merge, omit, and reshape captured content into a clear launch story.
 
-## Step 3 method
+## Story design method
 
 ### 1. Extract the product truth
 
@@ -154,7 +154,7 @@ Compound beats are allowed, e.g. `relief + control`.
 
 ## Asset candidates
 
-`asset_candidates` is the handoff from Step 3 to visual design and frame building.
+`asset_candidates` is the handoff from story design to [visual design](visual-design.md) and [frame building](../sub-agents/frame-worker.md).
 
 Rules:
 
@@ -179,9 +179,7 @@ Do not use nested lists for assets. The parser expects a single metadata line.
 
 ## UI demos
 
-A UI demo should usually be a sequence, not one isolated frame.
-
-Use 3 or more consecutive `feature_showcase` / `benefit_highlight` frames on the same product surface when the product value depends on workflow or interaction.
+A UI demo usually reads clearest as a multi-frame sequence (often 2-4 consecutive `feature_showcase` / `benefit_highlight` frames on the same product surface) when product value depends on workflow or interaction; a single clear UI beat is fine for a short clip.
 
 Good demo rhythm:
 
@@ -231,7 +229,7 @@ Use only registry transition names:
 
 `cut | crossfade | blur-crossfade | push-slide LEFT | push-slide RIGHT | push-slide UP | push-slide DOWN | zoom-through | squeeze`
 
-Pick 2-3 transition types for the whole video and repeat them. Frame 1 can use `cut` as a placeholder.
+Keep the transition palette small and consistent (often 1-3 transition types repeated across the video). Frame 1 can use `cut` as a placeholder.
 
 ## Frame template
 
@@ -257,7 +255,7 @@ keyMessage: The one idea the viewer should remember.
 
 ## Final checklist
 
-Before asking for user approval, verify:
+Before presenting for user approval (when storyboard/script approval is still needed—skip forcing a review pause when the user supplied an approved plan or explicitly authorized end-to-end production, while keeping separate gates for new costs, providers, rights, or publishing), verify:
 
 - The arc is named and consistent.
 - The sequence is narrative-driven, not page-order-driven.
@@ -265,8 +263,8 @@ Before asking for user approval, verify:
 - Each frame has one job.
 - Every frame has `type`, `persuasion`, and `beat`.
 - Every visual frame has suitable `asset_candidates`, unless intentionally typography-only.
-- Asset filenames come only from `capture/extracted/asset-descriptions.md`.
+- Asset filenames come only from `capture/extracted/asset-descriptions.md` (and use canonical `assets/<path>` references).
 - UI/product demos use a multi-frame sequence when needed.
-- Transitions use only registry names and repeat 2-3 types.
+- Transitions use only registry names consistently; frame 1 is `cut`.
 - `SCRIPT.md` contains only locked spoken narration.
 - Silent frames are intentional and omitted from `SCRIPT.md`.

@@ -22,7 +22,7 @@ One optional coordination example is six cards: specification, build, independen
 
 An autonomous design states how it acquires the task, chooses the next action from observed feedback, checks environmental ground truth, pauses for material decisions and stops on success, exhausted budget or a named blocker. State how retries change the approach. A budget must be finite and appropriate to this assignment; an exhausted agent cannot redefine its objective as complete.
 
-A reusable subagent definition states its narrow trigger, inputs, minimum tools, read/write scope, output contract, checks, escalation and stop conditions. A reviewer gets read-only artifact access and a separately allowed receipt destination if it must write a report. Freshness requires a independent context, not a role title.
+A reusable subagent definition states its narrow trigger, inputs, minimum tools, read/write scope, output contract, checks, escalation and stop conditions. A reviewer gets read-only artifact access and a separately allowed receipt destination if it must write a report. Freshness requires an independent context, not a role title.
 
 Use the [host contract](../references/host-contract.md) for the actual supported artifact shape. Deliver to the authorized project output destination, with the intended installation path clearly distinguished. Do not install, edit global settings or widen tool grants as a side effect. If exact host fields cannot be verified, provide a complete host-neutral brief and identify the unverified serialization instead of inventing working config.
 
@@ -32,7 +32,7 @@ For each proposed tool, write its purpose, when not to use it, typed inputs, out
 
 Start from actual call sites and observed mistakes. Prefer a direct interface that removes caller obligations over pass-through wrappers. Make repeated mistakes harder to express: for example, resolve paths against an explicit root rather than a changing shell directory, or separate preview from mutation. Avoid line-count bookkeeping and unnecessarily escaped payloads. Do not promise structural prevention when the interface merely adds a warning.
 
-Inspect whether a failure comes from the tool shape, the caller, missing permission or a unavailable host capability before changing it. When no failure example exists, label the risk as a hypothesis. Use the smallest ordinary-path check that can distinguish correct use from the demonstrated error.
+Inspect whether a failure comes from the tool shape, the caller, missing permission or an unavailable host capability before changing it. When no failure example exists, label the risk as a hypothesis. Use the smallest ordinary-path check that can distinguish correct use from the demonstrated error.
 
 ## Verification and delivery
 

@@ -10,7 +10,7 @@ Keep goal, evidence, output, authority, verification and stopping conditions in 
 
 ## Branch directory and coverage
 
-- [OpenAI](providers/openai.md): GPT-6 Astra, GPT-6.1 Sol, GPT-6 Luna; historical GPT-5.6/5.4 and Astra migration distinctions. Current catalog routes flagships to a shared family guide, with separate model support pages. No additional dedicated Sol/Luna prompting guide was found.
+- [OpenAI](providers/openai.md): GPT-6 Astra, GPT-6.1 Sol, GPT-6 Luna; historical GPT-5.6/5.4 and Astra migration distinctions. As of 2026-10-09, the catalog routed flagships to a shared family guide, with separate model support pages. No additional dedicated Sol/Luna prompting guide was found.
 - [Anthropic](providers/anthropic.md): Fable/Mythos 5.1, Opus/Sonnet/Haiku 5.5; retained Fable 5, Opus 5/4.8 and Sonnet 5 guide differences. General guide and all eight model-specific guides linked from it were substantively read; selected migration sections, not all subsidiary references, were covered.
 - [Google](providers/google.md): Gemini 3.8 Flash, 3.1 Pro and customtools, inherited 3.5/3.6 migration, Live. Interactions and legacy Generate Content are different branches.
 - [Mistral](providers/mistral.md): Large 4, Medium 3.5, Small 4; API/Studio versus open-weight deployment. No dedicated Large 4 prompting guide located; generic sampling tabs and Medium's system-template fetch were incomplete.

@@ -2,7 +2,7 @@
 
 # Composition: explainer and PR visual-design judgment
 
-> The composition-judgment layer for **Step 4 (Visual design)**. You read it while enriching `STORYBOARD.md` frames: which layout, how much frame the hero fills, how many depth layers. These are **director decisions**. Concrete px (safe margins 96-150), scale (1.05 / 0.92), three-layer `box-shadow`, `perspective` values are the **frame worker's** job; you name the intent in the frame's composition note. Video composition is closer to film / poster design than webpage layout. There is no scrolling or reflow; every frame is a fixed canvas, every pixel matters. Default canvas **1920×1080**; portrait `1080×1920` / square `1080×1080` per the storyboard `format`.
+> The composition-judgment layer for [Visual design](visual-design.md). You read it while enriching `STORYBOARD.md` frames: which layout, how much frame the hero fills, how many depth layers. These are **director decisions**. Concrete px (safe margins 96-150), scale (1.05 / 0.92), three-layer `box-shadow`, `perspective` values are the [frame worker](../sub-agents/frame-worker.md)'s job; you name the intent in the frame's composition note. Video composition is closer to film / poster design than webpage layout. There is no scrolling or reflow; every frame is a fixed canvas, every pixel matters. Default canvas **1920×1080**; portrait `1080×1920` / square `1080×1080` per the storyboard `format`.
 
 ## Squint test
 
@@ -44,11 +44,11 @@ The zones, density, hierarchy, and depth principles all still apply; the **aspec
 - **Vertical center moves with the canvas**: anchor a centered hero around **y ≈ 0.42 × height** (portrait ≈806, square ≈454), not a fixed 540.
 - **Type runs larger, fewer words per line**: narrow frames wrap long headlines badly; prefer short kinetic lines, bigger type, more vertical rhythm.
 - **Travels well to portrait:** Centered, Layered Depth, Full-Width Strip (stacked band), vertical Rule-of-Thirds. **Avoid** wide Split Screen and Triptych: use stacked equivalents.
-- **Density still rules**: primary visual ≥ 40% of canvas, ≥ 3 depth layers, measured against the tall frame; an empty top or bottom third reads as placeholder.
+- **Density still matters**: size the primary visual generously against the tall frame and add depth separation where it aids hierarchy so neither the top nor bottom third reads as accidental placeholder space; intentionally minimalist frames may stay sparse when the brief calls for restraint.
 
-## 7 composition templates
+## Composition templates
 
-Use ≥3 different templates per video (5 frames → 3+, 9 frames → 4+). **Don't default every frame to centered**; never use the same layout class twice in a row.
+Vary templates across a video to avoid monotony rather than defaulting every frame to centered. Repeating a layout intentionally across consecutive steps is valid when a consistent stage serves teaching or continuity.
 
 1. **Centered (hero / climax)**: one dominant element, generous breathing room. Concept name, key takeaway, the hero word, the closing principle.
 2. **Rule of thirds**: anchor on a thirds intersection; remaining space carries support or negative space. A mechanism step + its label.
@@ -58,17 +58,16 @@ Use ≥3 different templates per video (5 frames → 3+, 9 frames → 4+). **Don
 6. **Triptych (three-panel)**: three equal zones for three items / beats at once. The rule-of-three landing.
 7. **Full-width strip**: one horizontal band (a number line, a timeline, an enumeration), usually ~20% of canvas height.
 
-## Frame density: avoid empty frames
+## Frame density: avoid accidental empty frames
 
-Common failure: small elements floating in the center with empty space around them. Every frame must feel **intentionally filled**.
+Common failure: small elements floating in the center with unplanned empty space around them. Every frame should feel **intentionally composed** (whether rich or deliberately minimalist).
 
-- **Primary visual occupies ≥ 40% of canvas**: hero text 50-75% height × 60-80% width; a centered card 30-50% × 50-70%; a diagram big enough to read its labels.
-- **≥ 3 visual layers**: background (gradient / particles / grid) + midground (main content) + foreground (emphasis / decoration).
-- **Openings and closings** are prone to emptiness: a bare background + a lonely line of text reads as placeholder.
-  Add environmental layers: dual-radial swell, floating particles, brand-color ambient texture, low-opacity scanlines or a hairline grid.
-- **Text-only frames still need visual elements**: a coined-term card, an icon, a halftone field, brand-derived geometry, an underline that draws on.
+- **Give the primary visual clear visual scale** (often ~40%+ of the canvas for hero type or diagrams): hero text 50-75% height × 60-80% width; a centered card 30-50% × 50-70%; a diagram big enough to read its labels.
+- **Layer depth when separation helps**: combine background (gradient / subtle texture / hairline grid), midground (main content), and foreground (emphasis / callout) when a frame would otherwise look flat; keep quiet or minimalist frames uncluttered when restraint serves the message.
+- **Openings and closings** are prone to accidental emptiness: a bare background + a lonely line of text can read as placeholder unless the minimalism is deliberate. When a richer world fits the brand, add subtle environmental layers (dual-radial swell, brand-color ambient texture, or a hairline grid).
+- **Text-only frames** can stay typographically pure when scale and spacing carry them, or pair with a coined-term card, icon, halftone field, brand-derived geometry, or drawn underline when extra structure helps.
 
-**Fullness test:** could this frame stand as a poster or social graphic? If it looks like a sparse slide → add layers.
+**Fullness test:** could this frame stand as a poster or social graphic? If it looks like an accidental sparse slide rather than intentional restraint → adjust scale or add purposeful layers.
 
 ## Negative space
 
@@ -110,7 +109,7 @@ Make the invented hero **fill 40-60% of the frame**: a diagram big enough to rea
 
 ## Depth on a 2D canvas
 
-Layer **2-3 depth techniques** per frame to avoid a flat poster (concrete perspective / rotate / scale values are the worker's):
+Combine depth techniques when a shot needs spatial separation from a flat poster (concrete perspective / rotate / scale values belong to the frame worker); intentionally flat editorial or quiet graphic frames need not force extra depth layers:
 
 | Technique        | Effect                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------ |

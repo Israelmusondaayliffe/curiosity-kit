@@ -4,7 +4,7 @@ Agent Ops supplies local methods and deterministic support, not a hosted executi
 
 ## Artifacts and tools
 
-Current official shape examples, checked 5 October 2026; confirm against the installed host before claiming loadability:
+Examples follow the official host docs; confirm support on the installed host before claiming loadability:
 
 Claude project file `.claude/agents/scoped-reader.md`:
 ```yaml
@@ -39,7 +39,7 @@ Read-only role restrictions reduce authority but do not establish an OS sandbox.
 
 Advisor activation requires the user's current explicit selection, not complexity or a route label. Quoted, conditional, revoked and negated requests do not activate it. Recheck before launch, continuation and integration. Native children remain under the parent; child instructions cannot expand authority.
 
-Preserve the Claude source's Fable/Gauntlet mutual exclusion: an active mutually exclusive artifact-review workflow blocks this advisor activation. Check disclosed current workflow ownership and supported status before creating state. Unknown ownership blocks activation; do not encode unknown as peer_active=false. Supply actual disclosed peer paths, which the CLI protects from outputs. Do not infer `.gauntlet/state.json`, scan private sibling trees or require a sibling installation. Gauntlet can use arbitrary run directories, so no single guessed path establishes absence.
+On Claude, preserve mutual exclusion between the bounded-delegation advisor (formerly Claude Fable Advisor) and Gauntlet: an active Gauntlet or other mutually exclusive artifact-review workflow blocks advisor activation. Check disclosed ownership and supported status before creating state. If current workflow ownership is unknown or a disclosed peer's status cannot be verified, stop and clarify rather than recording `peer_active: false`. Supply actual disclosed peer paths, which the CLI protects from outputs. Do not infer `.gauntlet/state.json`, scan private sibling trees or require a sibling installation. Gauntlet can use arbitrary run directories, so no single guessed path establishes absence.
 
 Optional Codex composition is permitted only when explicitly selected by the owning workflow. That outer owner retains approval, budget, state, integration, final answer and terminal verdict. Agent Ops contributes bounded assignments/evidence without becoming a second controller. Missing peers are normal standalone operation; no `.gauntlet` paths or private sibling validators are required.
 

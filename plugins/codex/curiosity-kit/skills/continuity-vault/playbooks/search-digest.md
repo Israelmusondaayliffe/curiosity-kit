@@ -51,7 +51,7 @@ A valid empty collection can mean completed no-match for one tool and unavailabl
 
 Read the relevant full item or section, its attachments if accessible, and later replies or revisions that could correct it. A search snippet is a locator, not sufficient support for a consequential answer. Preserve actual read bounds. A partial record can support a narrow fact while leaving a broader conclusion unresolved.
 
-For a short answer, recover the question and any recommendation beside it. A bare "yes" with conflicting question and recommendation polarity stays ambiguous. Check the speaker's role. A third party's factual answer is not automatically the user's decision.
+Check the speaker's role before treating an answer as a decision.
 
 For multi-part task records, inspect the answer, closure reason, map or index, and actual dependency when needed. "Closed as out of scope" differs from "prerequisite answered." A failed listing cannot establish a complete map. Report interrupted transitions without fixing them.
 

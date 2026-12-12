@@ -2,10 +2,14 @@
 """LoopKit CLI: local state, captured execution, verification, and recovery."""
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
-from lk_state import Fault, need, read_json, validate, initialize, load, locked, atomic, encoded, artifacts, nonempty
-from lk_run import execute, finish, review, pause, resume, reconcile, reopen, check_unit, TERMINAL
+# Load the sibling modules from this directory even under python3 -I or -P, and write no bytecode into the package.
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lk_state import Fault, need, read_json, validate, initialize, load, locked, atomic, artifacts
+from lk_run import execute, finish, review, pause, resume, reconcile, reopen, check_unit
 from lk_schedule import prepare, observe
 from lk_binding import bind, unbind
 
@@ -15,6 +19,11 @@ def summary(s):
                                    "no_progress", "next_action", "pending", "reopened", "rechecks")}
 
 
+def continuable(s):
+    """Only a running interrupted batch may be continued by rerunning its command; any other pending work is reconciled."""
+    return bool(s["pending"] and s["pending"].get("interrupted") and s["status"] == "running")
+
+
 def checkpoint(s):
     lines = ["LoopKit checkpoint (index only; reread the authoritative snapshot)",
              "Run: " + s["run_path"], "Workspace: " + s["workspace"],
@@ -22,7 +31,9 @@ def checkpoint(s):
              "Outcome: " + s["contract"]["outcome"],
              "Verified units: " + ", ".join(x["id"] for x in s["verified_units"]),
              "Next: " + s["next_action"],
-             "In-flight work requires reconciliation before replay." if s["pending"] else "No recorded in-flight action."]
+             ("Interrupted batch: rerun the same command to continue it; recorded commands are not run again."
+              if continuable(s) else
+              "In-flight work requires reconciliation before replay." if s["pending"] else "No recorded in-flight action.")]
     text = "\n".join(lines)
     if len(text.encode("utf-8")) > 3000:
         text = "LoopKit checkpoint is oversized. Read snapshot.json in run: " + s["run_path"]
@@ -39,7 +50,13 @@ def diagnose(run):
     except Fault as exc:
         add(exc.code, str(exc), "Preserve corrupt files; compare a known intact snapshot. Do not reconstruct success from narrative")
         return {"findings": findings, "completion_verified": False}
-    if s["pending"]:
+    if continuable(s):
+        add("interrupted-batch", s["pending"], "The named command never started and earlier commands are recorded; repair the "
+            "cause and rerun the same command to continue the batch without replaying them, or reconcile it")
+    elif s["pending"] and s["status"] == "blocked":
+        add("uncertain-action", s["pending"], "An earlier reconciliation recorded an unknown outcome. Inspect the batch's "
+            "real effects and reconcile it again as observed-complete or observed-not-applied; do not rerun it")
+    elif s["pending"]:
         add("uncertain-action", s["pending"], "Inspect the exact action's real effects and executor liveness; reconcile before resume")
     if artifacts(s) != s["last_artifacts"]:
         add("workspace-drift", "Current artifact digests differ from last observation", "Inspect changes and rerun the affected checks; preserve user edits")
@@ -137,7 +154,7 @@ def main():
             out = summary(reconcile(args.run, args.expected_generation, read_json(args.note)))
         print(json.dumps(out, sort_keys=True, ensure_ascii=False))
         return 1 if c == "doctor" and out["findings"] else 0
-    except (Fault, OSError, KeyError, TypeError, StopIteration) as exc:
+    except (Fault, OSError, KeyError, TypeError, StopIteration, AttributeError, ValueError) as exc:
         print(json.dumps({"error": getattr(exc, "code", "invalid-state-or-input"), "detail": str(exc)}, sort_keys=True))
         return 2
 

@@ -1,7 +1,7 @@
 # agent-typography recipes
 
 
-## Step 1: Declare the text content exactly
+## Declare the text content exactly
 
 ```
 EXACT TEXT: [word or phrase or copy block, quoted]
@@ -207,21 +207,21 @@ VERIFY: Before showing output, verify "[EXACT TEXT]" is legible and correctly sp
 ```
 
 
-## Verbatim exemplars from the research
+## Verbatim exemplar 1 from the research
 
 ```
 Bauhaus-inspired poster with bold typography that says "GPT IMAGE 2" and "DESIGN THE FUTURE".
 ```
 
 
-## Verbatim exemplars from the research
+## Verbatim exemplar 2 from the research
 
 ```
 以眼部特写图片为基础，生成3:4的四屏构图超写实眼部特写，四屏按春夏秋冬上下排序... 画面中央"SPRING"白色艺术字点缀... 下面用书法体写着春.
 ```
 
 
-## Verbatim exemplars from the research
+## Verbatim exemplar 3 from the research
 
 ```
 Luxury fashion book spread, premium hospitality campaign using Korean typography.

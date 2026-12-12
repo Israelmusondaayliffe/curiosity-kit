@@ -1,6 +1,6 @@
 # HyperFrames: Complete Capabilities Inventory
 
-Everything possible in HyperFrames as of today's workspace, synthesized from direct source reads of all 7 packages, 16 skills, and the full registry.
+Historical inventory from the HyperFrames release studied for this method. Counts, versions and names do not establish installed capability; check the selected runtime before relying on one (METHOD.md).
 
 > **How to read this file.** Scan the **Table of Contents** below first. **Do NOT read this file linearly.** It is a 700+ line inventory; reading top-to-bottom every session wastes context. When the storyboard or a specific beat needs a particular capability (HTML-in-Canvas, shader transitions, audio-reactive, dynamic counters, etc.), jump straight to that section.
 
@@ -11,7 +11,7 @@ For implementation patterns (working code), see `techniques.md`. This file is th
 ## Essential Rules
 
 - **Deterministic:** No `Math.random()`, no `Date.now()`, no `requestAnimationFrame`, no `repeat: -1`. The render engine seeks to exact timestamps.
-- **Timeline contract:** `window.__timelines["composition-id"] = tl` must be set synchronously. The timeline length defines the composition duration.
+- **Timeline contract:** `window.__timelines["composition-id"] = tl` must be set synchronously. Root `data-duration` sets composition duration; the GSAP timeline covers the authored window rather than defining its length.
 - **Sub-compositions:** External `.html` files loaded via `data-composition-src`. Auto-nested timelines, scoped CSS, scoped scripts.
 - **Linter:** 60+ rules. Run `hyperframes lint` before render. Catches missing timelines, overlapping clips, broken paths, GSAP errors.
 
@@ -30,7 +30,7 @@ For implementation patterns (working code), see `techniques.md`. This file is th
 | 9   | **Three.js / WebGL custom scenes**                   | Full 3D: AnimationMixer, custom GLSL, post-processing, GLTF models, lights, cameras, materials, all deterministic via hf-seek                                                                                                  |
 | 10  | **SVG / canvas / variable fonts**                    | SVG path drawing, Canvas 2D procedural art, CSS 3D card, per-word type, variable font axes, character typing, velocity-matched cuts, MotionPath                                                                                 |
 | 11  | **Media: video, audio, TTS**                         | Video compositing + frame injection, audio mixer (multi-track), Kokoro TTS (54 voices, 9 languages), Whisper/Groq/OpenAI transcription, background removal (u2net)                                                              |
-| 12  | **Registry (51 blocks + 4 components + 8 examples)** | Social overlays (8), showcases (5), data viz (2), logo branding (1), 3D/VFX (7), shader transitions (14), transition galleries (13), components (grain, shimmer, pixelate, texture-mask), 8 starter examples                    |
+| 12  | **Registry (51 blocks + 4 components + 8 examples)** | Social overlays (8), showcases (5), data viz (2), logo branding (1), 3D/VFX (8), shader transitions (14), transition galleries (13), components (grain, shimmer, pixelate, texture-mask), 8 starter examples                    |
 | 13  | **CLI (25 commands)**                                | init, add, catalog, play, preview, publish, render (MP4/WebM/MOV/PNG, HDR, GPU, parallel), lint, validate, inspect, snapshot, capture, tts, transcribe, remove-background, doctor, and more                                     |
 | 14  | **Linter (60+ rules)**                               | Core, media, GSAP, captions, composition, adapters, textures, fonts, plus async URL checks                                                                                                                                     |
 | 15  | **Player web component**                             | `<hyperframes-player>` with seek/play/pause API, 11 events, media mirror, runtime auto-inject                                                                                                                                   |
@@ -76,7 +76,7 @@ The runtime registers these adapters in order; each implements `discover()` / `s
 
 | Adapter                            | What it drives                                                                | How to load                                                     | Notable                                                                                                   |
 | ---------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| GSAP (createGsapAdapter)           | The primary timeline + all tweens registered on `window.__timelines[<id>]`    | CDN `https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js` | Plugins via standard GSAP register; HyperFrames does NOT patch THREE.Clock (uses `__hfThreeTime` instead) |
+| GSAP (createGsapAdapter)           | The primary timeline + all tweens registered on `window.__timelines[<id>]`    | Project-local `gsap.min.js`, staged from the verified pin; the historical examples used 3.14.2 | Plugins via standard GSAP register; HyperFrames does NOT patch THREE.Clock (uses `__hfThreeTime` instead) |
 | Anime.js v4 (createAnimeJsAdapter) | Anime instances pushed to `window.__hfAnime`                                  | CDN `animejs@4.0.2/lib/anime.iife.min.js` or ESM                | Adapter multiplies composition seconds by 1000 for ms                                                     |
 | CSS animations (createCssAdapter)  | Any element with computed `animation-name`                                    | Declarative `@keyframes`                                        | Falls back to negative `animation-delay` when WAAPI unavailable                                           |
 | WAAPI (createWaapiAdapter)         | All Animation objects on document                                             | `element.animate()`                                             | Uses `document.getAnimations()`                                                                           |
@@ -423,7 +423,7 @@ window.addEventListener("hf-seek", (e) => {
 
 warm-grain, play-mode, swiss-grid, vignelli, decision-tree, kinetic-type, product-promo, nyt-graph
 
-Install: `hyperframes add <name>` for blocks/components, `hyperframes init <dir> --example <name>` for examples.
+With the verified installed executable, use an already available block or example. If `hyperframes add <name>` or `hyperframes init <dir> --example <name>` would fetch an item, run it only with [explicit dependency and download authorization](../DEPENDENCIES.md#local-render-assets-and-registry-authority); without it, do not fetch.
 
 ---
 

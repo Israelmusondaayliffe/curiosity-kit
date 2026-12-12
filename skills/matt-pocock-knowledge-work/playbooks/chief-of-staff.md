@@ -12,7 +12,7 @@ Restate the bounded goal, deliverables, evidence needed for completion, authoriz
 
 ### Keep the parent available
 
-Put substantive research, implementation and review in background leaf workers when the host supports them. Each receives its bounded outcome, authoritative context pointers, owned write paths, checks, approval limits and return route. Workers do the assigned work rather than recursively spawning another coordinator. Prefer sparse updates and accessible pointers to research notes, commits and artifacts over duplicating large bodies of context.
+Delegate research, implementation or review to background leaf workers when the work is large, can run in parallel, or would flood the main context, and the host supports it. Each receives its bounded outcome, authoritative context pointers, owned write paths, checks, approval limits and return route. Workers do the assigned work rather than recursively spawning another coordinator. Prefer sparse updates and accessible pointers to research notes, commits and artifacts over duplicating large bodies of context.
 
 Track actual task IDs and observed states. Keep user dialogue responsive; on interruption, answer or reprioritize promptly. Check already-running work before issuing duplicate assignments. Resolve cross-worker ownership and dependent steps centrally. If background work is unavailable, say so and propose a bounded serial session or prepared handoff; do not claim background execution.
 

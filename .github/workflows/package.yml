@@ -2,9 +2,9 @@ name: Package checks
 
 on:
   pull_request:
-    paths: ['skills/**', 'adapters/**', 'build/**', 'downloads/**', 'plugins/**', '.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json', '.github/workflows/package.yml']
+    paths: ['skills/**', 'evals/**', 'adapters/**', 'build/**', 'downloads/**', 'plugins/**', '.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json', '.github/workflows/package.yml']
   push:
-    paths: ['skills/**', 'adapters/**', 'build/**', 'downloads/**', 'plugins/**', '.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json', '.github/workflows/package.yml']
+    paths: ['skills/**', 'evals/**', 'adapters/**', 'build/**', 'downloads/**', 'plugins/**', '.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json', '.github/workflows/package.yml']
   workflow_dispatch:
 
 permissions:
@@ -12,13 +12,53 @@ permissions:
 
 jobs:
   packages:
-    runs-on: ubuntu-latest
+    # Python 3.9 builds exist for Ubuntu 24.04 but not for later runner images.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.11', '3.13']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
       - name: Check release behavior and package integrity
         run: python3 -B -m unittest discover -s build -p 'test_*.py' -v
+      - name: Gauntlet tests
+        run: python3 -B -m unittest discover -s skills/gauntlet/tests -v
+      - name: Memory tests (the diagnostic needs Python 3.11 or later)
+        if: matrix.python != '3.9'
+        run: python3 -B -m unittest discover -s skills/memory/tests -v
+      - name: Web Product Studio record checker tests
+        run: python3 -B -m unittest discover -s evals/web-product-studio -p 'test_*.py' -v
+      - name: Coding Studio standalone route tests
+        run: python3 -B -m unittest discover -s evals/coding-studio -p 'test_*.py' -v
+      - name: Harness Engineering controls
+        run: python3 -B -m unittest discover -s evals/harness-engineering -p 'test_*.py' -v
+      - name: Agent Ops local controls
+        run: python3 -B -m unittest discover -s evals/agent-ops -p 'test_*.py' -v
+      - name: LoopKit local controls
+        run: python3 -B -m unittest discover -s evals/loopkit -p 'test_*.py' -v
+      - name: ProofLoop local controls
+        run: python3 -B -m unittest discover -s evals/proofloop -p 'test_*.py' -v
+      - name: Outcome Engine local controls
+        run: python3 -B -m unittest discover -s evals/outcome-engine -p 'test_*.py' -v
+      - name: Last30days local controls
+        run: python3 -B -m unittest discover -s evals/last30days -p 'test_*.py' -v
+      - name: Matt Pocock knowledge-work helper tests
+        run: python3 -B -m unittest discover -s evals/matt-pocock-knowledge-work -p 'test_*.py' -v
+      - name: Memory argument tests (the diagnostic needs Python 3.11 or later)
+        if: matrix.python != '3.9'
+        run: python3 -B -m unittest discover -s evals/memory -p 'test_*.py' -v
+      - name: Practice Compiler local controls
+        run: python3 -B -m unittest discover -s evals/practice-compiler -p 'test_*.py' -v
+      - name: Visual Production Studio method tests (uses the runner's Node)
+        run: |
+          node --version
+          python3 -B -m unittest discover -s evals/visual-production-studio -p 'test_*.py' -v
       - name: Validate both host packages and each standalone skill
         run: python3 -B build/package.py --out "$RUNNER_TEMP/curiosity-kit-package-check"
       - name: Check committed runtime packages match the build

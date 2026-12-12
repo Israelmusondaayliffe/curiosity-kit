@@ -14,7 +14,7 @@ A single **hero number** reveal. Asset-free (the "input" is the number). ~4–6s
 
 ## Build (reuse-first)
 
-Reuse `apple-money-count` + set target / prefix / suffix / label / palette; **or** hand-author per the proven prototype `v0-stat-motion-demo`:
+Reuse `apple-money-count` (when installed or authorized) + set target / prefix / suffix / label / palette; **or** hand-author:
 
 - **count-up is timeline-driven**: tween a proxy `{v:0}→target` with `onUpdate` writing the formatted number (seek-safe; never setInterval/wall-clock).
 - `font-variant-numeric: tabular-nums`; decelerating ease; ~1.2–1.6s then **hold** the final value.

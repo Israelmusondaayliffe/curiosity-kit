@@ -1,6 +1,6 @@
 # Analysis Plan: [subject]
 
-Use [planner responsibilities](../../references/assumption-challenger/phase-contracts.md#phase-2-planner--analysis-plan). Placeholders are prompts, not required findings or quotas.
+Serial work follows the playbook's [Challenge section](../../playbooks/assumption-challenger.md#2-challenge-target-the-critique-and-make-claims-inspectable); add the [planner responsibilities](../../references/assumption-challenger/phase-contracts.md#phase-2-planner--analysis-plan) only when this plan is handed to an explicitly requested native worker. Placeholders are prompts, not required findings or quotas.
 
 **Effort mode:** [Light / Standard / Deep]
 **Plan date:** [YYYY-MM-DD]
@@ -52,9 +52,8 @@ Use [planner responsibilities](../../references/assumption-challenger/phase-cont
 - [excluded item, reason and impact on what the report can conclude]
 - [assumption introduced by the analysis, confidence/basis and change condition]
 
-## Gate and Handoff
+## Handoff
 
 - **Outcome:** [proceed within stated scope / targeted evidence repair / focused clarification]
 - **Blocker or repair request:** [exact missing input/evidence, or none]
 - **Priority order:** [H IDs; strongest decision value first]
-- **Checks:** [IDs resolve; hypotheses can be disconfirmed; actual evidence shapes priority; supported strengths preserved; selected coverage and omissions honest]

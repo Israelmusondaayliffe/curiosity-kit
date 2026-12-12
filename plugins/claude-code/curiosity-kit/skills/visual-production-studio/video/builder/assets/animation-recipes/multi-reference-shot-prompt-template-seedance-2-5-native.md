@@ -42,21 +42,20 @@ Cinematic 3D render, warm golden-hour restaurant kitchen, shallow depth of field
 
 Same face, same fur pattern, same chef hat where visible unless the brief changes it. No subtitles.
 (music: @Audio 1 warm jazz piano) <kitchen clatter, sizzling, soft laughter>
-Do not change aspect ratio.
 ```
 
 ### Rules
 
 - One prompt in one code block. Not N prompts.
-- Every tag gets a role line AND an exclusion line. The exclusion line stops reference leaks.
+- Pair each tag with what it supplies and what to exclude, to stop reference leaks.
 - Tag numbering follows upload order. Retain actual selected-version reference syntax; do not infer parser compatibility across versions.
 - One primary change per stage, an explicit end state per stage. Time ranges are budgets.
 - Preamble carries style, world, and filmic markers.
 - Audio uses the source illustrative notation: `(music)`, `<sound effects>`, `{dialogue}`. For clean footage: `[SOUND] Strictly only naturally occurring sound and foley, no music allowed.`
-- Always close with "Do not change aspect ratio."
-- Do NOT use the "Using the uploaded [description]..." prefix. That convention is for other sub-modes.
+- Set aspect ratio as a parameter. Add "Do not change aspect ratio." to the prompt only when the surface ignores the parameter.
+- Skip the "Using the uploaded [description]..." prefix here; that convention belongs to other sub-modes.
 
-### Reference Mapping Block (shown in the response, NOT in the prompt)
+### Reference Mapping Block (shown in the response, not in the prompt)
 
 Above the prompt code block, present a mapping so the user knows which upload corresponds to which tag:
 

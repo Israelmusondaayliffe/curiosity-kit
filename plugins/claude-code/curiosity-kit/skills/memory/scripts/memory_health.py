@@ -225,8 +225,9 @@ def main(argv=None):
     parser.add_argument('--port', help='Local worker port, overriding environment and settings')
     parser.add_argument('--skip-worker', action='store_true', help='Skip HTTP checks; readiness remains incomplete')
     parser.add_argument('--json', action='store_true')
-    result = diagnose(parser.parse_args(argv))
-    if '--json' in (sys.argv[1:] if argv is None else argv):
+    args = parser.parse_args(argv)
+    result = diagnose(args)
+    if args.json:
         print(json.dumps(result, indent=2))
     else:
         print('Readiness: ' + result['readiness'])

@@ -1,6 +1,6 @@
 # Work-system audit lenses
 
-Read the [meta-audit contract](../../playbooks/meta-audit.md). These six lenses preserve the original LIFE methods within an explicit harness/work-system scope. They use a user-selected dossier and produce grounded recommendations, proposed policies or transfer plans. Ongoing personal stewardship, inbox/calendar work, portfolio routing and execution of life plans belong to the appropriate work coordinator, including Chief of Staff when available. That owner is a handoff option, not a dependency needed to complete this audit.
+Read the [meta-audit contract](../../playbooks/meta-audit.md). These six lenses work within an explicit harness/work-system scope. They use a user-selected dossier and produce grounded recommendations, proposed policies or transfer plans. Ongoing personal stewardship, inbox/calendar work, portfolio routing and execution of life plans belong to the appropriate work coordinator, including Chief of Staff when available. That owner is a handoff option, not a dependency needed to complete this audit.
 
 Do not gather a public footprint, mine live history or infer a person's values from unrelated activity. Use current stated goals and bounded evidence. General career/life counseling without a work-system artifact is outside this route. Ask for the concrete system or decision to inspect, or direct the broader request to its proper owner.
 

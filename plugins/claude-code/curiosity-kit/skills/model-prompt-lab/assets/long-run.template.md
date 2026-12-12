@@ -26,6 +26,7 @@ For each, name the actual tool/location, observed check, limitation and owner. U
 - User-visible mid-run delivery and attachment access:
 - Final response visibility:
 - Context/state transfer, timeout, streaming and output capacity:
+- Elapsed/remaining-time signal visible to the run, and where an unattended run records a blocker:
 
 ## Complete task prompt
 
@@ -34,7 +35,7 @@ Complete [outcome] for [reader/use] within [scope]. Read the specification at [v
 
 Track each required item as not started, active, blocked, failed or verified. Tie progress claims to observed results or artifacts and preserve their provenance. Distinguish created from checked. State failed and skipped checks.
 
-At [milestones], apply [checks]. Use [actual reviewer route] with the specification and artifact version. If that route is unavailable, use [real alternative] and state the lost assurance. Do not call self-review independent or waive a hard review requirement.
+Before delivery, apply [checks] against the acceptance criteria; check at [milestones] only where later work depends on the result. Use [actual reviewer route] with the specification and artifact version. If that route is unavailable, use [real alternative] and state the lost assurance. Do not call self-review independent or waive a hard review requirement. After [task-specific review-round limit] rounds that still find issues, stop and hand the unresolved findings to the user.
 
 Record each started job's identifier, owner, state, output location and next action in [checkpoint location]. Work on independent authorized items while jobs run. Before ending, reconcile every acceptance item and started job. Wait or collect results through [real mechanism]. Do not repeat uncertain side effects. Retry only [eligible categories] within [attempt/resource bounds]. Stop on [completion, cancellation, exhausted bound or exact blocker].
 

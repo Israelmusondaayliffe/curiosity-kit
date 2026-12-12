@@ -85,6 +85,6 @@ For confusion, find the missing context or prerequisite concept, explain it with
 
 Re-review actual repairs and affected dependencies against prior findings and the controlling brief. Reuse unchanged valid checks tied to unchanged evidence. Do not rerun broad research or invite a fresh set of stylistic objections after every minor edit.
 
-If repeated repairs do not reduce the same relevant failure, change the diagnosis or request the missing evidence/authority. A finite budget can end a run unfinished; it cannot turn an unresolved defect into a pass. Preserve unsuccessful attempts and unknown results honestly.
+If repeated repairs do not reduce the same relevant failure, change the diagnosis or request the missing evidence/authority. When the task's repair limit is reached with the finding still open, stop and hand the open findings to the user; a spent budget never turns an unresolved defect into a pass. Preserve unsuccessful attempts and unknown results honestly.
 
 When the reviewed scope is ready, use [verify and deliver](verify-and-deliver.md) on the actual final artifact. Preserve the distinction between this review, a structural checker pass, format inspection, user acceptance and external delivery.

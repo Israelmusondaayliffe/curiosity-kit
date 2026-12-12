@@ -1,6 +1,6 @@
 # Expanded panel and debate
 
-Both require affirmative selection. They are distinct from the default two-reviewer delivery check. A mention, quotation or generic “improve this” does not activate them. Read the actual draft and relevant context; no status file is required. Establish audience, genre, stage and goal from supplied material and state only assumptions that affect review.
+Both require affirmative selection. They are distinct from the two-reviewer check before publication. A mention, quotation or generic “improve this” does not activate them. Read the actual draft and relevant context; no status file is required. Establish audience, genre, stage and goal from supplied material and state only assumptions that affect review.
 
 Use the user-selected roster. Otherwise propose the smallest useful set of complementary lenses and finite launch/round cap, then obtain confirmation. Do not enforce historical four-to-six-person quotas. Read each selected [local lens](../lenses/index.md); no installed sibling reviewer is required.
 

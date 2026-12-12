@@ -33,12 +33,12 @@ Before saying a percentage or count, derive its numerator and denominator from t
 
 ### 2. Interval verification
 
-Store the specification in an addressable artifact. Choose checks at meaningful boundaries, such as each completed module, source batch or approved decision. Do not impose a universal wall-clock interval. Choose checks before building so they cannot silently weaken after failures.
+Store the specification in an addressable artifact. Check at a milestone, such as a completed module or source batch, only when dependent work would be wasted if it failed; otherwise run one final check against the written acceptance criteria. Do not impose a universal wall-clock interval. Choose checks before building so they cannot silently weaken after failures.
 
-When an independent reviewer is available and authorized, supply the specification, artifact version and allowed evidence. Do not supply the builder's persuasive account of why it should pass. Request per-criterion pass, fail or unverified results with evidence locations. A reviewer may report no findings. Fresh context is a review method, not a claim of statistical independence.
+When an independent reviewer is available and authorized, supply the specification, artifact version and allowed evidence. Do not supply the builder's persuasive account of why it should pass. Request per-criterion pass, fail or unverified results with evidence locations. A reviewer may report no findings. Repair and recheck within the task's own review-round limit, then hand unresolved findings to the user. Fresh context is a review method, not a claim of statistical independence.
 
 ```text
-At each declared milestone, check the artifact against the recorded acceptance criteria. Give an available independent reviewer the specification and artifact, without the builder's narrative. Resolve consequential failures before dependent work. Keep the failed result and the retest result. Do not replace a required check with a claim that the model normally self-verifies.
+Check the artifact against the recorded acceptance criteria before delivery, and at a declared milestone only when later work depends on it. Give an available independent reviewer the specification and artifact, without the builder's narrative. Resolve consequential failures before dependent work. Stop review repairs at [the task's round limit] and hand unresolved findings to the user. Keep the failed result and the retest result. Do not replace a required check with a claim that the model normally self-verifies.
 ```
 
 If no reviewer exists, use independent deterministic checks, fixtures, source comparisons or a separately performed manual review when available. Label same-context self-review accurately. If independent review is a hard acceptance condition, complete feasible preparation but report that condition blocked. If it is optional, deliver with the reduced assurance stated. Do not invent a reviewer or require approval for every harmless omitted capability.

@@ -20,7 +20,7 @@ State initialization calls this gate too, before creating state. Initial JSON fi
 
 - explicit_invocation: true, task, mode: artifact/project/verification-only, project_root.
 - capabilities: observed booleans, including fresh_context and artifact_inspection. Include relevant optional capabilities such as command execution/network/parallel_helpers; false optional observations mark degraded.
-- Optional peer_probe, peer_active, fable_requested, handled before any state creation.
+- Optional `peer_probe` (the selected manifest; initialization/precheck only), `peer_active`, and `delegation_requested` (legacy alias `fable_requested`). Either true selection marker blocks initialization and launch, even if the other marker is false. These are caller records of the actual peer status and explicit selection, not authority.
 - scope: write_roots absolute paths and allowed_actions string list. Review helpers have no artifact write paths.
 - budget: positive max_launches, max_iterations, max_concurrency, max_critic_rounds_per_workstream, max_seconds; nonnegative finite max_cost. The embedded brief budget must match it.
 - brief: the fields above. Its bar file contents are frozen as well.

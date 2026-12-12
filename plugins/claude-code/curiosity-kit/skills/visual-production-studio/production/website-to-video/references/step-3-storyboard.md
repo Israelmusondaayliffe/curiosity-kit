@@ -2,7 +2,7 @@
 
 Marketing videos are made concept-first. **The order is: message → narrative arc → beats that serve the arc → which assets and techniques bring each beat to life.** Captured assets (SVG logos, brand illustrations, hero art, gradients) are first-class beat content alongside composed beats. Many of them will carry their own beats. The constraint is only that you shouldn't _start_ from the asset inventory ("we have these screenshots, let's build a slideshow"). Start from the message, then weave in the right captured assets and the right composed elements per beat.
 
-**Read `capture/extracted/asset-descriptions.md` before writing beats.** Know what's in the capture. The brand's actual visual identity, its real logo, its real illustrations, its real gradients, its real hero art, is what makes the video feel like _this_ brand and not a generic dark cinematic template. Most beats will use one or two captured assets layered with composed motion.
+**Read `capture/extracted/asset-descriptions.md` before writing beats.** Know what's in the capture. The brand's actual visual identity, its real logo, its real illustrations, its real gradients, its real hero art, is what makes the video feel like _this_ brand and not a generic dark cinematic template. The Asset Audit below decides which captured assets earn a place; there is no set count, and every use follows the one captured-imagery rule in METHOD.md §3.
 
 ## First decision: CONCEPT
 
@@ -24,9 +24,9 @@ If any of those rows are blank, the storyboard cannot land. Go back to the brief
 
 ## Second decision: PACING
 
-With the concept locked, pick the pacing that serves it. This determines beat count, beat duration, and architecture. Every downstream choice flows from here.
+With the concept locked, pick the pacing that serves it. The ranges below are starting points for beat count, beat duration, and architecture; adapt them to the story, user-requested duration, and measured narration (never treat beat counts as a fixed quota).
 
-Read the message and arc from the concept block above plus the style direction from Step 2's brief. Map to one of these:
+Read the message and arc from the concept block above plus the style direction from Step 2's brief. Map to one of these starting profiles:
 
 | User says                                                   | Pacing       | Beat count | Beat duration | Architecture                                               |
 | ----------------------------------------------------------- | ------------ | ---------- | ------------- | ---------------------------------------------------------- |
@@ -43,7 +43,7 @@ If the user said "dark cinematic feel", that's SLOW, not fast. If they said "rap
 
 ## Technique-pick checklist (REQUIRED, do this BEFORE writing beat copy)
 
-For every beat you plan, name **2-4 techniques** it will use. A beat with one technique is a slideshow frame. If you can't name two, redesign that beat.
+Name the techniques that carry the beat’s message. Layer them when one would leave the beat static; one strong technique can carry a billboard beat.
 
 Pick from the inventory in [capabilities.md](capabilities.md) and implementation patterns in [techniques.md](../DEPENDENCIES.md#external-companion-references). Examples of composable beats:
 
@@ -61,7 +61,7 @@ Beat 3: composed kanban (4 cards-as-divs per column) + counter chip on In-Progre
 **Re-read these files before writing:**
 
 - **DESIGN.md**: your color palette, font rules, components, Do's/Don'ts. Every visual must be grounded in this brand identity. If it says "white backgrounds with purple accent", plan light scenes, not dark moody ones.
-- **Asset discovery: View the contact sheets carefully, every cell.** Open `capture/assets/contact-sheet-*.jpg` and `capture/assets/svgs/contact-sheet-*.jpg`. Both are paginated. View every page (`contact-sheet-1.jpg`, `contact-sheet-2.jpg`, etc.). **For each page, name 5 specific assets you can see before moving on.** Past agents have reported "viewed the contact sheet" after one glance and then wrote beats referencing assets that didn't exist or missed the brand logo entirely. Don't be that agent. When you find an asset that earns its place in a beat, note the filename from the label and reference it as `capture/assets/<filename>`. If a thumbnail is too small to judge resolution / fine detail, open the individual file. Also read `capture/extracted/asset-descriptions.md` for one-line summaries. **Never use contact sheets or scroll screenshots in the video itself.** Contact sheets have grid labels baked in; scroll screenshots are raw browser captures. Both are for AI to BROWSE and understand the site, not to place in compositions.
+- **Asset discovery:** inspect the labeled contact sheets and open individual files when needed. Record distinctive candidates that matter to the story, not a set number per page. Contact sheets are research, not deliverable footage.
 - **[techniques.md](../DEPENDENCIES.md#external-companion-references)**: 13 primitive animation techniques with code patterns. Pick for beats, these are starting points to adapt, not templates to copy.
 - **[text-effects.md](../DEPENDENCIES.md#external-companion-references)**: 24 named text animation effects from the separate `pixel-point/animate-text` skill. The reference page tells you how to load the upstream skill; the IDs are listed inline. Assign a specific effect ID to every headline, label, and copy element in every beat, not generic "fades in" descriptions.
 
@@ -110,7 +110,7 @@ Apple keynote register, economy of words, silence between sentences is a feature
 
 **Global guardrails**: read [video-composition.md](../DEPENDENCIES.md#external-companion-references) first. It defines the medium rules: density, color presence, scale, frame composition, and how design.md is brand truth not layout spec. Then apply these capture-specific additions:
 
-- Captured assets are accents on composed beats, not the beats themselves. See Asset Audit below for which assets earn a place (typically 2-4 across the whole video).
+- Apply METHOD.md §3 and the Asset Audit below; captured art or a carefully staged screenshot may carry a beat when it is the clearest evidence.
 - Use different techniques from techniques.md, not across the whole video, per beat. Don't default to basic fade/scale/opacity. Mix in SVG path drawing, HTML-in-canvas, shaders, scrolling effects or movement effect, CSS 3D transforms, typing effects, counter animations, canvas procedural art. Each beat should feel like its own visual world. Use as many as makes sense for the storyboard.
 
 **Underscore/music direction** (if applicable):
@@ -122,7 +122,7 @@ Apple keynote register, economy of words, silence between sentences is a feature
 
 ## Required Capabilities Discovery
 
-Before writing any beats, you have to run these commands and paste the output below the Global Direction section. This tells you what's available beyond the standard techniques.
+When storyboard choices need registry features, inspect the installed project and record only the relevant capabilities. Use the catalog command only when it can run locally or its network access is authorized.
 
 ```bash
 # 1. Check available shader transitions (installed in registry/blocks/)
@@ -131,43 +131,39 @@ ls registry/blocks/ 2>/dev/null | grep -E 'chromatic|cinematic|cross-warp|domain
 # 2. Check available VFX blocks
 ls registry/blocks/ 2>/dev/null | grep vfx || echo "No VFX blocks installed"
 
-# 3. Browse what's available to install
+# 3. Inspect the catalog only if local, or if network access is authorized
 hyperframes catalog --type block 2>/dev/null | head -40
 ```
 
-There might be VFX blocks available (vfx-liquid-glass, vfx-iphone-device, vfx-shatter, vfx-portal, etc.), use them for hero treatments instead of basic perspective tilt. You need to install any you want with `hyperframes add <name>`. Don't use too many shaders: maximum 2 per video unless user wants differently.
+Use installed VFX blocks when they serve the storyboard. If one is absent, propose it; run `hyperframes add <name>` only after explicit approval for that item and its download (see [dependency authority](../DEPENDENCIES.md#local-render-assets-and-registry-authority)). Otherwise use an authorized alternative or mark the technique BLOCKED.
 
 **Shader transitions: block name ≠ shader name.** When you run the commands above and see `domain-warp-dissolve` in `registry/blocks/`, the HyperShader runtime name is `domain-warp` (without "-dissolve"). After installing a block, open its showcase HTML (`compositions/<block-name>.html`) and find the actual shader name used in `HyperShader.init()`. That is what you put in the storyboard. Then delete the showcase file. It's a demo only and will pollute your compositions/ directory with lint warnings.
 
-## Asset Audit: REQUIRED before writing beats (non-skippable)
+## Asset Audit: before writing beats
 
-The skill's #1 purpose is to USE the brand's captured assets, not rebuild them from CSS. Most of your beats should feature at least one captured asset: a hero illustration, a signature SVG, product photography, brand mark, distinctive graphic. **If your STORYBOARD.md ends with only the logo used, you have failed this step.**
+The brand's captured art is what makes the video recognizably theirs, so use it where it serves the concept rather than rebuilding it from CSS: hero illustrations, signature SVGs, product photography, the brand mark, distinctive graphics. A storyboard that ends with only the logo used has lost the brand's visual identity.
 
-**Why this gate exists:** Earlier sessions wrote their own "Asset Audit" that said SKIP for 60+ of 65 captured assets, used only the logo, and shipped a video that visually was indistinguishable from a generic dark-mode SaaS launch. The captured MetaBrain illustration, the GitHub-sync diagram, the knowledge-base hero, all left on the floor. The signature visuals that make a brand recognizable were absent. Don't repeat that.
+A logo alone cannot substitute for the visual identity. Use the brand’s distinctive captured work where it serves the concept.
 
 **Required pre-storyboard procedure:**
 
-1. **View every page of `capture/assets/contact-sheet-*.jpg`** AND every page of `capture/assets/svgs/contact-sheet-*.jpg`. These are the sheets generated by capture for this exact purpose. Open each page; scan cell-by-cell. Do not skim. You are looking for the brand's visual identity, frame by frame.
+1. **View every page of `capture/assets/contact-sheet-*.jpg`** and every page of `capture/assets/svgs/contact-sheet-*.jpg`, cell by cell. These sheets exist for this purpose.
 
-2. **For each contact sheet page, paste this block into STORYBOARD.md under an "Asset Audit" section:**
+2. **For each contact sheet page, record the visually distinctive assets in STORYBOARD.md under an "Asset Audit" section:**
 
 ```
 Contact sheet: capture/assets/contact-sheet-1.jpg (page 1 of N)
-  5 most visually distinctive assets I see (filename + one-sentence description of what the image shows):
-  1. <filename>: <what's actually pictured, not the filename, the content>
-  2. <filename>: <description>
-  3. <filename>: <description>
-  4. <filename>: <description>
-  5. <filename>: <description>
+  <filename>: <what is actually pictured, the content rather than the filename>
+  <filename>: <description>
 ```
 
-Repeat for every contact sheet page. The number of pages × 5 is your candidate asset pool.
+These entries are your candidate asset pool.
 
 3. **For each beat in STORYBOARD.md**, choose USE or SKIP for each candidate asset:
    - **USE** means the asset appears in the beat's HTML at build time (`<img src=...>`, inline SVG, `background-image: url(...)`).
    - **SKIP** requires a one-sentence reason explaining why this asset doesn't serve this beat. "Doesn't fit storyboard" is not a reason. Name which storyboard moment failed to find a use for it.
 
-4. **Brand-defaults floor:** at least ONE beat must use the brand's signature visual (hero illustration, hero photograph, or signature diagram, not the logo). If you've named 5+ candidate hero illustrations in step 2 above and zero of them appear in any beat, that is the failure mode this gate exists to catch.
+4. Consider the signature visual where it clarifies the brand. If leaving it out is material, say why; no mandatory count.
 
 **Forbidden:**
 
@@ -175,7 +171,7 @@ Repeat for every contact sheet page. The number of pages × 5 is your candidate 
 - Reading `capture/extracted/asset-descriptions.md` (the text file) and making decisions from filenames alone, without opening the contact sheets
 - Concluding "I'll rebuild the GitHub-sync diagram in CSS" when the brand's own SVG of that diagram is sitting in `capture/assets/`. Use the real asset.
 
-If your final beat list uses less than ~30% of relevant captured assets (relevant = anything except the favicon and tiny UI icons), revisit. The brand is visually carried by its own art; rebuilding it from divs erases what makes it recognizable.
+If the result reads as generic, reconsider the captured assets under METHOD.md §3.
 
 ### HTML-in-Canvas: plan for it here, build in Step 5
 
@@ -210,9 +206,9 @@ Per beat, specify SFX like:
 
 **data-duration rule** (for Step 5 to implement): always equals the manifest's duration field exactly. Never set it shorter to "fit" the remaining beat time. Truncating an impact mid-decay is the exact problem causing the cut-off sounds in v2 videos.
 
-### Architecture Constraint: Each Beat is an Independent Composition
+### Architecture Constraint: Stacked vs. Independent Beat Compositions
 
-Each beat is built as a separate HTML file (`compositions/beat-N.html`). These are loaded independently. They do NOT share state, WebGL contexts, Three.js scenes, or DOM elements with other beats. This means:
+Nested beats use separate HTML files and independent DOM, scenes and renderers. Stacked beats share index.html; their own beat IDs and timing still mirror video-manifest.json. Choose architecture for the story and measured pacing in METHOD.md §§2–3.
 
 - **No "persistent" elements across beats**: you can't have a MacBook model that stays on screen while only the screen content changes between beats 2, 3, 4. Each beat loads its own MacBook from scratch. If you want visual continuity, each beat must independently set up the element at the same position/rotation, so it APPEARS continuous.
 - **No shared 3D scenes**: each beat that uses Three.js creates its own renderer, scene, and camera. If beats 2 and 3 both show a rotating laptop, they each load the model independently and must start from matching positions.
@@ -222,7 +218,7 @@ Plan your storyboard within these constraints. If you describe "the MacBook stay
 
 ### Device Mockups: Use the Registry Block
 
-If the storyboard calls for a MacBook or iPhone mockup, use the pre-built `vfx-iphone-device` registry block. It has both **iPhone 15 Pro Max AND MacBook Pro** GLTF models with live HTML-in-Canvas screens, camera choreography, and glass lens morphing. Install with `hyperframes add vfx-iphone-device`.
+If the storyboard calls for a MacBook or iPhone mockup, use the pre-built `vfx-iphone-device` registry block. It has both **iPhone 15 Pro Max AND MacBook Pro** GLTF models with live HTML-in-Canvas screens, camera choreography, and glass lens morphing. Use the installed block. If absent, `hyperframes add vfx-iphone-device` needs the same explicit dependency and download approval; otherwise do not run it.
 
 Do NOT hand-code a Three.js device scene from scratch. The registry block handles UV mapping, screen textures, lighting, and camera angles correctly. Hand-coded versions consistently produce broken screen textures, wrong UV flipping, and path resolution bugs. Use the block.
 
@@ -245,13 +241,13 @@ Every beat header should declare its shot type in the first line. **Shot types:*
 | **Over-the-shoulder** | viewer "behind" the user: cursor / hands / device foreground, UI midground              | foreground element bottom 1/3, UI fills upper 2/3 with parallax depth |
 | **Dutch angle**       | tension, urgency, "something's off"                                                      | the frame is tilted 4-8°, content composed to feel unstable           |
 
-**The "wide shot" trap:** _Every_ beat at wide framing looks like a screenshot in CSS. Most product-demo videos should be 60% close-up + close-up + 20% medium + 10% wide + 10% extreme close-up. Wide is the rare establishing shot, not the default.
+Vary framing with the story: use close-ups for detail, and wide framing when the whole assembly matters.
 
 ### Camera motion is the subject, not the elements
 
 In website thinking: elements animate in, then sit still while the user reads. In video thinking: the camera moves THROUGH the scene. The composition shifts.
 
-Every beat needs at least one camera-style move. Pick from:
+Use a camera-style move when the beat would otherwise read as a static page; a deliberate hold may serve the message. Options:
 
 - **Dolly in**: composition scales 1.0 → 1.08 over the beat duration, slight x/y drift
 - **Dolly out / pull-back**: composition scales 1.15 → 1.0, revealing more context
@@ -270,7 +266,7 @@ These appear in nearly every iteration where sub-agents revert to website thinki
 - ❌ **Sidebars, navigation rails, page headers, page footers** unless the beat demonstrates navigation as its concept
 - ❌ **"Centered card / panel / window with 60-120px margin on all sides"**: that's the standard webpage layout; videos use the full frame and meaningful negative space
 - ❌ **"Hold with breathing" micro-animations** where elements move y: ±1-2px or scale 1.01, invisible at video resolution; this is sub-agents pretending the beat has motion when it doesn't
-- ❌ **Settled holds longer than 1.5s** with no continuous camera or compositional change. Fix by adding camera dolly, depth-layer parallax, or new sub-elements entering mid-beat
+- Change a hold when the viewer loses the thread, not because it crosses a fixed duration.
 - ❌ **Hover-state demonstrations**: videos have no hover; if the brand has a hover effect to communicate, find a way to show the BEFORE and AFTER as discrete frames, not a hover simulation
 - ❌ **Tooltips and modal cards "for context"** that explain what something is. Videos communicate through visual language, not popup hint text
 
@@ -307,7 +303,7 @@ Each beat is a WORLD, not a layout. Write what the viewer EXPERIENCES before you
 
 **Rhythm.** Declare your scene rhythm before implementing: fast-fast-SLOW-fast-SHADER-hold. The rhythm comes from the brand and content, not a template.
 
-Use the pacing you decided at the top of this step. The beat count, duration, and architecture are already set.
+Use the pacing profile you chose at the top of this step as your starting structure, adjusting beat count and durations to fit the story, user-requested duration, and Step 4's measured narration.
 
 **Cut the video to match the narration length.** If the script produces 22 seconds of audio, the video should be 24 seconds with a 2-second CTA hold, not 30 seconds with 8 seconds of dead silence. Empty time at the end where nothing is happening loses the viewer.
 
@@ -350,7 +346,7 @@ Two things, both required:
 
 **Accents (decoration only, what brand-inflects the beat):**
 
-- Optional. Most beats need 0-1 accent. Format: `capture/assets/<filename>`, how it appears: position, opacity, treatment, motion (e.g. `capture/assets/logo.svg`, top-left, 60×60, fades in at 0.4s, breathes during hold).
+- Optional. Format: `capture/assets/<filename>`, how it appears: position, opacity, treatment, motion (e.g. `capture/assets/logo.svg`, top-left, 60×60, fades in at 0.4s, breathes during hold).
 - Common accent uses (when the primary visual is something else): brand logo stamped on a UI beat, hero illustration as a depth layer behind kinetic type, gradient image as ambient background wash. When the captured asset IS the primary visual (logo drawing itself on the opener, hero illustration with parallax as a hero beat), it isn't an accent. It's the beat content; document it under Composition, not here.
 - If a beat has no obvious accent need, leave this blank. The primary visual is enough.
 
@@ -358,14 +354,14 @@ Write this section for THIS project's actual brand and the assets audited above,
 
 ### Text Animations
 
-Every text element in this beat must name a specific effect from the catalog. The reference page is at [`../../hyperframes/references/text-effects.md`](../DEPENDENCIES.md#external-companion-references) (or locate it with `find "$HOME" -path '*/hyperframes/references/text-effects.md' -maxdepth 10 2>/dev/null | head -1`). It lists 24 effect IDs (from the separate `pixel-point/animate-text` skill); pick what fits the brand and this beat's mood. Don't default to the same effect every beat.
+Every text element in this beat should name a specific text-animation treatment. If the external HyperFrames companion package and `/animate-text` skill are installed, read their catalog referenced in [DEPENDENCIES.md](../DEPENDENCIES.md#external-companion-references) relative to that installed package (do not search `$HOME`). If that external catalog is not installed, describe the exact deterministic GSAP motion for each text element instead of assuming external JSON specs exist. Don't default to the same effect every beat.
 
 Format (FORMAT EXAMPLES of structure, not prescriptions, so pick based on brand/mood/context):
 
 - `[element, e.g. "main headline"]`: `[effect-id]`
 - `[element, e.g. "eyebrow label"]`: `[effect-id]`
 
-At build time, the sub-agent loads `/animate-text` (the upstream skill) and reads each named effect's spec from `.agents/skills/animate-text/assets/effects/<id>.json`. No creative decisions at build time, just spec retrieval and implementation.
+At build time, if `/animate-text` is installed, load each named effect's spec from that installed skill rather than guessing; otherwise implement the explicit deterministic GSAP spec from this storyboard.
 
 ### Beat Timing
 
@@ -400,7 +396,7 @@ Two defaults that work for most brand-focused videos. Skip them when the concept
 
 2. **The site's signature visual somewhere in the video.** Every captured site has one: a gradient wave, a hero illustration, a distinctive product UI mark, the wordmark animation, a color combination, a hero photograph. It's whatever a viewer who knows the brand would point at and say "that's them." Find it during Step 0; place it where the concept can use it. Not required. But if a brand video doesn't include this, ask whether the video still feels like _this_ brand.
 
-These are defaults, not requirements. Beyond them, aim for 2-4 brand accents total across the whole video, not per beat. Most beats need 0-1. Everything beyond the floor has to justify itself against the question: _"Does this asset make the beat MORE this brand, or is it filler?"_
+These are defaults, not requirements. Beyond them, the USE/SKIP decision for each candidate asset, not a count, sets how many accents appear. Each one has to justify itself against the question: _"Does this asset make the beat MORE this brand, or is it filler?"_
 
 Print this table once your beats are written:
 
@@ -412,11 +408,11 @@ Print this table once your beats are written:
 | enterprise-accordion-hertz.png | Photo    | SKIP            | Compose the customer-story UI from divs with the brand's testimonial card style |
 | icon-3.svg                     | Icon     | SKIP            | Decorative, too small to matter                                                 |
 
-Mark assets `SKIP` when a composed equivalent (dashboards, kanban, chat, terminal, file tree, calendar, pricing cards, etc.) does a better job. That's the strong default for product UI. Use the brand's _real_ data (project names, real metrics, real product copy) in composed beats, never the placeholder labels a screenshot would have.
+Record USE or SKIP under METHOD.md §3: choose captured or composed evidence by which makes this beat clearer. Preserve the brand’s real copy and product data.
 
-**Update each beat's Composition + Accents section** based on what this pass produced. Most beats stay accent-free. The few that earn one get a single line under "Accents" with the file, position, opacity, and motion.
+Update the Composition + Accents section with the chosen file, placement, opacity and motion; omit accents that do not serve the beat.
 
-**The bar:** Every beat's visuals use whatever combination of primitives the scene needs. Accents are optional brand inflections layered on top; the brand-defaults section above (logo in opener + closer, signature visual once) covers most brand videos but isn't a hard requirement.
+Use only the layers and primitives the beat needs (METHOD.md §3).
 
 ---
 
@@ -427,6 +423,7 @@ Include this file tree at the bottom of the storyboard:
 ```
 project/
 ├── index.html                    root: VO + underscore + beat orchestration
+├── video-manifest.json           canonical machine-readable timing/architecture/SFX map
 ├── DESIGN.md                     brand reference (from Step 1)
 ├── SCRIPT.md                     narration text (from Step 3)
 ├── STORYBOARD.md                 THIS FILE, the creative source of truth
@@ -524,7 +521,7 @@ Save as `SCRIPT.md` in the project directory.
 
 **Script writing rules:**
 
-- ~2.5 words/sec natural pace. 15s = ~37 words, 30s = ~75 words.
+- ~2.5 words/sec is a starting rough-draft heuristic before Step 4 measures actual TTS speed (roughly 15s ≈ 37 words, 30s ≈ 75 words); Step 4's audition clip overrides the formula.
 - Use contractions ("it's", "you'll"). Read it out loud. If it sounds robotic, rewrite.
 - Write numbers as spoken: `$1.9T` → "nearly two trillion dollars", `API` → "A P I", `10x` → "ten times"
 - **Hook first**: bold claim, provocative question, contrast, or shocking number. Never "Welcome to..." or "Introducing..."

@@ -33,7 +33,7 @@ The route most work travels. You have an idea and want it built.
 
 Keep steps 1–3 in **one unbroken context window** (don't compact or clear until after [to-tickets](to-tickets.md)) so the grilling, spec, and tickets all build on the same thinking. Each [implement](implement.md) then starts fresh, working from the ticket. Recommend [retro](retro.md) in the session it is looking back on before clearing; after clearing, use an accessible authorized session record, never restricted logs.
 
-The source calls this the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)** and suggests roughly 150k tokens. Treat that as a source heuristic, not a measured capacity guarantee for the current model; use actual host context availability and observed quality. If a session approaches it before [to-tickets](to-tickets.md), don't push on degraded; `/compact` at the nearest phase boundary and carry on (see Phase boundaries).
+The source calls this the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**: the part of the context before this host's quality drops. Its size depends on the model and host, so judge it from actual context availability and observed quality. If a session nears that point before [to-tickets](to-tickets.md), don't push on degraded; compact or start a fresh session at the nearest phase boundary and carry on (see Phase boundaries).
 
 ## On-ramps
 

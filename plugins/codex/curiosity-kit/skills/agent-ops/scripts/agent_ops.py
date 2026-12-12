@@ -1094,8 +1094,14 @@ def mutate(command, path, data, contract_sha=None):
 
 
 def check_audit(data, root):
-    keys(data, 'controls')
-    need(isinstance(data['controls'], list) and len(data['controls']) == len(CONTROLS), 'audit must cover all ten controls', Invalid)
+    # The ten controls are the default. A declared scope narrows the audit to the requested controls, and the
+    # result names every control left unchecked, so a scoped audit is never reported as all passing.
+    fields(data, 'controls', 'scope')
+    scope = data.get('scope', list(CONTROLS))
+    need(isinstance(scope, list) and scope and len(set(scope)) == len(scope) and set(scope) <= set(CONTROLS),
+         'scope must be a nonempty list of distinct audit control ids', Invalid)
+    need(isinstance(data['controls'], list) and len(data['controls']) == len(scope),
+         'audit must cover all ten controls' if 'scope' not in data else 'audit must cover every scoped control', Invalid)
     ids, findings = [], []
     for control in data['controls']:
         keys(control, 'id status evidence findings')
@@ -1112,10 +1118,12 @@ def check_audit(data, root):
             need(finding['severity'] in ('blocker', 'high', 'medium', 'low'), 'invalid severity', Invalid)
             string(finding['detail'], 'finding detail')
             findings.append({'control': control['id'], **finding})
-    need(set(ids) == set(CONTROLS) and len(set(ids)) == len(ids), 'missing or duplicate control', Invalid)
+    need(set(ids) == set(scope) and len(set(ids)) == len(ids), 'missing or duplicate control', Invalid)
     order = {'blocker': 0, 'high': 1, 'medium': 2, 'low': 3}
-    return {'controls_checked': len(ids), 'findings': sorted(findings, key=lambda f: order[f['severity']]),
-            'all_pass': all(c['status'] == 'pass' for c in data['controls'])}
+    unchecked = [c for c in CONTROLS if c not in ids]
+    return {'controls_checked': len(ids), 'unchecked': unchecked,
+            'findings': sorted(findings, key=lambda f: order[f['severity']]),
+            'all_pass': not unchecked and all(c['status'] == 'pass' for c in data['controls'])}
 
 
 def main(argv=None):

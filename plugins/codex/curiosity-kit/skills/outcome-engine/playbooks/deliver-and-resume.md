@@ -10,12 +10,12 @@ For a resumed task, read the current progress note, actual files and relevant ch
 
 ## Work one observable result at a time
 
-1. Define the check at the interface the recipient actually uses. State the expected result and its independent basis. [Proof and tools](../references/proof-and-tools.md) gives domain examples.
-2. Establish the current state. Observe the failing behavior, missing artifact or unverified requirement without destructive demonstration. A check that already passes may be a useful regression check, but it cannot prove your later change caused success.
-3. Make the smallest useful in-scope change that can satisfy the check. Do not add imagined future cases or replace the approved outcome with an easier proxy.
-4. Run the actual check on the changed artifact. Read the full relevant result, including failures and omissions. A command's exit code, a screenshot or a worker summary may be necessary but insufficient.
-5. Compare with the accepted requirement. Resolve important failures or leave the result explicitly incomplete. Simplify when it preserves the behavior, and rerun only the checks affected by the simplification.
-6. Record the artifact/version, observation, check/result, evidence location and unresolved limits. Then take the next dependency-ready authorized slice.
+- A useful check exercises the interface the recipient actually uses and has an expected result with an independent basis. [Proof and tools](../references/proof-and-tools.md) gives domain examples.
+- The starting evidence identifies the failing behavior, missing artifact or unverified requirement without destructive demonstration. A check that already passes may be a useful regression check, but it cannot prove your later change caused success.
+- The smallest useful in-scope change should satisfy the check. Do not add imagined future cases or replace the approved outcome with an easier proxy.
+- Before reporting the result as done, run the actual check on the changed artifact. Read the full relevant result, including failures and omissions. A command's exit code, a screenshot or a worker summary may be necessary but insufficient.
+- Compare with the accepted requirement. Resolve important failures or leave the result explicitly incomplete. Simplify when it preserves the behavior, and rerun only the checks affected by the simplification.
+- The record identifies the artifact/version, observation, check/result, evidence location and unresolved limits. Continue with the next dependency-ready authorized slice.
 
 An end-to-end mandate can cover several slices. Continue within it without a new approval ritual after every result. Stop at an actual change of authority, a material user-owned decision, a missing required tool/source, exhausted agreed resource bound or an essential failure whose next safe step is unknown. Keep independent permitted work moving where useful.
 

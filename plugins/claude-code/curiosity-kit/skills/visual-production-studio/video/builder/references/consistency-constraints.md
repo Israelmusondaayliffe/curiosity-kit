@@ -54,4 +54,4 @@ Insert after the main shot description, before any transition or audio note. For
 ...medium close-up, slow dolly-in. Constraints: consistent face, stable proportions, no deformation, realistic fabric physics. Audio: soft breathing, ambient room tone.
 ```
 
-Stack 3-5 constraints per shot. More than 5 dilutes attention. Pick the ones that address the specific risk in that shot.
+Pick the constraints that address the specific risk in that shot; a long generic list dilutes the ones that matter.

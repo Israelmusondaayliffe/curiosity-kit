@@ -10,10 +10,10 @@ Surface: Owner JSON prompting / v2 generate / v2 remix
 original_target_confirmed
 
 ### Prompting
-Native structured JSON differs from arbitrary JSON prose. Guide schema separates high-level intent, style and compositional background/elements. Bboxes use [ymin,xmin,ymax,xmax]0–1000. Exact text, hierarchy and uppercase hex colors belong in intended elements.
+Native structured JSON differs from arbitrary JSON prose. Guide schema separates high-level intent, style and compositional background/elements. Bboxes use [ymin,xmin,ymax,xmax], 0–1000. Exact text, hierarchy and uppercase hex colors belong in intended elements.
 
 ### Controls
-v2 generate prompt 1–10000 chars,n 1–8,seed 0–2147483647,rendering_speed turbo/default/quality. Magic Prompt auto/on rewrites; off keeps wording while structuring; valid JSON bypasses except on.
+v2 generate prompt 1–10000 chars, n 1–8, seed 0–2147483647, rendering_speed turbo/default/quality. Magic Prompt auto/on rewrites; off keeps wording while structuring; valid JSON bypasses except on.
 
 ### Primary evidence
 - [Ideogram 4 JSON prompting introduction](https://ideogram.ai/blog/ideogram-4-json-prompting/). Substantive schema, ordering and controls sections approximately lines 142–312 of 366; introduction read. Publication/update: 2026-06-18. Access: 2026-10-09.

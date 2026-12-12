@@ -16,6 +16,16 @@ The expansion rewrites three additional source capabilities into local methods: 
 - [Gstack test value bar](https://github.com/garrytan/gstack/blob/54efba6dd5a6dc7f04e62106b97079279ed53b41/docs/test-value-bar.md), authoring and judge-control resources: tests must protect credible behavior; distinguish generated/installed bytes, semantic judgment and deterministic controls. Some source controls missed targeted defects, so judge agreement is not truth. The local builder does not import Gstack's installer, providers, global state or automatic learning.
 - [Ponytail](https://github.com/DietrichGebert/ponytail/blob/9cc65d03aa2da1db7121b912d03596409ee340b8/skills/ponytail/SKILL.md): need-first, reuse, smallest complete correct change, preserving safety and caller contracts. Project instructions select lite and native capability before stdlib; no perpetual mode, hook or debt service is shipped.
 
+## Unhobbling method references, December 2026
+
+These shape the unhobbling and verification guidance. The summaries below come from the December 2026 review of these sources; recheck a source before depending on a detail.
+
+- Anthropic, [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (Lance Martin, December 8, 2026): instructions written for weaker models can make capable models worse. Named anti-patterns are boosters, verification rituals, stacked or per-step reviewers, reasoning scaffolds, fixed step sequences, narrow tools, mis-calibrated subagents, and undersized budgets with no time signal or way to report a problem. Measure each cut on your own tasks.
+- Anthropic, [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) (Addy Osmani, November 16, 2026): one reviewer over a few rounds; checks the change cannot edit; cheapest checks first; hand unresolved work to a person; make a missed issue a rule only when seen twice; prune rules regularly.
+- Lauren Tan, "All Code Is Slop (Except Mine)", AI Engineer talk: deterministic checks first and prose only for judgment; a repeated correction becomes a check or is designed out.
+- OpenAI, latest-model prompting guidance (developers.openai.com/api/docs/guides/latest-model, checked December 11, 2026): remove broad instructions one at a time, compare on the same tasks with the same reasoning settings, and add back only a narrow line a test shows is needed. The method takes these lessons, not model-specific features.
+- Ponytail (above) and Retro: after each piece of work, record one thing that worked and one to change, and carry one lesson forward.
+
 ## Host contracts
 
 [Agent Skills specification](https://agentskills.io/specification) describes the portable format. [Claude Code skill documentation](https://code.claude.com/docs/en/skills#frontmatter-reference) describes its extensions and invocation controls. Codex metadata has its own installed-host contract. These sources may change; verify the supported interface before a design depends on it. Documentation is not proof of installation, discovery or execution on a particular account.

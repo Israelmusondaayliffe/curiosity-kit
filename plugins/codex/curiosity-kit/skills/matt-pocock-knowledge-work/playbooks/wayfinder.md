@@ -58,7 +58,7 @@ Owner: none
 
 ### Tickets
 
-Each ticket is a **child issue or local artifact** of the map; its verified issue ID or scoped local ID is its identity. Its body is the question, sized to one practical fresh-context session; the source’s 100K-token estimate is a heuristic, not a host guarantee:
+Each ticket is a **child issue or local artifact** of the map; its verified issue ID or scoped local ID is its identity. Its body is the question, sized to one fresh-context session that ends before this host's quality drops:
 
 ```markdown
 # <Ticket title>

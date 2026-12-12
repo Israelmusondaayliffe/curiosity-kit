@@ -13,6 +13,6 @@ Upstream attribution includes:
 - avoid-ai-writing, Conor Bronsdon, 2026, MIT
 - Wikipedia, Signs of AI writing, revision 1371562925, CC BY-SA 4.0
 
-Reauthored adaptations reside in [unslop_patterns.py](scripts/hecore/unslop_patterns.py) and [unslop-method.md](references/unslop-method.md). All 47 pattern families are traced to upstream material; the adapted taxonomy retains CC BY-SA 4.0 terms.
+Reauthored adaptations reside in [unslop_patterns.py](scripts/hecore/unslop_patterns.py) and [unslop-method.md](references/unslop-method.md). The detector carries 50 pattern IDs, U01 to U50. Forty-five trace to the 47 upstream pattern families; U02, U17, U24, U27 and U29 were added locally. The adapted taxonomy retains CC BY-SA 4.0 terms.
 
 The source record describes the original engine, not a promise that historical runtime paths remain available. The MIT grant covers the included owner-original contributions, not unrelated source material or private records outside this skill. Licensing does not authorize an assistant to publish or disclose private information.

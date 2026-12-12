@@ -216,7 +216,6 @@ def main():
     parser.add_argument("--panels", type=int)
     args = parser.parse_args()
     try:
-        from pathlib import Path
         text = sys.stdin.read() if args.source == "-" else Path(args.source).read_text()
         results, count = validate(text, args.format, args.audio, args.duration, args.panels)
     except (OSError, ValueError) as exc:

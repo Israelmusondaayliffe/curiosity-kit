@@ -29,12 +29,13 @@
       "mode": "local",
       "deployment_requested": false,
       "audience": "private",
-      "anonymous_test_required": false
+      "anonymous_test_required": false,
+      "independent_review_required": false
     }
   },
   "sources": {
     "inspection_complete": false,
-    "midjourney_waiver_reason": "This isolated example supplies a task-specific synthetic reference; no account inspection or external asset use is requested.",
+    "primary_library": null,
     "items": [
       {
         "id": "sample-reference",

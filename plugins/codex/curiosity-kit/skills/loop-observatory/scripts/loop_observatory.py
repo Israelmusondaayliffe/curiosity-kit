@@ -10,7 +10,6 @@ import argparse
 from collections import Counter, defaultdict
 from copy import deepcopy
 from decimal import Decimal
-import hashlib
 import json
 from pathlib import Path
 import statistics

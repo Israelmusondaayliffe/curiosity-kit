@@ -2,7 +2,7 @@
 <html
   lang="en"
   data-composition-variables='[
-    {"id":"markText",   "type":"string", "label":"Held word",                       "default":"NAMSHI"},
+    {"id":"markText",   "type":"string", "label":"Held word",                       "default":"HELD"},
     {"id":"fontStyle",  "type":"select", "label":"Font style", "options":["display","serif"], "default":"display"},
     {"id":"markScale",  "type":"number", "label":"Word size scale", "default":1, "min":0.3, "max":2, "step":0.05},
     {"id":"idleColor",  "type":"color",  "label":"Idle background (between bursts)", "default":"#000000"},
@@ -155,16 +155,8 @@
 
     <script>
       (function () {
-        // Optional palette example, usable only with supplied licensed masks.
-        // texture = local file name (no .png) under assets/texture-mask-text/masks/.
-        var EXAMPLE_FRAMES =
-          '[{"texture":"tiles-138","bg":"#ff70b0","fill":"#f0a020","ink":"#2a0f1d"},' +
-          '{"texture":"paving-stones-150","bg":"#f0d020","fill":"#d07838","ink":"#2a2410"},' +
-          '{"texture":"metal-041-a","bg":"#1050e0","fill":"#9fd0ff","ink":"#eaf2ff"},' +
-          '{"texture":"lava","bg":"#101127","fill":"#ff5a2c","ink":"#ffd9c2"},' +
-          '{"texture":"ground-080","bg":"#0f7a5a","fill":"#ffd27a","ink":"#04241a"},' +
-          '{"texture":"onyx","bg":"#e8e2d6","fill":"#3a3a44","ink":"#1a1a22"},' +
-          '{"texture":"bricks-075-a","bg":"#ff9000","fill":"#7fb0c0","ink":"#241400"}]';
+        // frames: [{"texture","bg","fill","ink","pos"?}], texture = local file name
+        // (no .png) of a supplied licensed mask under assets/texture-mask-text/masks/.
 
         // Built-in plan: as a BASE template the default is one continuous burst
         // across the whole composition — flips every 0.125s (≈3f@24fps), never
@@ -173,7 +165,7 @@
         var BUILTIN_PLAN = '[{"start":0,"end":3,"step":0.125}]';
 
         var defaults = {
-          markText: "NAMSHI",
+          markText: "HELD",
           fontStyle: "display",
           markScale: 1,
           idleColor: "#000000",

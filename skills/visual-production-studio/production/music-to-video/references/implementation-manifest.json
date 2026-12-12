@@ -124,7 +124,7 @@
           "id": "markText",
           "type": "string",
           "label": "Held word",
-          "default": "NAMSHI"
+          "default": "HELD"
         },
         {
           "id": "fontStyle",

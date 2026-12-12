@@ -6,7 +6,7 @@ Keep one model-agnostic skill with small host adapters. Put conditional detail b
 
 Preserve stable user policy, authority boundaries, source routing, voice, and task-specific acceptance criteria. Place rules in the smallest scope that serves their consumers. Do not broaden workflow-specific authority into global policy or remove necessary rules from independently executed prompts.
 
-Treat repeated instructions and suspected model compensation as hypotheses for subtraction, not automatic defects. Model capability, a newer release, or fewer tokens is not evidence of correctness. Replace demands to expose hidden reasoning with concise rationale, calculations when useful, or observable work evidence.
+Keep-list items (user policy, authority and approval gates, privacy and safety rules, non-obvious gotchas and real checks) still need evidence before removal. Anti-pattern text, such as boosters, verification rituals and stacked reviewers, may be cut on the [unhobble](../playbooks/unhobble.md) triage ladder when the affected test cases still pass. A claim of measured reduction follows the [subtraction protocol](subtraction-protocol.md). Model capability, a newer release, or fewer tokens is not evidence of correctness. Replace demands to expose hidden reasoning with concise rationale, calculations when useful, or observable work evidence.
 
 ## Test the smallest change
 

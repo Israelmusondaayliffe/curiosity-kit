@@ -98,6 +98,7 @@ export function importFromCache(cacheRecord, projectDir, localId, localPath) {
     ...cacheRecord,
     id: localId,
     path: localPath,
+    sha256: sha,
     provenance: {
       ...cacheRecord.provenance,
       imported_from: sha,

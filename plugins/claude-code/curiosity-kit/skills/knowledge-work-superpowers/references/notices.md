@@ -6,7 +6,7 @@ Substantive method sources include the original Knowledge Work Superpowers editi
 
 The pinned source licenses are MIT with these notices:
 
-- Original Codex Knowledge Work Superpowers: Copyright (c) 2026 Curiosity Kit contributors.
+- Original Codex Knowledge Work Superpowers: Copyright (c) 2026 Original author.
 - Original Claude edition and earlier adaptation: Copyright (c) 2026 Contributors.
 - Superpowers: Copyright (c) 2025 Jesse Vincent.
 - Pstack: Copyright (c) 2026 Lauren Tan.

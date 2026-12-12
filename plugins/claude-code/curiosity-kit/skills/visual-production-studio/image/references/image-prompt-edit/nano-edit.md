@@ -1,7 +1,7 @@
 # agent-edit recipes
 
 
-## Step 1: Image Analysis & Use Case Scanning
+## Image analysis
 
 ```
 UPLOADED IMAGE ANALYSIS:
@@ -10,10 +10,10 @@ Image 2: [If present, same detail level]
 ```
 
 
-## Step 1: Image Analysis & Use Case Scanning
+## Use case scanning
 
 ```
-APPLICABLE USE CASES (from references/use-case-patterns.md):
+APPLICABLE USE CASES (from references/shared/patterns/use-case-patterns.md):
 - [Pattern #X: Name]: Why it applies
 - [Pattern #Y: Name]: Why it applies
 

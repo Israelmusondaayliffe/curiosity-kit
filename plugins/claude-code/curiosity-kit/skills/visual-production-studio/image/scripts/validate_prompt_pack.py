@@ -15,7 +15,6 @@ from pathlib import Path
 from typing import Any
 
 
-TEXT_BLOCK = re.compile(r"```text\s*\n(.*?)\n```", re.DOTALL | re.IGNORECASE)
 PARAMETER = re.compile(r"(?<!\S)--([a-z][a-z-]*)\b", re.IGNORECASE)
 URL = re.compile(r"https://\S+", re.IGNORECASE)
 PLACEHOLDER = re.compile(r"\[(?:complete|include|prompt|placeholder|todo)[^\]]*\]", re.IGNORECASE)
@@ -75,7 +74,6 @@ def validate_parameter_suffix(prompt: str, matches: list[re.Match[str]], errors:
         "v", "version", "ar", "aspect", "c", "chaos", "seed", "s", "stylize",
         "sw", "iw", "w", "weird", "exp", "r", "repeat", "niji",
     }
-    optional_value = set()
     no_value = {"raw", "tile", "sd", "hd", "fast", "relax", "public", "stealth", "turbo", "draft"}
     free_value = {"sref", "no", "oref", "cref", "edit"}
 
@@ -85,8 +83,6 @@ def validate_parameter_suffix(prompt: str, matches: list[re.Match[str]], errors:
         name = match.group(1).lower()
         if name in one_value and len(values) != 1:
             errors.append(f"{label}: --{name} expects exactly one value and parameters must stay at the end")
-        elif name in optional_value and len(values) > 1:
-            errors.append(f"{label}: --{name} accepts at most one value and parameters must stay at the end")
         elif name in no_value and values:
             errors.append(f"{label}: text appears after flag --{name}; keep the description before all parameters")
         elif name in free_value and not values:

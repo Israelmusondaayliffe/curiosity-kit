@@ -21,12 +21,12 @@ Ponytail's supplied development principles guide this build: need first, reuse a
 
 ## Reused local support
 
-`scripts/evidence.py` reuses the Coding Studio selected-file evidence helper. Its complete implementation ships locally; it does not import Coding Studio. The guide is adapted for this skill's name. Reuse avoids another competing selected-file hashing implementation and does not establish native execution or acceptance.
+`scripts/evidence.py` reuses the Coding Studio selected-file evidence helper. Its complete implementation ships locally; it does not import Coding Studio. The guide is adapted for this skill's name. Reuse avoids another competing selected-file hashing implementation. The existing format name stays for compatibility; local reuse does not establish native execution or acceptance.
 
 `scripts/record_check.py` is new local code for the narrow session/audit consistency failures. Neither script grants authority, certifies source truth or proves native delivery. Ordinary methods work without either script when their exact checks are unnecessary.
 
 ## Graphify and licensing
 
-The donor runbooks name Graphify 0.8.47. Its official [pinned source](https://github.com/Graphify-Labs/graphify/tree/f87011b38e31251a818d28c228979081bad1d33e) supplies the separately installed provider, not a bundled engine. [Provider guidance](graph-provider.md) states dated command evidence and limits; match the actual environment before use. No provider installer, dependency bundle, credential, hidden service or model client is shipped here.
+The donor runbooks name Graphify 0.8.47. Its official [pinned source](https://github.com/Graphify-Labs/graphify/tree/f87011b38e31251a818d28c228979081bad1d33e) supplies the separately installed provider, not a bundled engine. [Provider guidance](graph-provider.md) states dated command evidence and limits; match the actual environment before use. The recipes were checked against the pinned CLI source and were not executed during authoring. No provider installer, dependency bundle, credential, hidden service or model client is shipped here.
 
 Public framework licenses are [Matt's MIT notice](https://github.com/mattpocock/skills/blob/6fd947921b935b7e1e69293a200400f0fdd5c15f/LICENSE), [Pstack's MIT notice](https://github.com/cursor/plugins/blob/9f451cf875ad1239912762f67741e8e5ba6ac0f1/pstack/LICENSE) and [Graphify's MIT notice](https://github.com/Graphify-Labs/graphify/blob/f87011b38e31251a818d28c228979081bad1d33e/LICENSE). Preserve applicable notices if later distributing substantial copied source. This package's methods and examples are newly written; no donor media, private observations or raw session logs are included.

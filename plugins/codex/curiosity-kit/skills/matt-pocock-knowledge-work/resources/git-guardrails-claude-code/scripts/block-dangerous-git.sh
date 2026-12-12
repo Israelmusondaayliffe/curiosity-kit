@@ -12,9 +12,9 @@ command -v grep >/dev/null 2>&1 || block_input 'grep is unavailable'
 INPUT=$(cat) || block_input 'stdin read failed'
 COMMAND=$(printf '%s' "$INPUT" | jq -er '.tool_input.command | if type == "string" then . else error("command must be a string") end' 2>/dev/null) || block_input 'invalid JSON or missing string command'
 
-# Supports literal git, whitespace, common -C/--git-dir/--work-tree prefixes,
+# Supports literal git, whitespace, common -C/-c/--git-dir/--work-tree prefixes,
 # and --no-optional-locks. This deliberately does not interpret shell syntax.
-GLOBAL='(((-C|--git-dir|--work-tree)[[:space:]]+("[^"]*"|'"'"'[^'"'"']*'"'"'|[^[:space:]]+)|--(git-dir|work-tree)=[^[:space:]]+|--no-optional-locks)[[:space:]]+)*'
+GLOBAL='(((-C|-c|--git-dir|--work-tree)[[:space:]]+("[^"]*"|'"'"'[^'"'"']*'"'"'|[^[:space:]]+)|--(git-dir|work-tree)=[^[:space:]]+|--no-optional-locks)[[:space:]]+)*'
 GIT="(^|[[:space:];|&()])git[[:space:]]+${GLOBAL}"
 DANGEROUS_PATTERNS=(
   "${GIT}push([[:space:]]|$)"

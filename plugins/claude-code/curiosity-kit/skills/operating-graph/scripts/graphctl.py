@@ -9,10 +9,9 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-import sys
 
 from graph_engine.runtime import Runtime
-from graph_engine.storage import RuntimeErrorBase, CorruptionError, ConversionNeeded
+from graph_engine.storage import RuntimeErrorBase, ConversionNeeded
 from graph_engine.validation import require_valid_graph, GraphValidationError
 from graph_engine.models import Graph
 from graph_engine.rewrites import RewriteError

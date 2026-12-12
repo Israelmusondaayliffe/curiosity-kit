@@ -48,6 +48,6 @@ With fewer than two usable records say insufficient history and provide the avai
 
 ## Schedule and delivery boundaries
 
-Only a requested recurring/future action uses the host's actual supported scheduling tool under [host-contract](../references/host-contract.md). Verify its registered task identity, timezone, recurrence, source access, scope and authorized destination before saying it will run. If unavailable, leave the topic saved and state scheduling is unconfigured. No hidden daemon, cron installer, startup hook or provider webhook is supplied here.
+Only a requested recurring/future action uses the host's actual supported scheduling tool under [host-contract](../references/host-contract.md). Verify its registered task identity, timezone, recurrence, source access, scope and authorized destination before saying it will run. If unavailable, leave the topic saved and state scheduling is unconfigured. A scheduled run keeps failed or blocked lanes in its saved run record and brief, and the next delivery names them. No hidden daemon, cron installer, startup hook or provider webhook is supplied here.
 
 External delivery needs the applicable recipient/content authorization and verified destination. A “silent” local watch performs no hidden HTTP request. Stored delivery text or an arbitrary webhook URL is not permission. For a requested send that partly succeeds, retain confirmed successes and unresolved failures; do not resend the batch to manufacture an all-success outcome.

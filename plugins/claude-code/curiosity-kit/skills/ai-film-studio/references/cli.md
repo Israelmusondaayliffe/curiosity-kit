@@ -12,11 +12,11 @@ python3 scripts/film.py check --project /path/to/project.json --out /path/to/pro
 python3 scripts/film.py status --project /path/to/project.json --out /path/to/project-output
 ```
 
-For generic and dated Seedance 2.5 formatting together:
+For generic plus a dated target profile, pass the profile's `id` from `assets/targets.json`:
 
 ```sh
-python3 scripts/film.py compile --project /path/to/project.json --out /path/to/project-output --targets assets/targets.json --target generic --target seedance-2.5
-python3 scripts/film.py check --project /path/to/project.json --out /path/to/project-output --targets assets/targets.json --target generic --target seedance-2.5
+python3 scripts/film.py compile --project /path/to/project.json --out /path/to/project-output --targets assets/targets.json --target generic --target <profile id from assets/targets.json>
+python3 scripts/film.py check --project /path/to/project.json --out /path/to/project-output --targets assets/targets.json --target generic --target <profile id from assets/targets.json>
 ```
 
 Use the same target selection for compile, check and status. Profiles are dated format data, not verified current capabilities. The implemented dated reference binding is image-only: attach images in the listed order if later authorized and supported on the actual surface. Mixed image/video/audio references need a separately reviewed prompt; this compiler does not pretend to support them. `generic` works without a target file.
@@ -52,7 +52,7 @@ Scene prose is the dramatic source. Shot dialogue must already be reconciled wit
 
 Source validation additionally rejects stale asset versions, undeclared state switches, duplicate identities/tags, wrong roles, missing first-frame occupants, unknown landmarks, invalid time ranges, overt negative-action phrasing, quoted dialogue in action, and obvious compound light declarations. Location references always include the explicit composition, camera angle and colour inheritance ban. Geography and style are shared exact constants.
 
-These checks establish deterministic fidelity, **not creative or pixel quality**. They cannot establish that a prose descriptor contradicts another, detect every second light described indirectly, judge motion feasibility from duration alone, identify emotion-only acting, prove a scene's dramatic effectiveness, inspect media, or prove current target-service support. Review those separately. The roughly one-second opening wide, available shot budget, behavior transfer, physically feasible action speed, age handling, project-specific ban-word substitutions and no lens look unless requested remain author/reviewer checks. Do not claim a native host or media-generation pass from these CLI tests.
+These checks establish deterministic fidelity, **not creative or pixel quality**. They cannot establish that a prose descriptor contradicts another, detect every second light described indirectly, judge motion feasibility from duration alone, identify emotion-only acting, prove a scene's dramatic effectiveness, inspect media, or prove current target-service support. Review those separately. The roughly one-second opening wide, available shot budget, behavior transfer, physically feasible action speed, age and safety wording against the selected target’s actual policy, and no lens look unless requested remain author/reviewer checks. The compiler supplies no target-policy field or safety approval; a successful check establishes format fidelity, not policy compliance. Do not claim a native host or media-generation pass from these CLI tests.
 
 ## Revision, repair and resume
 
@@ -64,12 +64,15 @@ Removed/renamed scenes, shots or targets appear as `obsolete`; the compiler keep
 
 Exit 0: compilation completed, or check/status is current. Exit 1: actual outputs need attention. Exit 2: invalid input, unsafe/colliding output, or other blocked operation. Read the JSON report's per-file reason: `missing`, `stale-source`, `modified-output`, `unowned-conflict`, or `current`.
 
-## Public CLI regression tests
+## Checking a change to the compiler
 
-From the library root:
+This repository does not ship a regression suite for the film compiler. To check a change, run the shipped CLI from the skill directory against a copy of the original example in a temporary folder:
 
 ```sh
-python3 evals/ai-film-studio/test_cli.py
+cp assets/project.example.json /path/to/temp/project.json
+python3 scripts/film.py compile --project /path/to/temp/project.json --out /path/to/temp/output
+python3 scripts/film.py check --project /path/to/temp/project.json --out /path/to/temp/output
+python3 scripts/film.py compile --project /path/to/temp/project.json --out /path/to/temp/output
 ```
 
-The tests run the public commands in temporary directories with original sample data, inspect actual scene/shotlist/prompt text, plant prompt and source defects, prove selective source revision, check data-driven target bindings, preserve unrelated files, and verify repeated compilation performs no writes. They run no model, network, host-installation or paid-provider operations.
+Scope: exit 0 from the first compile and from check shows that the example still compiles and its emitted files pass the deterministic checks above; the repeat compile should report an empty `written` list. This does not plant defects, exercise revision, repair or collision handling, or test other targets, so review those changes by hand. It runs no model, network, host-installation or paid-provider operation.

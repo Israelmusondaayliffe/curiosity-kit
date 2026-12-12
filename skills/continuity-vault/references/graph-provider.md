@@ -6,7 +6,7 @@ This guide retains Graphify's scalable functions through its public command inte
 
 The donor declares Graphify `0.8.47`, distribution `graphifyy`, command `graphify`, at commit `f87011b38e31251a818d28c228979081bad1d33e` in [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify/tree/f87011b38e31251a818d28c228979081bad1d33e). [Package metadata](https://github.com/Graphify-Labs/graphify/blob/f87011b38e31251a818d28c228979081bad1d33e/pyproject.toml) declares Python 3.10 or later and optional backend, media, visualization, watch, MCP and database dependencies.
 
-The recipes below were checked by reading that pinned CLI implementation and relevant supporting functions on 2026-10-07. No provider installation, command, model call or integration was executed during candidate authoring. The user's installed version is unknown. These are source-checked candidate recipes, not native-host acceptance or observed provider passes. Inspect the actual installed implementation and qualify the selected operation before relying on its behavior.
+The recipes below were checked against that pinned source, not run. The user's installed version is unknown. Inspect the actual installed implementation and qualify the selected operation before relying on its behavior.
 
 Important implementation differences from broad README claims:
 
@@ -292,7 +292,7 @@ Qualify only selected operations, using a tiny disposable corpus and genuinely o
 
 The minimum provider campaign covers build, query/path/explain, selected export, source-ID collision, all-cache-hit, code-only update, changed-to-empty, deletion-only, partial extraction, output-root behavior and failed publication when those routes are used. Directional/multiedge queries and merge must test their actual requirements. Media, wiki, watch, hooks, MCP and database push need their own prerequisites and checks when selected. A fixture hand-authored to match an answer is not a provider build test.
 
-Report each capability as source-checked only, available but unqualified, passed within a named observed case, failed, or blocked. A missing provider never becomes a full provider pass. A successful manual map never becomes a scalable build pass. Native Codex/Claude loading and installed-provider qualification remain separate from this candidate's local method review.
+Report each capability as source-checked only, available but unqualified, passed within a named observed case, failed, or blocked. A missing provider never becomes a full provider pass. A successful manual map never becomes a scalable build pass.
 
 ## Pinned implementation references
 

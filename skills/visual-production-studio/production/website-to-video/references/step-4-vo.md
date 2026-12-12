@@ -67,7 +67,7 @@ After the provider is selected, audition at least 2 voices with the first senten
 **ElevenLabs:**
 
 - If the ElevenLabs MCP is available: use `mcp__elevenlabs__search_voices` to browse, `mcp__elevenlabs__text_to_speech` to generate.
-- If no MCP: call the REST API directly:
+- If no MCP: when the provider route is authorized, verify its current endpoint, models and voices. Use the selected MODEL_ID and VOICE_ID in this example:
 
   ```bash
   # List voices
@@ -78,7 +78,7 @@ After the provider is selected, audition at least 2 voices with the first senten
   curl -s -X POST "https://api.elevenlabs.io/v1/text-to-speech/VOICE_ID" \
     -H "xi-api-key: $ELEVENLABS_API_KEY" \
     -H "Content-Type: application/json" \
-    -d '{"text":"First sentence of your script","model_id":"eleven_multilingual_v2"}' \
+    -d '{"text":"First sentence of your script","model_id":"MODEL_ID"}' \
     --output narration.mp3
   ```
 
@@ -87,7 +87,7 @@ After the provider is selected, audition at least 2 voices with the first senten
 **HeyGen TTS:**
 
 - If the HeyGen MCP is available: use the TTS tool directly.
-- If no MCP: use the v3 API (current; v1/v2 deprecated, supported until Oct 2026). **Auth depends on credential type:** the `x-api-key` header below works only with an **account API key** (`HEYGEN_API_KEY`). If you authenticated via **OAuth** (e.g. claude.ai / the HeyGen MCP login), `x-api-key` will 401. Send `Authorization: Bearer $HEYGEN_OAUTH_TOKEN` instead, or just use the MCP TTS tool above.
+- If no MCP: verify the current provider API version and selected voice/model before use. The examples below illustrate historical v3 request shapes. **Auth depends on credential type:** the `x-api-key` header below works only with an **account API key** (`HEYGEN_API_KEY`). If you authenticated via **OAuth** (e.g. claude.ai / the HeyGen MCP login), `x-api-key` will 401. Send `Authorization: Bearer $HEYGEN_OAUTH_TOKEN` instead, or just use the MCP TTS tool above.
 
   ```bash
   # List voices. Response shape: { "data": [...], "has_more": bool }
@@ -121,7 +121,7 @@ After the provider is selected, audition at least 2 voices with the first senten
 hyperframes tts SCRIPT.md --voice af_nova --output narration.wav
 ```
 
-No API key, no MCP needed. Runs locally. Use `--list` to see all 54 available voices.
+No API key, no MCP needed. Runs locally. Use `--list` to see what the installed version actually offers.
 
 Pick the voice that sounds most natural and conversational. Listen for pacing. Does it breathe between sentences? Does it sound like a person or a robot?
 
@@ -180,7 +180,7 @@ Go through STORYBOARD.md beat by beat. For each beat:
 3. Set `beat.start = firstWord.start`, `beat.end = lastWord.end`
 4. Add 0.3-0.5s padding at the end for visual breathing room
 
-Update STORYBOARD.md with real durations. Replace estimated times (e.g., "0:00-0:05") with actual timestamps as precise as possible (e.g., "0.00-3.21s").
+Update STORYBOARD.md and `video-manifest.json` with real durations. Replace estimated times (e.g., "0:00-0:05") with actual timestamps as precise as possible (e.g., "0.00-3.21s") so prose and manifest stay synchronized.
 
 Beat boundaries land on word onsets, hard cuts to the VO.
 
@@ -196,7 +196,7 @@ delta = |real_total - planned_total|
 
 **If delta > 15% of planned total, do not proceed to Step 5 without resolving it.** Common causes and fixes:
 
-- **Audio shorter than planned (most common with Kokoro):** Kokoro generates compressed speech with minimal pauses. Proportionally scale all non-CTA beat durations down to match the real audio. Example: planned 30s, audio 19s. Multiply each beat duration by 19/30 (excluding the CTA hold). Update STORYBOARD.md.
+- **Audio shorter than planned (most common with Kokoro):** Kokoro generates compressed speech with minimal pauses. Proportionally scale all non-CTA beat durations down to match the real audio. Example: planned 30s, audio 19s. Multiply each beat duration by 19/30 (excluding the CTA hold). Update STORYBOARD.md and `video-manifest.json`.
 - **Audio much longer than planned (>30% over):** The script was too long for the intended duration. Trim the script (remove one beat's VO), regenerate audio, re-transcribe.
 - **CTA beat timing:** The CTA beat should hold for 2-3 seconds after the last spoken word, not extend to fill empty time. `cta_start = last_word.end + 0.3s`, `cta_duration = 2.5s`. Hard cap. Dead silence after the CTA hold loses the viewer.
 
@@ -215,4 +215,4 @@ If yes, captions are built as a separate composition (`compositions/captions.htm
 
 ## Save timing data for Step 5
 
-Record the final beat timings (start, duration) so Step 5 (Build) can use them when building `index.html`. The storyboard now has real timestamps. These become `data-start` and `data-duration` values on each scene slot when the root composition is assembled in Step 5.
+Record the final beat timings (start, duration) in both `STORYBOARD.md` and `video-manifest.json` so Step 5 (Build) can use them when building `index.html`. The storyboard and manifest now have real timestamps. These become `data-start` and `data-duration` values on each scene slot when the root composition is assembled in Step 5.

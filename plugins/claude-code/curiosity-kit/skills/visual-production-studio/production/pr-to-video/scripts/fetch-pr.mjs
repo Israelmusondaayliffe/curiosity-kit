@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Step 1 — PR fetch (deterministic; runs gh; large-PR-safe; NO scratch dir).
+// PR grounding — PR fetch (deterministic; runs gh; large-PR-safe; NO scratch dir).
 //
 // Replaces a bare `gh pr view … > capture/pr.json` in the orchestrator. It folds
 // the PR into the two artifacts ingest.mjs consumes:

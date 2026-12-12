@@ -1,7 +1,7 @@
 # Brand DNA Extraction Framework
 
 
-Use this reference during Phase 1 to analyze any brand's visual DNA. Extract these attributes to inform prompt generation.
+Use this reference when analyzing a brand's visual DNA for the [brand interpretation method](../../../methods/image-brand-interpretation.md). Extract these attributes to inform prompt generation.
 
 ## Extraction Framework
 
@@ -252,7 +252,7 @@ For any brand, identify:
 - Logo: "BALENCIAGA" in clean stretched sans-serif, BB interlocking
 - Typography: Wide-tracked, clean sans-serif (almost brutalist)
 - Philosophy: Fashion as cultural commentary. Irony. Subversion of luxury codes.
-- Heritage: 1917 Spain (Cristobal), contemporary reinvention under Demna since 2015
+- Heritage: 1917 Spain (Cristobal), contemporary reinvention under Demna from 2015 (source note, undated; check current creative leadership before relying on it)
 - Audience: Fashion avant-garde, cultural commentators, hype culture
 - Positioning: Ultra-luxury
 - Associations: Triple S sneakers, oversized everything, fashion trolling, Demna, Paris couture
@@ -309,7 +309,7 @@ Heavy cotton (fleece, jersey), industrial zip ties, PVC, raw denim, rubber, scre
 
 ## Color Psychology for Brand Contexts
 
-When the engine assigns use cases, consider how brand colors interact with the output:
+When choosing use cases, consider how brand colors interact with the output:
 
 - **Red brands** (Ferrari, Supreme, Monster): high energy, urgency. Work well with dark/black backgrounds for contrast.
 - **Blue brands** (IKEA, Red Bull, Tiffany): trust, calm, premium. Work well with white or warm contrast.

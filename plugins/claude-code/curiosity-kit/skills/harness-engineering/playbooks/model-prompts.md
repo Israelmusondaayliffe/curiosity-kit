@@ -1,6 +1,6 @@
 # Model prompts
 
-Create, migrate or test prompts a harness uses, adapted to the selected model without freezing the harness to one generation. Anthropic models serve Claude Code and Cowork harnesses; OpenAI models serve Codex harnesses.
+Create, migrate or test prompts a harness uses, adapted to the selected model without freezing the harness to one generation.
 
 Honor requests for a short test plan without running tests when only a plan is requested, while preserving authority boundaries and substantive verification requirements.
 
@@ -12,7 +12,7 @@ Honor requests for a short test plan without running tests when only a plan is r
 4. State the outcome, needed context, constraints, authority, output contract and completion evidence once each.
 5. Separate stable user policy from temporary model compensation. Remove duplicate reminders and obsolete workarounds. For instruction files and skills, apply [context doctrine](../references/context-doctrine.md) and never carry a request to expose reasoning into any surface.
 6. Write test cases for success, ambiguity, approval, tool routing, formatting and stopping.
-7. Run each case more than once at fixed model, effort, tools and scorer.
+7. Run each case at fixed model, effort, tools and scorer. Repeat a case when variance could change the decision; record the count.
 8. Subtract one coherent group at a time. Restore any change that causes a critical failure, lowers a category, or lowers the overall pass rate.
 9. Mark model-specific blocks as provisional with the date and source they came from.
 

@@ -1,6 +1,6 @@
 # Optional identity-board rendering recipe
 
-Use this retained brandkit recipe when the requested image is an identity overview or board. Its dark/light canvas, sparse treatment, palette and panel types are selectable recipe choices. Adapt them to the supplied brief and requested aesthetic; other densities, styles and layouts remain valid. Image Prompting Studio owns this copy and needs no Brand Studio files or strategy approval to use it. Deliver the requested prompt; generation and preferred-recipe selection follow the shared prompt contract.
+Use this retained brandkit recipe when the requested image is an identity overview or board. Its dark/light canvas, sparse treatment, palette and panel types are selectable recipe choices. Adapt them to the supplied brief and requested aesthetic; other densities, styles and layouts remain valid. This skill owns this copy and needs no Brand Studio files or strategy approval to use it. Deliver the requested prompt; generation and preferred-recipe selection follow the shared prompt contract.
 
 # PROMPT TEMPLATE
 

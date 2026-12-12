@@ -84,4 +84,4 @@ The supplied prior is schema/state-checked, but its own predecessor is not read 
 
 ## Development verification
 
-From the repository root: `python3 -m unittest discover -s evals/outcome-engine -p 'test_check_outcome.py' -v`. Tests use only isolated temporary records and the public validators/real CLI. They do not contact services or change user records. This cloud result does not qualify native host installation or discovery.
+Contributor check, run from the repository root; the tests are not shipped in this package and this is not a runtime step: `python3 -m unittest discover -s evals/outcome-engine -p 'test_check_outcome.py' -v`. Tests use only isolated temporary records and the public validators/real CLI. They do not contact services or change user records. This cloud result does not qualify native host installation or discovery.

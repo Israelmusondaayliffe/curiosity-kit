@@ -15,7 +15,6 @@ import stat
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
 
 PARSER_VERSION = "observatory-2.0.0"
 SCHEMA_VERSION = "2.0"

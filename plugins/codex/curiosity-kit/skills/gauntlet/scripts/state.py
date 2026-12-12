@@ -159,10 +159,17 @@ def atomic(path, value):
 
 
 PEER_TERMINAL = {'accepted-and-synthesized', 'blocked', 'failed', 'cancelled', 'budget-exhausted'}
+# The bounded-delegation advisor was formerly named the Fable Advisor; the old field stays an accepted alias.
+PEER_NAMED_FIELDS = ('delegation_requested', 'fable_requested')
+
+
+def peer_named(data):
+    """True when the caller recorded that the bounded-delegation advisor was also named for this job."""
+    return any(data.get(key) for key in PEER_NAMED_FIELDS)
 
 
 def peer_terminal_state(manifest):
-    """Recorded terminal state of a Fable Advisor run, else None (active or unknown).
+    """Recorded terminal state of a bounded-delegation advisor run (legacy Fable Advisor layout), else None (active or unknown).
     The run manifest has no run-status field. The peer parent closes the run with a final record in the sibling
     run-log.jsonl; observed shapes are {event: run_closed, terminal_state} and {event: terminal, state}. Only the last
     record counts, so later activity reopens the run."""
@@ -181,8 +188,8 @@ def peer_terminal_state(manifest):
 def precheck(data):
     """Optional caller-selected peer probe; never searches private sibling paths."""
     require(data.get('explicit_invocation') is True, 'Explicit Gauntlet invocation required')
-    require(not data.get('fable_requested'), 'Gauntlet and Fable Advisor both named: choose one before state creation')
-    require(data.get('peer_active', False) is False, 'Active Fable Advisor run: choose or end it first')
+    require(not peer_named(data), 'Gauntlet and the bounded-delegation advisor both named: choose one before state creation')
+    require(data.get('peer_active', False) is False, 'Active bounded-delegation advisor run: choose or end it first')
     probe = data.get('peer_probe')
     probes = [Path(probe)] if probe else []
     if data.get('project_root'):
@@ -192,7 +199,7 @@ def precheck(data):
         if not manifest.exists():
             continue
         require(peer_terminal_state(manifest) is not None,
-                'Active or unknown Fable Advisor run at ' + str(manifest) + ': choose or end it first')
+                'Active or unknown bounded-delegation advisor run at ' + str(manifest) + ': choose or end it first')
     caps = data.get('capabilities')
     require(isinstance(caps, dict) and caps, 'Provide observed host capabilities')
     for key in ('fresh_context', 'artifact_inspection'):
@@ -372,7 +379,7 @@ def launch(run_dir, data):
         if data.get('capabilities') != s['contract']['capabilities']:
             s['status'], s['stop_reason'] = 'blocked', 'capability drift; re-plan before dispatch'
             return {'may_launch': False, 'reason': s['stop_reason']}, True
-        require(not data.get('peer_active') and not data.get('fable_requested'), 'Peer conflict before dispatch')
+        require(not data.get('peer_active') and not peer_named(data), 'Peer conflict before dispatch')
         role = data.get('role')
         require(role in ('builder', 'smoother', 'critic', 'reader', 'quality', 'integrity'), 'Invalid helper role')
         require(not (s['contract']['mode'] == 'verification-only' and role in ('builder', 'smoother', 'critic')),

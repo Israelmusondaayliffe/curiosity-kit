@@ -13,7 +13,7 @@ python3 scripts/evidence.py snapshot --root ROOT --file REL [--file REL ...] --o
 python3 scripts/evidence.py check SNAPSHOT [--root ROOT] [--context JSONFILE]
 ```
 
-Paths passed to `--file` are literal, slash-separated paths relative to the selected root. Select each file explicitly. The helper never expands globs. Literal bracket or wildcard characters are accepted where the filesystem allows them, including Next.js paths such as `pages/[id].tsx`. Quote these paths and paths containing spaces so your shell does not expand them. Absolute paths, backslashes, empty components, `.` and `..` components, control characters and duplicate paths are rejected. Directories are not expanded.
+Paths passed to `--file` are literal, slash-separated paths relative to the selected root. Select each file explicitly. The helper never expands globs. Literal bracket or wildcard characters are accepted where the filesystem allows them, including Next.js paths such as `pages/[id].tsx`. Quote these paths and paths containing spaces so your shell does not expand them. Absolute paths, backslashes, colons, empty components, `.` and `..` components, control characters and duplicate paths are rejected. Directories are not expanded.
 
 `--out`, `--context` and `SNAPSHOT` resolve from the command's current working directory. The output's parent must already exist. Existing outputs are never overwritten, including symlinks and hard links. Single-value options may appear only once.
 

@@ -3,7 +3,7 @@
   "provider": "Midjourney",
   "checked_on": "2026-08-16",
   "freshness_days": 45,
-  "verification_policy": "Preserved source profile, checked 2026-08-16. Use the selected references/models/midjourney.md profile and the selected live model for current work. This snapshot does not override observed Draft support or authorize a mode change.",
+  "verification_policy": "Preserved source profile, checked 2026-08-16. Use the selected references/models/midjourney.md profile and the selected live model for current work. This snapshot does not override observed Draft support or authorize a mode change. Known discrepancy: parameters.draft is false here (Version table), while the dedicated Draft guide and the batching workflow use --draft; the model profile records the conflict.",
   "default_model": {
     "name": "V8.2",
     "version_value": "8.2",

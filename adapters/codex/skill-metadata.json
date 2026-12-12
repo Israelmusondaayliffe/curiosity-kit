@@ -98,13 +98,13 @@
   "model-prompt-lab": {
     "display_name": "Model Prompt Lab",
     "short_description": "Build prompts and compare models with traceable evidence.",
-    "default_prompt": "Use Model Prompt Lab for the requested prompt or evaluation task, preserving the selected model and separating prepared work from measured results.",
+    "default_prompt": "Use $model-prompt-lab for the requested prompt or evaluation task, preserving the selected model and separating prepared work from measured results.",
     "allow_implicit_invocation": true
   },
   "guide-production-studio": {
     "display_name": "Guide Production Studio",
     "short_description": "Write complete, source-grounded practical and workshop guides.",
-    "default_prompt": "Create or revise a complete practical guide with usable examples, clear adult explanations and honest evidence checks.",
+    "default_prompt": "Use $guide-production-studio to create or revise a complete practical guide with usable examples, clear adult explanations and honest evidence checks.",
     "allow_implicit_invocation": true
   },
   "operating-graph": {
@@ -152,7 +152,7 @@
   "chief-of-staff": {
     "display_name": "Chief of Staff",
     "short_description": "Coordinate the right skills and keep useful work moving.",
-    "default_prompt": "Use Chief of Staff to understand this request, choose the smallest useful workflow, and carry it through with clear evidence.",
+    "default_prompt": "Use $chief-of-staff to understand this request, choose the smallest useful workflow, and carry it through with clear evidence.",
     "allow_implicit_invocation": true
   }
 }

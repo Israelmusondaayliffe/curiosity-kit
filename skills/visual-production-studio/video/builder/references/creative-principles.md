@@ -19,10 +19,9 @@ In the effects density map, check whether repeated density serves the intended r
 
 An effects-led concept can benefit from a "hero" effect. Something visually distinctive that makes it memorable. This is the shot someone screenshots, the frame that sells the concept.
 
-Call it out explicitly in the timeline: "This is the SIGNATURE VISUAL EFFECT." For videos over 15 seconds, aim for 2-3 signature moments distributed across acts.
+Label it in the timeline when it matters, so the generator and the reviewer can find it. Longer videos can carry two or three signature moments spread across acts.
 
-A signature effect is NOT just a fancy technique.
-It is the technique that serves the concept.
+A signature effect is the technique that serves the concept, not merely a fancy one.
 A stroboscopic clone for an athletic brand (showing speed/effort), a vertical mirror for a fashion brand (symmetry/geometry), a reverse-speed pour for a beverage ad (control/precision).
 The signature must connect to the story.
 
@@ -30,7 +29,7 @@ The signature must connect to the story.
 
 Do not treat transitions as throwaway connectors. A whip pan, a bloom flash, a motion blur smear. These are creative moments, not just cuts.
 
-Every transition in the timeline gets its own description: what it looks like, how it connects the outgoing shot to the incoming shot, what energy it carries. A clean cut is valid. Describe its visual/spatial relationship when that affects the result.
+Describe a transition when it affects the result: what it looks like, how it connects the outgoing shot to the incoming shot, what energy it carries. A clean cut is valid.
 
 ### 4. Specificity over vagueness
 
@@ -40,7 +39,7 @@ Every transition in the timeline gets its own description: what it looks like, h
 
 Specificity gives the AI generator clear instructions.
 Vague descriptions create vague outputs.
-When describing an effect, always include: what happens visually, the direction, the approximate magnitude (degrees, percentages, counts), and the duration or timing.
+When describing an effect, give what happens visually, the direction, the approximate magnitude (degrees, percentages, counts), and the duration or timing, so the generator has something concrete to execute.
 
 ### 5. Energy must resolve
 
@@ -67,7 +66,6 @@ Adjust shot count, effects density, and arc structure to match the target durati
 - Room for contrast and build
 - 1-2 signature effects
 - Full three-act arc
-- Default to this range if user does not specify duration
 
 **20-30 seconds (extended)**
 - 12-20 shots
@@ -100,13 +98,13 @@ Energy stays flat throughout. No build, no peak, no resolution. Even a 5-second 
 A signature effect that has no connection to the concept. A stroboscopic clone in a calming meditation video. A glitch effect in a luxury fragrance ad. The signature must serve the story.
 
 **Transition Amnesia**
-Shots described in isolation with no mention of how one connects to the next. Every shot must describe its exit strategy and how it hands off to the next shot.
+Shots described in isolation with no mention of how one connects to the next. Describe how each shot hands off to the next when continuity matters.
 
 **The Speed Ramp Crutch**
 Relying on speed ramping as the only kinetic tool. Speed ramps are powerful but they become invisible when overused. Mix in other motion techniques: zoom pumps, frame rotation, camera shake, whip pans.
 
 **Resolution Neglect**
-The video ends abruptly or the final shot has the same intensity as the middle. The ending must feel deliberate. If the last shot has more than one effect stacked, something is wrong.
+The video ends abruptly or the final shot has the same intensity as the middle. Make the ending deliberate; stacked effects on the last shot usually work against resolution.
 
 **Description Soup**
 Writing poetic or marketing-style descriptions instead of technical shot notes. "A breathtaking moment of pure human triumph" tells the generator nothing. "Wide shot, subject crosses finish line, decelerating from full speed to 25% slow-motion, arms rising" tells it everything.

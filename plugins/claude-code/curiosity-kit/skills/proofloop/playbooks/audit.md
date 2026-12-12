@@ -28,11 +28,11 @@ Use the frozen quality rules before time/cost. Separate:
 
 Keep selected, comparable and determinate denominators explicit. Do not drop missing records or turn unknown into neutral. Report observed latency, attempts, tokens or monetary cost only with units and coverage. Missing counters remain unknown; a shared account-meter movement is not isolated run cost. Sum only compatible measurements and state exclusions.
 
-For small samples, report exact counts and case-level reasons. The original source's fewer-than20-pairs rule marks exploratory evidence; reaching20 is not a causal or statistical guarantee. Do not launch more runs to meet it. Even a matched observed gain can be limited by selection, noise and shared dependencies. Explain that rather than claiming general superiority.
+For small samples, report exact counts and case-level reasons. The original source's fewer-than-20-pairs rule marks exploratory evidence; reaching 20 is not a causal or statistical guarantee. Do not launch more runs to meet it. Even a matched observed gain can be limited by selection, noise and shared dependencies. Explain that rather than claiming general superiority.
 
 ### Literal audit example
 
-Five supplied pairs have error counts without/with retrieval of `(1,0)`, `(0,0)`, `(0,1)`, `(unknown,0)` under comparable conditions, plus `(2,0)` under a different contract. The classification is one helpful, one neutral, one harmful, one indeterminate and one incomparable. Selected5, comparable4, determinate3. These labels describe this supplied fictional fixture, not measured model performance. If timestamps/costs are missing, do not report a speedup or savings.
+Five supplied pairs have error counts without/with retrieval of `(1,0)`, `(0,0)`, `(0,1)`, `(unknown,0)` under comparable conditions, plus `(2,0)` under a different contract. The classification is one helpful, one neutral, one harmful, one indeterminate and one incomparable. Selected 5, comparable 4, determinate 3. These labels describe this supplied fictional fixture, not measured model performance. If timestamps/costs are missing, do not report a speedup or savings.
 
 ## Audit record and security health
 

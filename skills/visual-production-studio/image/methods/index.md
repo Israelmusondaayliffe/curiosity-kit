@@ -42,4 +42,4 @@ Choose by the requested deliverable. An explicit operation invocation keeps its 
 
 ## Optional formats and libraries
 
-[Format choice](../references/shared/format-ladder.md) connects natural language, descriptive JSON and system-style operating prompts when choosing a form is part of the task. It also links full skeletons, general forms, PSGV and shared-set templates. [Community examples](../references/shared/community-examples.md) and the [verbatim prompt library](../references/shared/verbatim-prompt-library.md) are optional inspiration with source-recorded attribution. Recipe counts, model labels and aesthetic choices are local examples, not studio-wide defaults.
+[Format choice](../references/shared/format-ladder.md) connects natural language, descriptive JSON and system-style operating prompts when choosing a form is part of the task. It also links full skeletons, general forms, PSGV and shared-set templates. [Community examples](../references/shared/community-examples.md) are optional inspiration with source-recorded attribution. Recipe counts, model labels and aesthetic choices are local examples, not studio-wide defaults.

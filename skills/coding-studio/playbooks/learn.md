@@ -18,15 +18,16 @@ First ask whether the reasoning would plausibly be lost without a note. Would th
 
 Capture a verified resolution, or explicitly label an unresolved hypothesis as research. Never turn a plausible explanation into a solved-problem record.
 
+This section completes a project-local lesson on its own. The coding-specific part is the evidence: defining code paths, the decisive observation and the regression that prevents recurrence. If the continuity-vault skill is installed and the user wants the lesson promoted into their cross-session store, give it the assembled lesson and evidence; its own scope and approval rules then apply.
+
 ### Assemble from evidence
 
 1. Gather the original symptom or question, affected conditions, competing explanations, decisive observation, accepted solution and verification. Use the defining code for behavior claims and actual remote evidence for claims that something merged or shipped.
 2. Search for overlap before choosing a new path. Compare problem, cause, solution, referenced implementation and prevention. Strong overlap usually warrants a scoped update to the existing lesson. A related but distinct cause can warrant a separate lesson with a cross-reference. Shared files alone do not make two lessons duplicates.
 3. Use the corpus's existing vocabulary and organization. Reserve a new path without overwriting another artifact. For a bug lesson, include symptom, trigger, cause, fix, evidence and recurrence prevention. For a design or operational lesson, include question, constraints, alternatives, decision, supporting evidence, limits and when to revisit it.
 4. Write the complete reasoning needed for reuse. Keep one owner for the final document; independent readers can return evidence without racing to rewrite it. If artifact writing fails, return the complete requested content and the exact write failure rather than replacing it with a short success summary.
-5. Check citations, links, dates, source identities and enumerable claims. Historical paths may intentionally no longer exist; label them as historical. A missing current path may instead be a bad citation. Adjudicate each finding.
-6. Check whether each substantive claim follows from its source. A separate fresh reader is useful for a broad or high-risk lesson when the host supports one. Otherwise perform the claim check directly and disclose that it was not independent. Fix contradictions, label unverifiable claims and retain uncertainty.
-7. Read back the saved artifact and report the actual path, lesson and remaining verification limits. Do not claim a merge, deployment or permanent prevention that was not observed.
+5. Check the lesson once: citations, links, dates, source identities and enumerable claims resolve, and each substantive claim follows from its source. Historical paths may intentionally no longer exist; label them as historical. A missing current path may instead be a bad citation. A separate fresh reader is useful for a broad or high-risk lesson when the host supports one; otherwise disclose that the check was not independent. Fix contradictions, label unverifiable claims and retain uncertainty.
+6. Confirm the write succeeded, then report the actual path, lesson and remaining verification limits. Do not claim a merge, deployment or permanent prevention that was not observed.
 
 A lightweight capture may omit wide history research and independent semantic review. Say what was omitted. It still checks collisions, cited sources and relevant overlap. A regex check or valid frontmatter cannot establish truth.
 
@@ -108,7 +109,7 @@ Use the specified task record, allowed session export or observed work. Restrict
 
 ## Retune an instruction corpus through controlled experiments
 
-Use only for an explicitly requested corpus or workflow retuning task. This route needs a repeatable task, selected corpus, actual execution capability, honored build selector and bounded experiment authority. Without them, return an audit or experiment plan, not an efficacy claim. [Optimize](optimize.md) supplies the measurement and budget discipline.
+Use only for an explicitly requested corpus or workflow retuning task. This route needs a repeatable task, selected corpus, actual execution capability, honored build selector and bounded experiment authority. Without them, return an audit or experiment plan, not an efficacy claim. [Optimize](optimize.md) supplies the measurement and budget discipline. This method is complete on its own. If the harness-engineering skill is installed, its evaluation, scan and guarded apply/rollback tools can run the same protocol; the authority limits here still apply.
 
 ### Establish what the instrument can observe
 

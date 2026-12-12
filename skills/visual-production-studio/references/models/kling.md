@@ -41,7 +41,7 @@ September comparison increases video-reference allowance; do not combine old/new
 Surface: Kling app early-access announcement
 
 ### Status
-September 28 staged early access; full model planned October 2026, general availability unconfirmed
+As of 9 October 2026: September 28 staged early access; full model planned for October 2026; general availability unconfirmed. Recheck before use.
 
 ### Source preservation
 Current catalog expansion, separate from requested 3.0
@@ -62,7 +62,7 @@ Use a short concept or explicit camera/action/dialogue/timing instructions. Give
 - Negative: Unverified
 
 ### Cautions
-Do not advertise HDR or full rollout as available merely because October has begun. No verified exact native API alias.
+Do not advertise HDR or full rollout as available without a current source; the 9 October 2026 check found the rollout only planned. No verified exact native API alias.
 
 ### Primary evidence
 - [Kling 4.0 versus 3.0](https://kling.ai/blog/kling-4-vs-3). primary comparison body opened Publication/update: 2026-09-30. Access: 2026-10-09.

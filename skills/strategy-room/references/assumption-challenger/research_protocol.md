@@ -1,6 +1,6 @@
 # Assumption Challenger: research protocol
 
-Load for dossier preparation; consult during verification when evidence quality/currentness is disputed. Use [shared evidence and choice definitions](../evidence-and-choice.md), [researcher responsibilities](phase-contracts.md#phase-1-researcher--research-dossier) and the [dossier template](../../assets/assumption-challenger/research_dossier_template.md). Evidence requirements follow the claim, stakes and decision horizon, not a source quota.
+Load for dossier preparation; consult during verification when evidence quality/currentness is disputed. Use [shared evidence and choice definitions](../evidence-and-choice.md) and the [dossier template](../../assets/assumption-challenger/research_dossier_template.md). Evidence requirements follow the claim, stakes and decision horizon, not a source quota.
 
 ## 1. Frame the evidence question
 

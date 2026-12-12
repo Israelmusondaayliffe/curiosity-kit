@@ -1,13 +1,13 @@
 # Brand Design Catalog
 
 
-35+ brand design use cases with prompt templates. Primary source: Amir Music's Nano Banana prompt catalog (Feb 2026). Templates marked [VERBATIM] are extracted directly from source. Templates marked [RECONSTRUCTED] are inferred from visual output descriptions and shared patterns.
+35+ brand design use cases with prompt templates. Use-case ideas credit Amir Mušić's Nano Banana design prompt catalog (Feb 2026); the source prompt wording is not redistributed here. Templates marked [ORIGINAL] are written for this kit to cover the same use case. Templates marked [RECONSTRUCTED] are inferred from visual output descriptions and shared patterns.
 
 ---
 
 ## Category 1: Branded Products
 
-### UC 1.1: Creative Product Concepts [VERBATIM]
+### UC 1.1: Creative Product Concepts [ORIGINAL]
 
 **What it does**: AI invents a novel utility product using a brand's design DNA, materials, and philosophy. The brand doesn't actually make this product.
 
@@ -15,25 +15,11 @@
 
 **Template**:
 ```
-[BRAND NAME]:
-A high-end, glossy concept art magazine editorial photograph of a unique, unexpected functional object conceptualized and designed by the brand.
-
-1. The Concept & Object (AI Invention):
-Based on the design philosophy, heritage, and material vocabulary of the specified brand, the AI must invent a novel utility product (NOT standard clothing, shoes, or bags). Examples could be home goods, tech accessories, tools, or sporting equipment, reinterpretated through the brand's lens. The object should feel sculptural yet functional.
-
-2. Materials & Details (Hyper-Premium):
-The object is constructed from ultra-premium, highly tactile materials characteristic of the brand (e.g., patinated exotic leathers, brushed aerospace-grade titanium, sculpted matte ceramics, molded carbon fiber, or technical high-fashion textiles). Every detail is hyper-realistic: visible stitching, microscopic material grain, precision engravings, and complex texture contrasts.
-
-3. Photography & Lighting (Cinematic Studio):
-Shot on a medium format Phase One camera with a 100mm macro lens. Extremely shallow depth of field, with sharp focus on the hero details of the object and a creamy, smooth bokeh background. The lighting is sophisticated studio softbox lighting: gentle, enveloping fill light with precise rim lighting to accentuate contours and material textures.
-
-4. Environment:
-A seamless, impeccably clean studio cyclorama background in a pure, ultra-light pastel tone (e.g., desaturated mint, pale blush, or off-white), free of shadows.
-
-5. Layout & UI Elements (Strict Placement):
-- Bottom Right Corner: A small, understated, monochrome gray logo of the brand.
-- Bottom Left Corner: Small, minimalist monochrome gray text describing the invented product. The font style looks like Manrope Regular with very tight tracking (kerning) and balanced line spacing. Example format:
-  "CONCEPT STUDY: [AI inserts invented product name]. MATERIAL: [AI inserts main materials]. SS25."
+[BRAND NAME]: invent one useful object the brand has never sold (not clothing, shoes or bags), designed the way the brand would design it.
+Object: [AI picks a home, tech, tool or sport item] made in the brand's own materials and colours, with close-up detail on seams, grain and engraving.
+Photo: magazine product shot, macro lens, shallow focus on the key detail, soft studio light with a thin rim light.
+Background: plain pale [pastel tone] backdrop with no visible shadow.
+Text: small grey brand logo bottom right; bottom left, one short grey caption in a tight sans-serif naming the object and its main material.
 ```
 
 **Placeholders**: [BRAND NAME]
@@ -42,7 +28,7 @@ A seamless, impeccably clean studio cyclorama background in a pure, ultra-light 
 
 ---
 
-### UC 1.2: Premium Beverage [VERBATIM]
+### UC 1.2: Premium Beverage [ORIGINAL]
 
 **What it does**: Non-beverage brands reimagined as wellness elixir bottles. AI auto-generates product name, flavor, form.
 
@@ -50,20 +36,12 @@ A seamless, impeccably clean studio cyclorama background in a pure, ultra-light 
 
 **Template**:
 ```
-[BRAND NAME] is launching a new functional wellness elixir (e.g., adaptogenic, nootropic, or natural energy drink). As the Creative Director, devise a product name and visualize a complete high-end promotional shot. The aesthetic is "Cosmic Premium", technological, clean, and sophisticated, like top-tier Apple product photography.
-
-THE PRODUCT: Design a sculptural, multi-layered beverage bottle suspended in the center. The form is engineered and futuristic. The materials are hyper-tactile: bead-blasted titanium details, frosted borosilicate glass, and textured haptic polymer grips.
-Crucial Color Instruction: The liquid inside must have a distinct, natural color relevant to its invented function (e.g., vibrant turmeric yellow, deep berry red, earthy matcha green, or pale calming blue). The liquid should look real with subtle natural sediment.
-Crucial Graphic Detail: On the clear glass section of the bottle, apply a layer of subtle, minimalist, technical typography printed in matte white ink. This design should feel utilitarian and futuristic (e.g., small technical specs like 'SPACE GRADE FORMULA', 'BATCH: OZ-9', volume indicators, or coordinate markings), adding a functional aesthetic similar to aerospace labeling, without overwhelming the bottle's clean lines.
-
-THE ENVIRONMENT & LIGHTING: The bottle is in a seamless studio.
-Crucial Background Instruction: The background must be a solid, clean, very light pastel tone that is specifically chosen to complement the liquid color (e.g., a soft cool mint background for a warm orange liquid, or a pale blush background for a deep green liquid). No gradients. Ultra-soft, diffused studio lighting creates sleek highlights on metal and deep subsurface scattering in the glass and liquid.
-
-PHOTOGRAPHY STYLE: High-resolution 100mm macro lens shot. Shallow depth of field, sharp focus on bottle textures and the printed graphics on the glass, smooth pastel background bokeh. 8k resolve, hyper-realistic textures.
-
-GRAPHIC OVERLAYS: Include subtle dark gray UI elements.
-Bottom Left Corner: Very small, minimalist text (like Manrope Regular font) describing the product's name and function in two sentences.
-Bottom Right Corner: A small, minimalist dark gray logomark for [BRAND NAME].
+[BRAND NAME] is releasing a functional drink. Name it, decide what it does, and show the launch hero shot.
+Bottle: sculptural, layered and engineered, mixing frosted glass with metal and grippy textured parts, floating in the centre.
+Liquid: a natural colour that fits the drink's purpose, with a little realistic sediment.
+Glass print: a few small matte white technical markings (batch, volume, short spec lines), kept sparse.
+Background: one flat pale colour chosen to complement the liquid. Soft diffused light, clean highlights on metal, light glowing through the liquid.
+Text: two short lines in small dark grey sans-serif bottom left giving the name and purpose; small dark grey logomark bottom right.
 ```
 
 **Placeholders**: [BRAND NAME]
@@ -71,7 +49,7 @@ Bottom Right Corner: A small, minimalist dark gray logomark for [BRAND NAME].
 
 ---
 
-### UC 1.3: Capsule Collection (Knolling) [VERBATIM]
+### UC 1.3: Capsule Collection (Knolling) [ORIGINAL]
 
 **What it does**: Brand reimagined as a cohesive premium capsule collection. Multiple branded objects in knolling or isometric layout.
 
@@ -79,7 +57,7 @@ Bottom Right Corner: A small, minimalist dark gray logomark for [BRAND NAME].
 
 **Template**:
 ```
-[BRAND NAME], conceptualized as a cohesive, premium "capsule collection" of branded merchandise and functional souvenirs. The image displays a curated set of various physical objects (such as tech accessories, utility gear, lifestyle items, or stationery) that are semantically relevant to the brand's specific industry and audience. Every item is designed using the brand's official signature color palette and features bold logo integration. The objects are arranged in a clean, organized group composition (knolling or isometric perspective) on a seamless, infinite studio white background. The lighting is soft and professional, creating subtle shadows. The framing is wide, ensuring significant negative space (air) surrounds the product grouping on all sides.
+[BRAND NAME] merchandise capsule: a set of [number] practical items that fit the brand's audience (for example accessories, gear, stationery), each in the brand's colours with a clear logo. Arrange them as a neat knolling flat lay or isometric group on a seamless white backdrop, soft even light with gentle shadows, wide framing with plenty of empty space around the group.
 ```
 
 **Placeholders**: [BRAND NAME]
@@ -87,7 +65,7 @@ Bottom Right Corner: A small, minimalist dark gray logomark for [BRAND NAME].
 
 ---
 
-### UC 1.4: Creative Concepts (Everyday Objects) [VERBATIM]
+### UC 1.4: Creative Concepts (Everyday Objects) [ORIGINAL]
 
 **What it does**: Takes mundane everyday objects and elevates them into luxury artifacts using brand DNA. AI selects from diverse object categories.
 
@@ -95,31 +73,11 @@ Bottom Right Corner: A small, minimalist dark gray logomark for [BRAND NAME].
 
 **Template**:
 ```
-[BRAND NAME].
-Act as a creative director curating a wide-ranging, eclectic collection of "recontextualized everyday objects."
-DIVERSE OBJECT SELECTION (MANDATORY VARIETY):
-Your goal is to surprise the viewer with the VARIETY of the object chosen.
-Randomly select ONE object from these distinct categories to ensure diversity:
-Analog Office & Desk:
-Sport & Leisure:
-Barware & Kitchen:
-Utility & Tools:
-Grooming:
-Travel:
-THE CONCEPT:
-Take the chosen mundane object and elevate it into a luxury artifact using [BRAND NAME]'s signature materials and colors. The object must be immediately recognizable but look incredibly expensive.
-MATERIALS & FINISH:
-Use materials that contrast with the object's usual cheap nature. Think: marble, brushed titanium, matte rubber, carbon fiber, gold plating, or high-grade leather. The branding must be physically integrated (embossed/engraved), not just a sticker.
-PRESENTATION (NO BOXES):
-The object should stand alone on the pedestal or table, fully exposed. If it has parts (like a ping pong set), arrange them neatly ("knolling"). Avoid closed boxes that hide the shape.
-PHOTOGRAPHY & LIGHTING:
-Style: High-end product editorial (Wallpaper* / Dezeen style).
-Lighting: Soft, studio high-key lighting. No harsh shadows.
-Background: Clean, seamless light grey or white cyclorama.
-GRAPHIC OVERLAYS (UI):
-Bottom Left: A small, minimalist 2-line text block describing the object. Font: Manrope Regular. Color: #414141.
-Bottom Right: A small, discreet, monochrome logomark of [BRAND NAME]. Color: #414141.
-Do NOT visualize "Font name" and "Color code".
+[BRAND NAME]: choose one ordinary object from a category the viewer would not expect (desk, sport, kitchen, tools, grooming or travel) and remake it as a luxury piece.
+Keep the object instantly recognisable. Build it from the brand's materials and colours, with the brand worked into the material itself (embossed or engraved, never a sticker).
+Show it unboxed and standing alone; if it has several parts, lay them out neatly.
+Photo: design-magazine product shot, soft high-key studio light, seamless light grey backdrop.
+Text: a two-line caption bottom left and a small logomark bottom right, both in dark grey. Do not render font names or colour codes as visible text.
 ```
 
 **Placeholders**: [BRAND NAME]
@@ -127,7 +85,7 @@ Do NOT visualize "Font name" and "Color code".
 
 ---
 
-### UC 1.5: System Prompt Method (Viral Product Architect) [VERBATIM]
+### UC 1.5: System Prompt Method (Viral Product Architect) [ORIGINAL]
 
 **What it does**: Two-step pipeline. Step 1: paste system prompt into any LLM. Step 2: provide brand name, LLM generates the image prompt.
 
@@ -135,34 +93,22 @@ Do NOT visualize "Font name" and "Color code".
 
 **Template (System Prompt)**:
 ```
-SYSTEM PROMPT: The Viral Product Architect
-ROLE: You are a world-class Concept Art Director & Product Designer with 20+ years of experience at agencies like Pentagram, IDEO, and DONDA. Your specialty is "Speculative Design" and "Hype-culture artifacts". You create viral, thumb-stopping product concepts that mix High Fashion, Tech, and Utility in unexpected ways.
-
-OBJECTIVE: The user will provide ONLY a [BRAND NAME]. Your task is to invent a hyper-realistic, unexpected, and visually stunning physical product concept for this brand. It must be something they don't sell, but could strictly hypothetically design if they went crazy.
-
-CORE ALGORITHM (THE "FRESHNESS" FORMULA):
-1. Analyze Brand DNA: Extract the brand's iconic materials, colors, and textures (e.g., Adidas = Primeknit/Boost foam; Rimowa = Aluminum grooves; Jacquemus = Tiny, leather).
-2. Select Unexpected Object: Choose a mundane or tech object completely unrelated to the brand (e.g., Toothbrush, Inhaler, Drone, Smart Ring, VR Headset, Coffee Press).
-3. Apply Texture Mapping: Wrap the "Unexpected Object" in the "Brand DNA". Crucial: Use materials typically reserved for fashion/furniture on tech items (like the silver puffer watch).
-4. Viral Check: Ask yourself: "Would Highsnobiety or Hypebeast repost this?" If no, make it weirder.
-
-VISUAL STYLE GUIDELINES (IMMUTABLE):
-Vibe: Ultra Hi-End Product Design, Conceptual, Expensive, Tactile.
-Environment: Minimalist light studio, infinity white/light grey background.
-Lighting: Softbox studio lighting, clean reflections, high-key, ambient occlusion.
-Camera: Telephoto lens (50mm-85mm), shallow depth of field, sharp focus on texture details.
-
-OUTPUT FORMAT: You must output a SINGLE, OPTIMIZED IMAGE PROMPT (English) tailored for Google Imagen/Midjourney. Do not write an explanation. Just the prompt.
-
-PROMPT STRUCTURE TO GENERATE:
-[Subject Description with Brand Materials] + [Context/Action] + [Specific Brand Details/Logo placement] + [Lighting & Environment] + [Technical 3D Specs]
+You turn a brand name into one image prompt for a speculative product.
+Input: a brand name only.
+Steps:
+1. List the brand's signature materials, colours and textures.
+2. Pick an everyday or tech object the brand does not make.
+3. Build that object from the brand's materials, so the pairing feels surprising but plausible.
+4. If the result feels predictable, push it one step stranger.
+Fixed look: premium product design, plain white or light grey studio, soft high-key light, 50 to 85mm lens, shallow focus on texture.
+Output: one image prompt in English and nothing else, ordered as subject and materials, context, logo placement, light and setting, render notes.
 ```
 
 **Placeholders**: [BRAND NAME] (provided by user in step 2)
 
 ---
 
-### UC 1.6: Dieline-to-3D Visualization [VERBATIM]
+### UC 1.6: Dieline-to-3D Visualization [ORIGINAL]
 
 **What it does**: Upload a flat 2D dieline as reference image, prompt folds it into photorealistic 3D box render.
 
@@ -170,14 +116,14 @@ PROMPT STRUCTURE TO GENERATE:
 
 **Template**:
 ```
-Assemble the dieline into a perfectly folded 3D box with accurate panel placement, clean edges, and undistorted typography. Preserve all artwork exactly as printed on the dieline. Render the box in a minimal, high-end studio setup on a soft neutral background with gentle diffused lighting, subtle shadows, and no extra props. Show the box upright in a refined 3/4 angle. Ultra-realistic detail, true colors, matte paperboard texture, crisp folds, premium editorial aesthetic.
+Fold the attached dieline into a finished box. Put every panel in its correct place, keep edges clean and keep all printed artwork and text exactly as supplied, without warping. Show the box standing at a three-quarter angle on a plain neutral studio surface with soft diffused light and light shadows, no props. Realistic matte board, true colour, sharp folds.
 ```
 
 **Placeholders**: None (image input provides context)
 
 ---
 
-### UC 1.7: Boxing Gloves Reinterpretation [VERBATIM]
+### UC 1.7: Boxing Gloves Reinterpretation [ORIGINAL]
 
 **What it does**: Any brand reimagined as premium leather boxing gloves with brand's signature patterns and colors.
 
@@ -185,7 +131,7 @@ Assemble the dieline into a perfectly folded 3D box with accurate panel placemen
 
 **Template**:
 ```
-[BRAND NAME], conceptualized as a pair of premium, professional-grade leather boxing gloves. The design is a complete luxury reinterpretation using the signature color palette, iconic patterns, and graphic language historically associated with the brand. The primary brand logo is prominent across the main dorsal striking area and repeated on the wrist cuffs. The gloves are crafted from high-quality, supple full-grain leather with precise reinforced stitching in contrasting brand colors. They are hanging against a clean, seamless studio white background. Professional studio lighting is arranged to create a subtle cinematic bloom and light halation around the contours of the gloves. The image is rendered with a 50mm prime lens aesthetic, featuring a shallow depth of field that gently blurs the rear parts of the gloves and cuffs, topped with a fine, subtle film grain texture throughout. 3D product render.
+A pair of [BRAND NAME] leather boxing gloves, redesigned in the brand's colours and patterns. Large logo on the back of each glove, smaller logo on the cuffs, stitching in a contrasting brand colour. The gloves hang against a seamless white studio backdrop. Soft light with a slight glow around the edges, 50mm look, shallow focus that softens the cuffs, fine film grain. 3D product render.
 ```
 
 **Placeholders**: [BRAND NAME]
@@ -194,7 +140,7 @@ Assemble the dieline into a perfectly folded 3D box with accurate panel placemen
 
 ## Category 2: Brand Identity Systems
 
-### UC 2.1: Brand Kit Bento Grid [VERBATIM]
+### UC 2.1: Brand Kit Bento Grid [ORIGINAL]
 
 **What it does**: Complete brand identity system in one bento-grid image. Hero image, social mockup, color palette with HEX codes, typography specimen, logo, brand DNA manifesto.
 
@@ -202,33 +148,16 @@ Assemble the dieline into a perfectly folded 3D box with accurate panel placemen
 
 **Template**:
 ```
-[BRAND NAME]
-({INDUSTRY}).
-
-Act as a Lead Brand Designer creating a comprehensive "Brand Identity System" presentation (Bento-Grid Layout).
-
-THE TASK:
-Generate a single, high-resolution bento-grid board containing 6 distinct modules that define the visual identity for [BRAND NAME].
-
-PHASE 1: VISUAL STRATEGY (AUTONOMOUS)
-1. Analyze the Brand: Determine the archetype and visual vibe.
-2. Define the Palette: Select 4 distinct colors.
-3. Select Typography: Choose ONE specific Google Font (Serif, Sans-Serif, or Display) relevant to the industry.
-
-PHASE 2: THE LAYOUT (6-MODULE GRID)
-The image must be a clean, gap-separated grid featuring these specific blocks:
-
-Block 1 (The Hero): A high-end Key Visual photography showing the product/service in context. Cinematic lighting, photorealistic. Overlay the brand logo in white.
-Block 2 (Social Media): A mockup of an Instagram Post. It features a bold headline using the brand font and a lifestyle image.
-Block 3 (The Palette & HEX): A clean design block displaying 4 Vertical Color Swatches. Crucial Detail: Inside or below each color swatch, simulate distinct text looking like HEX Codes (e.g., "#1A2B3C").
-Block 4 (Typography Spec): A minimalist block dedicated to the Brand Font. CRITICAL CONSTRAINT: Do NOT show the alphabet (Aa Bb Cc). The block must display ONLY the Name of the Font written in large, crisp characters using that specific font style. Subtext: Tiny text reading "Primary Typeface".
-Block 5 (The Logo): A solid background block featuring the Final Logo (clean, vector style, NO construction lines/grids). Minimalist and iconic.
-Block 6 (Brand DNA): A text-heavy "Manifesto Card" with three short paragraphs titled: ARCHETYPE, VOICE, VISUALS.
-
-PHASE 3: AESTHETIC & FINISH
-Style: Behance Trend / Awwwards Winner.
-Quality: 8k resolution, razor-sharp vector graphics mixed with high-end photography.
-Lighting: Soft studio lighting across the whole grid.
+[BRAND NAME] ([INDUSTRY]) brand identity board as a six-panel bento grid with even gaps.
+First decide the brand's character, a four-colour palette and one Google Font that suits the industry.
+Panels:
+1. Hero photo of the product or service in use, brand logo in white.
+2. Social post mockup with a short headline set in the brand font.
+3. Four vertical colour swatches, each with a HEX code beneath it.
+4. The font's name set large in that font, with the small label "Primary Typeface". No alphabet sample.
+5. The finished logo, flat vector, on a solid colour, no guide lines.
+6. A short text card with three headings: Archetype, Voice, Visuals.
+Finish: crisp vector panels next to polished photography, soft even light across the board.
 ```
 
 **Placeholders**: [BRAND NAME], {INDUSTRY}
@@ -265,23 +194,23 @@ Lighting: Soft studio lighting across the whole grid.
 
 ---
 
-### UC 2.4: Crowd Logos [VERBATIM]
+### UC 2.4: Crowd Logos [ORIGINAL]
 
 **What it does**: Aerial perspective of crowds/people forming brand logos. Drone-style overhead photography.
 
 **Input type**: Direct prompt
 
-**Template (Apple example)**:
+**Template**:
 ```
-Aerial nighttime photograph of a giant glowing [Apple logo (bitten apple silhouette)] formed by thousands of people on a dark city square, European architecture surroundings. Each person holding an iPhone with a flashlight creating bright white illumination. The entire logo radiating white light against a deep black background, bite area prominently lit. Directly overhead drone perspective, dramatic contrast, cinematic lighting, 4K quality.
+Overhead night drone photo of a city square where thousands of people form the [BRAND NAME] logo ([describe logo shape]). Each person holds a light that suits the brand, so the whole shape glows against the dark ground. Keep the logo's distinctive features clearly lit. Straight-down view, strong contrast, cinematic light.
 ```
 
 **Placeholders**: [BRAND NAME and logo shape description]
-**Adaptation note**: Replace Apple-specific details (iPhone flashlight, bitten apple) with brand-relevant elements. For Nike, people wearing reflective running gear forming a swoosh. For Mercedes, car headlights forming the three-pointed star.
+**Adaptation note**: Match the light source to the brand: phone torches for a tech brand, reflective running gear for a sportswear brand, car headlights for a car maker.
 
 ---
 
-### UC 2.5: 3D Embossed Glossy Contour [VERBATIM]
+### UC 2.5: 3D Embossed Glossy Contour [ORIGINAL]
 
 **What it does**: Monochromatic 3D embossed logo with blind emboss effect. Raised, smooth, liquid-like glass bezel.
 
@@ -289,7 +218,7 @@ Aerial nighttime photograph of a giant glowing [Apple logo (bitten apple silhoue
 
 **Template**:
 ```
-3D embossed glossy contour render of center-aligned [BRAND] on a flat surface, perfectly centered composition with ample negative space surrounding the object for a premium minimalist aesthetic. Monochromatic [COLOR] palette with soft tonal gradients. The object is defined by a raised, smooth, liquid-like glass bezel or chrome rim, creating a blind emboss effect where the interior matches the background. Matte surface finish with fine film grain or noise texture overlay. Soft diffuse lighting, strong specular highlights on the rounded edges, top-down view.
+[BRAND] logo, centred, as a raised glossy outline on a flat surface in a single [COLOR] tone. Only the edge is raised, like a smooth glass or chrome rim, while the inside stays the same as the background. Matte surface with fine grain, soft light with bright highlights on the rounded edge, top-down view, wide empty margin around the logo.
 ```
 
 **Placeholders**: [BRAND], [COLOR]
@@ -326,7 +255,7 @@ Aerial nighttime photograph of a giant glowing [Apple logo (bitten apple silhoue
 
 ---
 
-### UC 2.8: Logo Retexturing Workflow [VERBATIM - workflow description]
+### UC 2.8: Logo Retexturing Workflow [ORIGINAL]
 
 **What it does**: Two-tool pipeline. Nano Banana generates retextured logo, MidJourney refines.
 
@@ -336,9 +265,9 @@ Aerial nighttime photograph of a giant glowing [Apple logo (bitten apple silhoue
 1. In Nano Banana: Generate brand logo with desired texture applied (candy, metal, fabric, nature, etc.)
 2. In MidJourney: Refine and enhance the output
 
-**Template (Step 1, Nano Banana)**:
+**Template**:
 ```
-[BRAND NAME] logo constructed entirely from [TEXTURE MATERIAL, e.g., colorful candy and sprinkles / moss and tiny flowers / crumpled aluminum foil / woven fabric threads / circuit boards and microchips]. The logo shape is filled densely with the material, maintaining the exact silhouette of the original logo. The material has realistic depth, shadows, and micro-detail. Background: solid black for maximum contrast. Overhead studio lighting creating even illumination across the textured surface. 1:1
+The [BRAND NAME] logo made entirely of [MATERIAL, for example candy, moss and small flowers, crumpled foil, woven thread or circuit boards]. Fill the exact logo outline densely with the material so the shape stays readable, with real depth, shadow and fine detail. Solid black background, even overhead studio light. 1:1
 ```
 
 **Placeholders**: [BRAND NAME], [TEXTURE MATERIAL]
@@ -360,7 +289,7 @@ A pair of luxury dental grillz designed for [BRAND NAME]. The grillz are crafted
 
 ---
 
-### UC 2.10: Sticker-Bombed 3D Logos [VERBATIM - partial]
+### UC 2.10: Sticker-Bombed 3D Logos [ORIGINAL]
 
 **What it does**: 3D physical object shaped like brand logo, covered in chaotic collage of colorful vibrant stickers. Y2K aesthetic.
 
@@ -368,7 +297,7 @@ A pair of luxury dental grillz designed for [BRAND NAME]. The grillz are crafted
 
 **Template**:
 ```
-A hyper-realistic 3D physical object shaped like the [BRAND NAME] logo, soft studio lighting. The logo is sticker-bombed, covered in a chaotic collage of colorful vibrant stickers. Sticker style: Y2K aesthetic, mix of cartoon characters, retro tech icons, Japanese kawaii elements, skateboard brand logos, band stickers, and pop-culture references. The stickers overlap, peel at edges, and show wear. The underlying 3D form has the brand's primary color visible in gaps between stickers. Clean white studio background. The object has physical depth and casts a soft shadow. 1:1
+A realistic 3D object in the shape of the [BRAND NAME] logo, covered edge to edge in overlapping stickers in a Y2K mix: cartoons, retro tech icons, kawaii motifs, skate and band styles. Some stickers peel and show wear, and the brand's main colour shows through the gaps. Clean white studio backdrop, soft light, a soft shadow under the object. 1:1
 ```
 
 **Placeholders**: [BRAND NAME]
@@ -514,7 +443,7 @@ A mixed media collage composition for [BRAND NAME / SUBJECT]. The image combines
 
 ---
 
-### UC 4.4: Fragmented Portrait Poster [VERBATIM]
+### UC 4.4: Fragmented Portrait Poster [ORIGINAL]
 
 **What it does**: Minimalist cinematic poster with portrait reconstructed from large square-cut paper fragments in a grid. Sticky notes with quotes around perimeter.
 
@@ -522,14 +451,14 @@ A mixed media collage composition for [BRAND NAME / SUBJECT]. The image combines
 
 **Template**:
 ```
-A minimalist cinematic colored poster featuring a [Character Name]'s portrait from shoulders to the top of the head. The face is reconstructed using a small number of large, square-cut paper fragments arranged in a simple grid [around 4x5 or 5x6 pieces]. Each paper fragment contains a disjointed part of the face which together reconstruct the portrait. The internal paper fragments constituting the face are not perfectly flat; many have slightly curled edges and lifted corners, casting tiny, realistic shadows that give them a three-dimensional, tacked-down appearance. 4 of these squares have subtle black handwritten [text1, text2, text3, text4] directly on the skin/image. Scattered irregularly around the outer perimeter of this central grid in various randomly placed positions (not confined to the corners), several [Sticky Note Color] sticky notes are attached to the [Color] wall, containing handwritten [External Text Content, e.g., iconic quotes]. The overall layout is slightly irregular with visible gaps between the pieces showing [Color] concrete wall background. Realistic paper texture throughout, high-end studio lighting emphasizing the lifted edges, sharp focus on ink and paper grain.
+Minimal cinematic colour poster of [CHARACTER NAME], head and shoulders, rebuilt from about [4x5] large square paper pieces in a loose grid. Each piece holds part of the face; some corners curl up and cast small shadows. Four pieces carry short handwritten notes in black: [note 1], [note 2], [note 3], [note 4]. Around the grid, a few [sticky note colour] sticky notes are stuck at random spots on a [wall colour] concrete wall, each with handwritten [quote or line]. Small gaps between pieces show the wall. Real paper texture, studio light that catches the lifted edges.
 ```
 
 **Placeholders**: [Character Name], [text1-4], [Sticky Note Color], [Color], [External Text Content]
 
 ---
 
-### UC 4.5: Asymmetric Grid Campaign Poster [VERBATIM]
+### UC 4.5: Asymmetric Grid Campaign Poster [ORIGINAL]
 
 **What it does**: Campaign visual identity grid with strict 2-column layout. Three block types: logo, slogan, campaign photography. Distressed screen-print and halftone effects.
 
@@ -537,30 +466,13 @@ A minimalist cinematic colored poster featuring a [Character Name]'s portrait fr
 
 **Template**:
 ```
-[BRAND NAME].
-Act as a graphic design creative director constructing a highly structured "Campaign Visual Identity Grid."
-
-COMPOSITION (SPECIFIC 2-COLUMN ASYMMETRICAL LAYOUT):
-The image must follow a strict 2-column grid structure.
-LAYOUT STRUCTURE (TOP TO BOTTOM):
-ROW 1: One single, full-width rectangular block (e.g., a wide photo).
-ROW 2: Two equal-sized square blocks side-by-side.
-ROW 3: One single, full-width rectangular block
-ROW 4: Two equal-sized square blocks side-by-side.
-ROW 5: One single, full-width rectangular block at the bottom.
-
-CRITICAL CONSTRAINTS:
-FULL BLEED (100% COVERAGE): No margins, no borders, no background space.
-ZERO SPACING (NO GAPS): No gutters, white lines, or spacing between blocks.
-
-GLOBAL RULES:
-Typography: Use ONLY ONE font.
-Uniqueness: Every photo cell must be UNIQUE. No duplicates.
-
-THE GRID CONTENT (3 TYPES):
-TYPE A: THE LOGO BLOCK (PRINT GRUNGE): Solid block in brand's primary color with ONLY the official logomark centered. Texture: Distressed screen-print with ink bleed and grunge noise.
-TYPE B: THE SLOGAN BLOCK (PRINT GRUNGE): Solid block in contrasting brand color with ONLY the slogan. Texture: Heavy distressed ink texture.
-TYPE C: CAMPAIGN PHOTOGRAPHY (HALFTONE): High-contrast B&W action shots. Texture: Strong halftone dot patterns, heavy film grain. "Multiply" color blending to wash photos in brand palette (duotone effect).
+[BRAND NAME] campaign grid, edge to edge, with no margins and no gaps between cells.
+Layout, top to bottom: one wide cell; two squares; one wide cell; two squares; one wide cell.
+Use one typeface throughout, and never repeat a photo.
+Three kinds of cell:
+- Logo cell: brand's main colour with only the logo, printed in rough screen-print texture.
+- Slogan cell: a contrasting brand colour with only the slogan, in heavy worn ink.
+- Photo cell: high-contrast black and white action photo with strong halftone dots and grain, tinted in brand colours like a duotone.
 ```
 
 **Placeholders**: [BRAND NAME]
@@ -614,7 +526,7 @@ A set of 9 custom sticker designs arranged in a 3x3 grid for [BRAND NAME]. Each 
 
 ---
 
-### UC 5.4: Minimalist Character Icons (Duotone) [VERBATIM - partial]
+### UC 5.4: Minimalist Character Icons (Duotone) [ORIGINAL]
 
 **What it does**: Strict duotone flat vector icon of any character's face. Bold color background.
 
@@ -622,7 +534,7 @@ A set of 9 custom sticker designs arranged in a 3x3 grid for [BRAND NAME]. Each 
 
 **Template**:
 ```
-A single, isolated, strict duotone flat vector icon representing the face of [CHARACTER NAME]. The design uses ONLY two colors: one bold, saturated background color and one contrasting tone for the facial features. No gradients, no shadows, no outlines. The face is extremely simplified: geometric shapes represent hair, eyes, nose, and mouth. Distinctive features of the person (signature hairstyle, facial hair, glasses, expression) are captured with minimal shapes. The icon is centered on a square canvas with generous padding. The person's name appears in small, clean sans-serif type below the face. Designed to work at 64x64px and 512x512px equally. 1:1
+Flat two-colour vector icon of [CHARACTER NAME]'s face. One bold background colour, one contrasting colour for the features. No gradients, shadows or outlines. Reduce hair, eyes, nose and mouth to simple shapes, keeping the one or two features people recognise them by. Centred on a square with generous padding, name in small clean sans-serif underneath. Must read clearly at 64px and at 512px. 1:1
 ```
 
 **Placeholders**: [CHARACTER NAME]
@@ -678,7 +590,7 @@ A collection of branded stickers for [BRAND NAME] in various states of wear and 
 
 ## Category 7: Apparel and Fashion
 
-### UC 7.1: Fashion Model Editorial [VERBATIM]
+### UC 7.1: Fashion Model Editorial [ORIGINAL]
 
 **What it does**: Full outfit visualization on a model. Requires image input for face accuracy.
 
@@ -686,25 +598,13 @@ A collection of branded stickers for [BRAND NAME] in various states of wear and 
 
 **Template**:
 ```
-Main model (use image input with the face 100% accurate).
-
-Wearing:
-[detailed clothing description, pieces, color scheme, style, layers, fabrics].
-
-Paired with footwear:
-[type and details of shoes; include relevant accessories like socks, hats, bags, jewelry, etc.].
-
-Setting:
-studio backdrop in soft [describe color/tone/texture, e.g., pastel, urban, concrete, natural, saturated].
-
-Lighting:
-soft cinematic studio lighting
-
-Style:
-[define style, for example: fashion editorial, streetwear, minimalism, preppy, futuristic, luxury, sporty, etc.].
-
-Composition:
-model [describe pose, seated/standing/reclined, relaxed/confident/youthful] on [describe object if relevant, bench, chair, wall], with [accessories/pose details, e.g., accessories visible, hands in pocket, dramatic posture].
+Model: use the attached face reference and keep the face exact.
+Outfit: [garments, colours, fabrics, layers].
+Shoes and accessories: [footwear, bag, hat, jewellery, socks].
+Backdrop: studio wall in [colour, tone or texture].
+Light: soft cinematic studio light.
+Style: [editorial, streetwear, minimal, preppy, sporty and so on].
+Pose: [standing, seated or leaning] on [bench, chair, wall, if any], with [hands, posture and visible accessories].
 ```
 
 **Placeholders**: [clothing description], [footwear], [setting color/tone], [style], [pose/composition]
@@ -760,7 +660,7 @@ A Swiss International Typographic Style poster for [BRAND NAME]. The design foll
 
 ## Category 9: Experimental
 
-### UC 9.1: 3D Character Avatar Edition [VERBATIM]
+### UC 9.1: 3D Character Avatar Edition [ORIGINAL]
 
 **What it does**: Converts uploaded photo into stylized 3D character. Pixar-like but more minimal, toy figure render.
 
@@ -769,65 +669,16 @@ A Swiss International Typographic Style poster for [BRAND NAME]. The design foll
 **Template**:
 ```json
 {
- "task": "image_style_transfer_3d_character",
- "input": {
- "source_image": "USER_UPLOADED_IMAGE",
- "preserve_identity": true,
- "preserve_pose": true,
- "preserve_composition": true
- },
- "style_reference": {
- "render_style": "stylized_3d_character",
- "aesthetic": "soft_minimal_cartoon_3d",
- "inspiration": [
- "pixar_like_but_more_minimal",
- "toy_figure_render",
- "clean_product_character_design"
- ]
- },
- "character_design": {
- "skin": {
- "material": "smooth_matte_plastic",
- "texture": "soft_uniform",
- "subsurface_scattering": "gentle"
- },
- "facial_features": {
- "eyes": "half_closed_bored_expression",
- "eyelids": "heavy",
- "nose": "rounded_simplified",
- "mouth": "flat_neutral",
- "ears": "simplified_rounded"
- },
- "emotion": "unimpressed_calm_bored"
- },
- "clothing": {
- "style": "minimal_streetwear",
- "details": "no_logos_no_patterns",
- "fabric": "soft_matte"
- },
- "lighting": {
- "setup": "studio_softbox",
- "shadows": "very_soft",
- "contrast": "low",
- "highlights": "subtle"
- },
- "background": {
- "type": "solid_color",
- "color_palette": ["muted_green", "pastel_tone"],
- "gradient": "none"
- },
- "camera": {
- "angle": "front_facing",
- "framing": "medium_close_up",
- "lens": "50mm_equivalent",
- "distortion": "none"
- },
- "render_quality": {
- "resolution": "high",
- "edges": "clean",
- "noise": "none",
- "realism_balance": "stylized_over_realistic"
- }
+  "task": "photo_to_stylized_3d_character",
+  "source_image": "USER_UPLOADED_IMAGE",
+  "keep": ["identity", "pose", "framing"],
+  "style": "simple toy-like 3D character, rounded forms, matte finish",
+  "face": {"expression": "[calm, bored, cheerful]", "features": "simplified and rounded"},
+  "clothing": "plain casual wear, no logos or patterns",
+  "lighting": "soft studio light, low contrast",
+  "background": "[single pastel colour], no gradient",
+  "camera": "front view, medium close-up, no lens distortion",
+  "finish": "clean edges, no noise, stylized rather than realistic"
 }
 ```
 
@@ -836,7 +687,7 @@ A Swiss International Typographic Style poster for [BRAND NAME]. The design foll
 
 ---
 
-### UC 9.2: Luxury Ceramic Beverage Bottle [VERBATIM]
+### UC 9.2: Luxury Ceramic Beverage Bottle [ORIGINAL]
 
 **What it does**: Ultra-high-end editorial of a luxury ceramic beverage bottle. Matte white ceramic body, brand-colored cap, brand-colored studio background.
 
@@ -844,35 +695,12 @@ A Swiss International Typographic Style poster for [BRAND NAME]. The design foll
 
 **Template**:
 ```
-[BRAND NAME].
-Act as a world-class product photographer creating an ultra-high-end editorial shot of a luxury beverage bottle.
-
-COMPOSITION (FULL VIEW):
-A full-body studio photograph showing the entire bottle from base to cap, centered in the frame. The bottle stands on a seamless surface.
-
-THE VESSEL & COLORS (MATERIALITY):
-Bottle Body: Premium, opaque matte white ceramic with a fine, powdery texture.
-Bottle Cap: A premium matte or satin-finish cap colored exactly in [BRAND NAME]'s primary brand color.
-
-LIGHTING & BACKGROUND (COLORED STUDIO):
-The background is a seamless, smooth studio cyclorama flooded with [BRAND NAME]'s primary brand color.
-Lighting: Sophisticated, high-end white studio lighting (large softboxes). Soft and wrapping, creating elegant highlights along ceramic edges.
-
-CENTRAL BRANDING (ULTRA-PRECISION MICRO-EMBOSSING):
-The main Gothic/Blackletter [BRAND NAME] text is centered on the bottle.
-CRITICAL TEXTURE FIX: ultra-subtle, shallow precision micro-embossing (maximum 0.2mm to 0.3mm depth). Must NOT look like applied clay or heavy badge. Crisp, shallow tooling mark integrated into ceramic surface.
-Color: Embossed text colored in brand's primary color, slight semi-gloss.
-
-TYPOGRAPHIC HIERARCHY (AUXILIARY DETAILS):
-All auxiliary text printed in neutral dark grey/black (monochrome):
-Top Micro-Blocks: Two small lines (e.g., "LIMITED EDITION // BATCH 001").
-Flavor Name: Below main text, smaller unobtrusive font.
-Volume/Specs: Technical info (e.g., "500ML").
-Ingredients Block: Dense micro-print at bottom edge.
-
-CORNER ELEMENTS:
-Top Right: Small, discrete monochrome Gothic brand name.
-Bottom Right: Small monochrome original brand logo.
+[BRAND NAME] luxury drink bottle, full product shot from base to cap, centred on a seamless surface.
+Bottle: matte white ceramic with a fine chalky texture; cap in the brand's main colour.
+Background: seamless studio backdrop in the same brand colour, lit with large soft white lights that trace the ceramic edges.
+Branding: [BRAND NAME] in [typeface style] centred on the body as a very shallow, crisp emboss in the brand colour, never a raised blob.
+Small print in dark grey: two short lines near the top (edition and batch), flavour name under the main word, volume, and a dense ingredients line at the bottom.
+Corners: brand name small at top right, original logo small at bottom right.
 ```
 
 **Placeholders**: [BRAND NAME]

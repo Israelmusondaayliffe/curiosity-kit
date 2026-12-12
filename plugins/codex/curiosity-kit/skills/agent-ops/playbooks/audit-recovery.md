@@ -15,7 +15,7 @@ Collect the actual instructions, tools, state/receipts, observed failure and cur
 9. Observability: inspectable progress, failures and child accounting.
 10. Verification: required checks independent of the worker's assertion.
 
-Cover all ten, including controls with no finding. Unknown evidence never passes silently. Give each finding a unique ID, affected control, severity (blocker/high/medium/low), source location and remedy. Missing essential authority, stop conditions or a defensible verification path blocks execution. Distinguish a well-formed report from a safe working system.
+Cover all ten by default, including controls with no finding. When the request is narrower, declare the scoped controls and report the rest as unchecked. Unknown evidence never passes silently. Give each finding a unique ID, affected control, severity (blocker/high/medium/low), source location and remedy. Missing essential authority, stop conditions or a defensible verification path blocks execution. Distinguish a well-formed report from a safe working system.
 
 Map common symptoms carefully: wrong done may mean missing checks; endless retries may mean no stopping rule; flaky tool use may mean ambiguous parameters; cost without progress may mean an overbuilt pattern. Trace actual callers and evidence before assigning cause. Preserve legitimate dissent and explain dismissed findings. Do not infer a recurrent defect from one run.
 

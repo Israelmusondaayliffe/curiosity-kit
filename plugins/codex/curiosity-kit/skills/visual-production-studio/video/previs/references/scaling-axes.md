@@ -138,7 +138,7 @@ The palette and lighting design enforced across the sequence.
 **Impact:**
 - Palette is defined in the hero frame and should propagate through the grid.
 - Inspect palette continuity in actual outputs. Repeat the relevant palette relationship where useful without claiming that repetition guarantees fidelity.
-- Always describe the palette explicitly in Stage 2 even when redundant with the reference image.
+- Describe the palette in Stage 2 when colour continuity matters, even if the reference image already shows it; the text reinforces what the image carries.
 
 ## Axis 6: Audio and SFX Structure
 

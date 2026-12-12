@@ -1,65 +1,65 @@
 {
-  "_description": "JSON prompt schema for Image Prompt Architect. All prompts must follow this structure. Fields marked REQUIRED must always be populated. Fields marked CONDITIONAL are added when relevant to the scene.",
+  "_description": "Optional skeleton; fill fields that apply to this subject.",
   "_modes": ["text_to_image", "image_to_image_show_me", "image_to_image_edit"],
 
   "generation_request": {
     "meta_data": {
-      "tool": "REQUIRED. String. Target model (e.g., 'Nano Banana 2').",
-      "task_type": "REQUIRED. String. Descriptive snake_case label for this specific shot.",
-      "version": "REQUIRED. String. Collection or series label linking this prompt to the set."
+      "tool": "String. Target model (e.g., 'Nano Banana 2').",
+      "task_type": "String. Descriptive snake_case label for this specific shot.",
+      "version": "String. Collection or series label linking this prompt to the set."
     },
     "input": {
-      "mode": "REQUIRED. One of: text_to_image, image_to_image_show_me, image_to_image_edit.",
-      "notes": "REQUIRED. String. 2-4 sentence creative director brief. For image-to-image modes, MUST begin with 'Using the uploaded [explicit description]...'"
+      "mode": "One of: text_to_image, image_to_image_show_me, image_to_image_edit.",
+      "notes": "String. 2-4 sentence creative director brief. For image-to-image modes, it can begin with 'Using the uploaded [explicit description]...' to anchor the reference."
     },
     "scene": {
-      "location": "REQUIRED. Specific real-world or conceptual location.",
-      "time": "REQUIRED. Time of day and light condition.",
-      "environment": "REQUIRED. Minimum 3 specific environmental details: textures, atmosphere, depth, background elements, spatial character."
+      "location": "Specific real-world or conceptual location.",
+      "time": "Time of day and light condition.",
+      "environment": "Minimum 3 specific environmental details: textures, atmosphere, depth, background elements, spatial character."
     },
     "subjects": {
-      "interaction": "REQUIRED. What subjects are doing. Specific moment, not generic pose.",
-      "emotion": "REQUIRED. Felt emotional quality, not adjective list.",
-      "micro_expression": "REQUIRED. What eyes, mouth, brow, jaw are specifically doing.",
-      "body_language": "REQUIRED. Posture, weight distribution, tension/relaxation, gestural details."
+      "interaction": "What subjects are doing. Specific moment, not generic pose.",
+      "emotion": "Felt emotional quality, not adjective list.",
+      "micro_expression": "What eyes, mouth, brow, jaw are specifically doing.",
+      "body_language": "Posture, weight distribution, tension/relaxation, gestural details."
     },
     "styling": {
-      "subject_1": "REQUIRED. Complete outfit: color + material + construction + fit for each garment. Hair. Makeup. Accessories. No vague descriptions.",
+      "subject_1": "Complete outfit: color + material + construction + fit for each garment. Hair. Makeup. Accessories. No vague descriptions.",
       "subject_2": "CONDITIONAL. Same detail level. Include when couple or team."
     },
     "camera": {
-      "lens": "REQUIRED. Focal length and lens character.",
-      "aperture": "REQUIRED. f-stop value.",
-      "depth_of_field": "REQUIRED. Specific DOF behavior and what it isolates or reveals.",
-      "framing": "REQUIRED. Shot type code (ECU/CU/MCU/MS/MFS/FS/WS/EWS) plus composition details.",
-      "angle": "REQUIRED. Camera height and orientation relative to subject.",
-      "motion": "REQUIRED. Still, handheld, motion blur, implied movement."
+      "lens": "Focal length and lens character.",
+      "aperture": "f-stop value.",
+      "depth_of_field": "Specific DOF behavior and what it isolates or reveals.",
+      "framing": "Shot type code (ECU/CU/MCU/MS/MFS/FS/WS/EWS) plus composition details.",
+      "angle": "Camera height and orientation relative to subject.",
+      "motion": "Still, handheld, motion blur, implied movement."
     },
     "lighting": {
-      "type": "REQUIRED. Source type and names of actual sources.",
-      "behavior": "REQUIRED. How light interacts with subjects, surfaces, atmosphere.",
-      "skin_response": "REQUIRED. How skin renders under this light. Always enforce natural texture."
+      "type": "Source type and names of actual sources.",
+      "behavior": "How light interacts with subjects, surfaces, atmosphere.",
+      "skin_response": "How skin renders under this light; natural texture reads as real."
     },
     "color": {
-      "palette": "REQUIRED. Specific colors present in frame, not mood words.",
-      "grade": "REQUIRED. Contrast, saturation, temperature, cinematic intent."
+      "palette": "Specific colors present in frame, not mood words.",
+      "grade": "Contrast, saturation, temperature, cinematic intent."
     },
     "realism": {
-      "faces": "REQUIRED when human subjects. Always anti-AI-beauty-filter.",
-      "skin": "REQUIRED when skin visible. Pores, imperfections, light interaction.",
+      "faces": "When human subjects. Avoid the AI beauty-filter look.",
+      "skin": "When skin visible. Pores, imperfections, light interaction.",
       "hair": "CONDITIONAL. Strand realism, movement, texture.",
       "hands": "CONDITIONAL. Finger anatomy, grip accuracy. Include when hands visible.",
-      "anatomy": "REQUIRED when body visible. Posture physics, weight distribution.",
+      "anatomy": "When body visible. Posture physics, weight distribution.",
       "fabric": "CONDITIONAL. Material behavior: drape, compression, wrinkles.",
       "contact": "CONDITIONAL. Body-to-body or body-to-surface physics.",
       "environment_detail": "CONDITIONAL. Key environmental realism anchors.",
-      "moment": "REQUIRED. What makes this feel like a real photograph. Unique per prompt.",
+      "moment": "What makes this feel like a real photograph. Unique per prompt.",
       "_scene_specific_fields": "Add as needed: food, water, steam, crowd, vehicle_interior, props, glassware, screen, controllers, petals, umbrella, etc."
     },
     "rules": {
-      "no_text": "REQUIRED. Boolean. Always true.",
-      "no_perfect_pose": "REQUIRED. Boolean. Always true.",
-      "avoid": "REQUIRED. Array of strings. Minimum 8 scene-specific items. Never copy-paste across prompts.",
+      "no_text": "Boolean. Usually true; false when the brief asks for text.",
+      "no_perfect_pose": "Boolean. Usually true.",
+      "avoid": "Array of strings. Scene-specific items written for this scene rather than reused across prompts.",
       "_optional_rules": "Add as needed: no_ring, aspect_ratio_lock, etc."
     },
 

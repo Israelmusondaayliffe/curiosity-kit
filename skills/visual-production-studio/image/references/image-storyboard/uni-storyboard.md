@@ -1,18 +1,9 @@
 # agent-storyboard recipes
 
 
-## Enforcement
+## Narrative structure
 
-```
-NARRATIVE STRUCTURE:
-Frame 1: [Beat Type] — [What happens]
-Frame 2: [Beat Type] — [What happens]
-...
-Frame 10: [Beat Type] — [What happens]
-
-Logical story progression? ✓/✗
-No repeated beat types? ✓/✗
-```
+Label each frame with its beat type and what happens; frame count follows the request (see [beat methods](beat-methods.md)).
 
 
 ## Step 1: Story Architecture

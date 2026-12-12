@@ -10,12 +10,11 @@ from __future__ import annotations
 from copy import deepcopy
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from typing import Any, Optional
 import uuid
 
 from .models import Graph, RewriteProposal
 from .validation import require_valid_graph, parse_and_validate_rewritten_graph
-from .rewrites import apply_operations, classify_risk, compile_pattern
+from .rewrites import apply_operations, classify_risk
 from .storage import (Store, RuntimeErrorBase, CorruptionError, ApprovalError,
                       canonical, digest, byte_digest, identifier, safe_path,
                       safe_root, now, fault)

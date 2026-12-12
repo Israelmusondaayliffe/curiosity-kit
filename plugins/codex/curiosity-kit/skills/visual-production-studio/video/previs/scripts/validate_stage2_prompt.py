@@ -129,7 +129,6 @@ def main():
     parser.add_argument("--handoff", help="JSON visual-read and actual-upload receipt")
     args = parser.parse_args()
     try:
-        import sys
         text = sys.stdin.read() if args.source == "-" else Path(args.source).read_text()
         mapping = json.loads(Path(args.panel_map).read_text()) if args.panel_map else None
         handoff = json.loads(Path(args.handoff).read_text()) if args.handoff else None

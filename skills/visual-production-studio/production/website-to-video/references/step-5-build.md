@@ -97,7 +97,7 @@ If the storyboard says "fast" pacing: use the stacked-beats pattern below. Do no
 
 **Stacked-beats pattern (fast pacing):**
 
-Each beat composes from whatever primitives the storyboard called for: HTML/CSS, SVG, captured assets, WebGL, Canvas, Three.js, kinetic typography, Lottie, alone or in combination. Narrow no-go: never a full-bleed product-UI screenshot as load-bearing content. Each beat's structure comes from the storyboard's Composition + Accents spec.
+Choose primitives from the storyboard and apply the captured-imagery rule in METHOD.md §3. A staged screenshot can be the clearest product evidence; flat screenshot substitution is not a default.
 
 ```html
 <div
@@ -140,7 +140,7 @@ Each beat composes from whatever primitives the storyboard called for: HTML/CSS,
 </div>
 ```
 
-If you ever find yourself writing `<img src="capture/assets/...">` as a beat's primary visual where the asset is a product-UI screenshot, stop. That's the slideshow pattern this skill exists to break. Build the element from divs and CSS using the brand colors from DESIGN.md. The legitimate `<img>` uses are: (a) the brand logo when it's purely raster, (b) a hero illustration layered as ambient depth behind composed content, (c) a gradient/texture image as a background wash. Never a product UI screenshot as the load-bearing visual.
+Stage a screenshot when it carries the point of the beat; compose UI when it makes the interaction clearer (METHOD.md §3).
 
 ```css
 .beat {
@@ -184,16 +184,44 @@ If the storyboard says "slow" or "cinematic": build each beat as a sub-compositi
 
 For videos with sub-composition beats and scene transitions, `index.html` MUST use `HyperShader.init()`. This is the entire scene orchestration layer. Do NOT try to use registry block sub-compositions (e.g. `compositions/domain-warp-dissolve.html`) for transitions. Those are standalone showcase demos, not how HyperShader works in multi-scene compositions.
 
-Copy the local shader build first:
+### Local shader staging
 
-```bash
-cp packages/shader-transitions/dist/index.global.js <project-dir>/hyper-shader-local.js
+Use this only in the user-authorized project. From your verified dependency record, set `PROJECT_DIR` to that existing absolute directory; `GSAP_FILE` and `SHADER_FILE` to the approved absolute local files; and `GSAP_SHA256` and `SHADER_SHA256` to their previously verified hashes. The shader file is the browser bundle from the selected installed build. See [dependency authority](../DEPENDENCIES.md#local-render-assets-and-registry-authority). If any prerequisite is absent or fails verification, stop without fetching anything.
+
+```sh
+(
+  set -eu
+  blocked() { printf '%s\n' "BLOCKED: $1; no fetch or install attempted" >&2; exit 2; }
+  case ${PROJECT_DIR:-} in /*) ;; *) blocked 'authorized absolute project directory required' ;; esac
+  [ -d "$PROJECT_DIR" ] || blocked 'selected project directory is missing'
+  verify_local() {
+    case "$1" in /*) ;; *) blocked "$3 requires an approved absolute local file" ;; esac
+    [ -f "$1" ] && [ -r "$1" ] || blocked "$3 local file unavailable"
+    node -e 'const fs=require("node:fs"), c=require("node:crypto");
+      const [p,expected]=process.argv.slice(1);
+      const same=/^[0-9a-f]{64}$/i.test(expected) &&
+        c.createHash("sha256").update(fs.readFileSync(p)).digest("hex")===expected.toLowerCase();
+      process.exit(same ? 0 : 1)' "$1" "$2" || blocked "$3 does not match the approved pin"
+  }
+  verify_local "${GSAP_FILE:-}" "${GSAP_SHA256:-}" GSAP
+  verify_local "${SHADER_FILE:-}" "${SHADER_SHA256:-}" HyperShader
+  check_destination() {
+    [ ! -L "$2" ] || blocked "refusing linked destination $2"
+    if [ -e "$2" ]; then
+      [ -f "$2" ] && cmp -s "$1" "$2" || blocked "different content at $2"
+    fi
+  }
+  check_destination "$GSAP_FILE" "$PROJECT_DIR/gsap.min.js"
+  check_destination "$SHADER_FILE" "$PROJECT_DIR/hyper-shader-local.js"
+  [ -e "$PROJECT_DIR/gsap.min.js" ] || cp "$GSAP_FILE" "$PROJECT_DIR/gsap.min.js"
+  [ -e "$PROJECT_DIR/hyper-shader-local.js" ] || cp "$SHADER_FILE" "$PROJECT_DIR/hyper-shader-local.js"
+)
 ```
 
 Full working `index.html` pattern. Every field matters:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="gsap.min.js"></script>
 <script src="hyper-shader-local.js"></script>
 
 <div id="root" data-composition-id="main" data-start="0" data-duration="TOTAL"
@@ -261,12 +289,12 @@ Full working `index.html` pattern. Every field matters:
 
 **Critical: beat host divs must have sequential `data-start` and matching `data-duration`.** Do NOT set `data-start="0"` on all beats. The render engine seeks each beat's GSAP timeline to `global_time - data_start`. At t=10s with `data-start=0`, a 5.5s timeline is seeked past its end and all content disappears.
 
-`data-duration` must match the GSAP `BEAT` constant in the composition (the length of the sub-composition's internal timeline). If the two disagree, animations get cut off.
+Root `data-duration` determines total playback. Each beat host’s authored window must match the manifest and the nested beat’s `BEAT` constant; adjust animation to fit that window, not the reverse.
 
 **Storyboard Beat Timing section** tells you both values. Use them directly:
 
 - `data-start` = "Transition in at:" value from the storyboard
-- `data-duration` = "GSAP duration:" value from the storyboard
+- `data-duration` = reconciled beat duration from the storyboard/manifest
 
 **Font handling:** Common fonts are auto-resolved by the renderer: use `"Inter"` (not `"Inter Variable"`; the compiler only maps the base name), `"Roboto"`, `"JetBrains Mono"`, `"Poppins"`. If a composition uses `"Inter Variable"` it will log compiler warnings and may fall back incorrectly. Always use `"Inter"`. Only brand-specific fonts (GT Walsheim, Aeonik, etc.) need `@font-face`. Check `capture/assets/fonts/`. Hashed filenames are Google Fonts subsets that auto-resolve; recognizable filenames (e.g. `BrandSans-Bold.woff2`) are brand fonts that need `@font-face` declarations.
 
@@ -279,39 +307,28 @@ Full working `index.html` pattern. Every field matters:
 
 The Studio preview server rewrites base URLs to the project root. `../` paths that seem to work locally will 404 in preview and in renders. Add this verbatim to every sub-agent prompt's RULES section.
 
-## 3. Build each composition: USE SUB-AGENTS
+## 3. Build each composition
 
-**Before dispatching, re-read DESIGN.md and STORYBOARD.md.** You wrote these files earlier in the session and you think you remember them. You don't. Not the exact hex values, not the specific font families, not the button border-radius, not the Do's/Don'ts. Re-read them now so you can paste accurate brand rules and beat specs into each sub-agent prompt.
+Parallel beat owners are optional (METHOD.md §5). Build serially when simplest. Give either route the exact brand values, beat timing, adjacent context and selected assets from DESIGN.md and STORYBOARD.md.
 
-**If your runtime supports parallel sub-agents** (Claude Code, Cursor, most agent frameworks): dispatch one sub-agent per beat, 3 to 4× faster than building sequentially. For 3+ beats, always dispatch in parallel. For 1-2 beats, sequential is fine.
-
-**If your runtime does not support parallel sub-agents** (some Codex setups, serial-only models): build sequentially using the same context-packing template below. The template gives each build pass the same context a sub-agent would get: prev/this/next beat + brand values pasted in. Output quality is the same, just slower.
-
-In either case, use the template. Do not skip it and build from memory.
-
-Each sub-agent reads [beat-builder-guide.md](beat-builder-guide.md). It has everything: rules, easing, file references, validation commands. **Do not try to paste all rules into the prompt yourself.** Instead, tell the sub-agent to read the guide file. You paste only the beat-specific context: the storyboard sections, brand values, and asset paths.
+Each sub-agent reads [beat-builder-guide.md](beat-builder-guide.md). It has everything: rules, easing, file references, validation commands. **Do not try to paste all rules into the prompt yourself.** Instead, pass the exact resolved `<METHOD_DIR>/references/beat-builder-guide.md` path directly (relative to the `website-to-video` method directory where `METHOD.md` lives, even in deep plugin installations — never ask the sub-agent to search `$HOME`). You paste only the beat-specific context: the storyboard sections, brand values, and asset paths.
 
 ```
 Build the composition for Beat N. Save to compositions/beat-N-name.html.
 
-FIRST: Locate and read the beat-builder guide. Your CWD is the project directory, so
-the skill lives outside it. Run this to find it:
+FIRST: Read the beat-builder guide at the exact method-relative path provided by the coordinator:
 
-  find "$HOME" -path '*/website-to-video/references/beat-builder-guide.md' -maxdepth 10 2>/dev/null | head -1
+  <METHOD_DIR>/references/beat-builder-guide.md
 
-Read that file end to end. It has your full workflow, all rules, easing vocabulary,
-and file references. Follow its workflow exactly:
+(Do not search $HOME for this file; resolve it directly from the skill/method path.)
+
+Use the parts of the guide relevant to this beat:
   build → lint (`hyperframes lint .`)
         → snapshot (`hyperframes snapshot . --frames 3`)
-        → view contact sheet AND read snapshots/descriptions.md
+        → view contact sheet AND inspect snapshots directly (or read snapshots/descriptions.md when authored locally or via an explicitly authorized vision provider)
         → fix issues
 
-After you finish, the main agent will READ your composition HTML top-to-bottom
-and cross-check it against DESIGN.md and STORYBOARD.md: does the brand bg/accent
-hex actually appear in your CSS, are the captured assets the storyboard called
-for actually referenced, is the headline ≥80px, does the GSAP timeline cover
-the full beat duration. Do the work honestly. Reports of "looks good" without
-the work being done will be caught when the main agent opens the file.
+Report the CSS colors, captured asset paths, headline size against the root canvas floor (80px at 1080p, 53px at 720p), and GSAP coverage. The main agent compares these values to the actual HTML and brief.
 
 ═══ PREVIOUS BEAT (Beat N-1) ═══
 [paste the FULL previous beat section from STORYBOARD.md]
@@ -369,7 +386,7 @@ For each beat:
 - **No `Math.random()`**. Use a seeded PRNG
 - **No bare `gsap.to()`**. All tweens on `tl`, never standalone
 - **No full-screen dark linear gradients**: H.264 banding
-- **Minimum fonts**: 80px+ headlines, 20px+ body
+- **Minimum fonts**: headlines at or above the canvas floor (80px on a 1080px short side, scaled to the root canvas: 80px at 1920×1080, 53px at 1280×720 so 60px passes, 160px at 3840×2160), 20px+ body
 - **WCAG contrast on gradient backgrounds:** The contrast validator samples actual background pixels under the text element. If the background is a gradient image, darker parts of the image make the measured ratio _worse_ when you darken the text color, not better. Fix: either place text over a solid-color zone, or add `data-layout-ignore` attribute to decorative labels that don't need WCAG compliance. Don't blindly darken text color when the background isn't solid.
 
 ## 4. After all compositions are built: reconciliation check
@@ -391,32 +408,25 @@ When you dispatch sub-agents in parallel (one per beat), each sub-agent snapshot
 
 Example: Beat 6's sub-agent took a snapshot at t=25.7s and saw Beat 1's content because Beat 5 didn't exist yet when Beat 6's sub-agent ran. The sub-agent reported this as "shader transition behavior showing previous scene", a plausible-sounding but wrong diagnosis.
 
-**Required after all sub-agents complete:**
+After the beats are integrated, capture evidence from the current composition with the verified installed HyperFrames CLI:
 
 ```bash
-node /<repo-root>/packages/cli/dist/cli.js snapshot <project-dir> --frames <N>
+hyperframes snapshot <project-dir> --frames <N>
 ```
 
 where N follows the snapshot formula: `max(beats × 3, ceil(duration_seconds / 2))`. This is the canonical snapshot that Step 6's DoD uses, not any individual sub-agent's intermediate snapshots.
 
 Sub-agents' snapshots are still useful as per-beat sanity checks, but they are not the deliverable. The post-completion snapshot is. Don't skip it because "the sub-agents already snapshotted."
 
-## 5. Read each beat HTML top-to-bottom: REQUIRED gate before Step 6
+## 5. Record per-beat evidence
 
-**This gate is non-skippable.** "I read it and it looks fine", "the sub-agent confirmed", "the snapshots look right" are NOT acceptable. Snapshots are 3 frames out of 300+ in motion. They hide everything that goes wrong between them.
-
-**Why this gate exists:** Earlier sessions had sub-agents reply "looks good, 0 errors" and the main agent trusted them. That's how videos shipped with mismatched colors, missing logos, headlines too small to read, and SFX firing 1 second late because the agent typed timestamps "by eye" instead of computing them.
-
-For each `compositions/beat-N.html`:
-
-1. **Open the file and read it top-to-bottom.** Not a glance. Not a grep. Read the `<style>` block, then the markup, then the `<script>` block.
-2. **Fill in this evidence block, every line, with quoted values from the file:**
+For each nested file or stacked beat element, check the relevant styles, markup and timing directly. Record the block below once; Step 6 refreshes it only for changed beats and related evidence. Preserve actual checks rather than repeating a full read.
 
 ```
 Beat N: compositions/beat-N-NAME.html
   BG color in CSS:        <hex from line Y>      ← quote the exact line
   Accent color in CSS:    <hex from line Z>      ← quote the exact line
-  Headline font-size:     <px from line>         (≥80? yes/no)
+  Headline font-size:     <px from line>         (≥ canvas floor: 80 at 1080p, 53 at 720p? yes/no)
   Headline font-family:   <stack from line>      (matches DESIGN.md? yes/no)
   @font-face src paths:   <list>                 (each path exists? yes/no)
   Captured assets used:   <full list of paths from <img src=>, inline SVG ids, background-image url()>
@@ -438,7 +448,7 @@ If you cannot fill any line (e.g., "I see no SFX trigger" or "headline font-fami
 
 3. **Open each frame in `snapshots/beat-N/`** and confirm visually that entrance/hold/exit match the storyboard.
 
-**If anything is off, fix it inline (small CSS/GSAP correction) or re-dispatch the sub-agent with the specific problem quoted.** Do not move to Step 6 until every beat has its evidence block filled and PASS.
+Fix the evidenced issue in the smallest place, or hand it back to its assigned beat owner when that route is in use. Record unresolved issues for Step 6; do not claim readiness for a blocking defect.
 
 ### SFX timestamp computation: compute, don't eyeball
 

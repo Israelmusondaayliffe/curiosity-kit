@@ -1,17 +1,9 @@
 # agent-modify recipes
 
 
-## Enforcement
+## Exploration spread
 
-```
-DIVERSITY ASSIGNMENT:
-1. [Edit Axis] — SAFE
-2. [Edit Axis] — INVENTIVE
-...
-10. [Edit Axis] — EXPERIMENTAL
-
-10 different axes? ✓/✗
-```
+If the user asks for a spread of directions, label each by risk level; count follows the request.
 
 
 ## Step 1: Image Analysis

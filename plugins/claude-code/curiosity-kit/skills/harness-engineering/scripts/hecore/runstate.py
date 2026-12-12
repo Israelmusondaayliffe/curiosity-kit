@@ -277,7 +277,9 @@ def status(state_path: Path) -> dict[str, Any]:
     nxt = ("resume: observe fresh state, choose one bounded action, record it with `run step`"
            if state["state"] == "running" and plan_ok else
            "re-plan: the approved plan changed" if not plan_ok else f"ended as {state['state']}")
+    started = _instant(state.get("created_at"))
+    elapsed = int((datetime.now(timezone.utc) - started).total_seconds()) if started else None
     return {"run_id": state["run_id"], "state": state["state"], "unresolved": state["unresolved"],
-            "steps": len(state["steps"]), "launches": state["launches"], "caps": state["caps"],
+            "steps": len(state["steps"]), "elapsed_seconds": elapsed, "launches": state["launches"], "caps": state["caps"],
             "plan_unchanged": plan_ok, "last_step": last, "stop_reason": state.get("stop_reason"), "next": nxt,
             "closeout": closeout(state)}

@@ -4,26 +4,14 @@
 
 This is the quality gate. Before the user sees anything, YOU verify that the video matches the storyboard, the creative direction from Step 2, and DESIGN.md. Deliver something you'd be proud to post with your name on it.
 
-## Definition of Done: required before ANY preview or summary
+## Final check against the brief
 
-**You may not say the video is ready, looks good, or present a preview URL until every item below is checked.** No exceptions. Do not summarize your impressions. Paste the actual evidence for each.
+Before declaring readiness, check the actual artifact against the brief, DESIGN.md and STORYBOARD.md. Reuse Step 5's per-beat evidence; refresh changed beats and adjacent checks. An accessible preview can be shared as incomplete with its exact gaps labeled.
 
-Score each item 1-5. If any item scores below 3, fix it before continuing. **Do not rush these.** Each checkbox is its own pass through the artifacts. Slow down, look at every frame, write the actual observation, not a summary impression.
-
-```
-[ ] Every beat HTML read top-to-bottom    → see "Per-beat file read" below; paste the per-beat verdict
-[ ] Lint: zero errors                     → paste the lint output (not "lint passed")
-[ ] Snapshot taken, N frames confirmed    → state the exact frame count
-[ ] descriptions.md read in full          → quote the WORST frame Gemini described, verbatim
-[ ] Contact sheet viewed cell-by-cell     → for EACH beat, one sentence: what's in frame, what's moving, what brand assets are present
-[ ] No mid-video dark frames              → state explicitly which frames (if any) are dark and why
-[ ] Brand assets actually visible         → for each beat, name which captured SVG / illustration / screenshot is on screen and at what timestamp. If a beat shows zero captured assets, justify why.
-[ ] Audio duration matches video ±0.5s    → paste both numbers
-[ ] animation-map.json generated          → run `node <repo-root>/skills/hyperframes/scripts/animation-map.mjs <project-dir>`; confirm every beat has events listed and no bbox/flag warnings
-[ ] w2h-verify report                     → run `node <repo-root>/skills/website-to-video/scripts/w2h-verify.mjs <project-dir>`; attach the complete output and summarize material results; see "w2h-verify: the source of truth" below
-[ ] Audio + motion verification done      → see "Audio + motion verification" below; played the full preview, confirmed SFX lands at storyboard timestamps
-[ ] Critic sub-agent run                  → paste its single biggest quality gap finding, verbatim
-```
+- Check current-file lint/validation, relevant contrast and visible brand/layout evidence.
+- Attach the full verifier report, preserving failed and incomplete states. If optional external animation-map is absent, record it UNRUN and use runtime seeks and timeline reads for the evidence they provide.
+- For an audiovisual pass, observe actual-speed playback with both motion and sound. Silent frame samples are visual-only, NEVER an audiovisual pass; label any unobserved modality.
+- Fix blocking defects within the task-specific repair budget; hand back the evidence and the next decision if repeated fixes to one cause do not help or require authority outside the brief.
 
 ### w2h-verify: the source of truth
 
@@ -31,22 +19,22 @@ The skill ran for months on agents reading "REQUIRED" and skipping anyway. The v
 
 - **Required artifacts present** (STORYBOARD.md, DESIGN.md, SCRIPT.md, index.html)
 - **Brand visuals used**: at least 1 beat must reference a captured `hero-*`, `image-*`, or `svgs/*.svg` asset (logo doesn't count). Catches the "9% asset usage / brand isn't visually present" failure.
-- **Headline font-size**: per-beat, the largest CSS `font-size` must be ≥80px. Catches the "headlines too small to read" failure that surfaces later as inspect `clipped_text` errors.
+- **Headline font-size**: per-beat, the largest CSS `font-size` must reach the canvas floor: 80px on a 1080px short side, scaled to the root canvas's shorter side (`round(80 × short side ÷ 1080)`, using the root `data-width`/`data-height` in index.html). So the floor is 80px at 1920×1080 or 1080×1920, 53px at 1280×720 (a 60px headline passes) and 160px at 3840×2160. With no usable root size the verifier assumes 1920×1080 and says so in its report. Catches the "headlines too small to read" failure that surfaces later as inspect `clipped_text` errors.
 - **Timeline coverage**: per-beat, GSAP event positions must span ≥70% of the beat's `data-duration`. Catches "webpage not shot" failures where the beat has entrance tweens then goes static.
 - **Shader transitions consistency**: shaders declared in STORYBOARD.md must appear in index.html (with HyperShader runtime present, not just as SFX file references).
 - **SFX timestamp drift**: storyboard `t=X.Xs` vs index.html `data-start=X.X`, picks the closest index timestamp per file for multi-timestamp SFX.
 - **Beat duration consistency**: storyboard's beat ranges (`B4 - Name | 16.600 – 21.000s |`) must match `data-duration` in index.html within ±0.5s. Catches storyboard staleness.
 - **Rendered MP4 existence**: INFO only; flagged when claiming verified motion without rendering.
 
-Run it as the LAST gate in your DoD pass, after fixing everything else:
+Run it as the LAST static gate in your DoD pass, after fixing everything else, resolving `<METHOD_DIR>` directly from this skill's `website-to-video` directory (where `METHOD.md` lives, even in deep plugin installations — never search `$HOME`):
 
 ```bash
-node <repo-root>/skills/website-to-video/scripts/w2h-verify.mjs <project-dir>
+node <METHOD_DIR>/scripts/w2h-verify.mjs <project-dir>
+# or machine-readable JSON:
+node <METHOD_DIR>/scripts/w2h-verify.mjs <project-dir> --json
 ```
 
-(Locate the repo root from a project subdirectory: `find "$HOME" -path '*/skills/website-to-video/scripts/w2h-verify.mjs' -maxdepth 10 2>/dev/null | head -1`.)
-
-**The script's output is static-source evidence, not the deliverable or proof of motion/audio.** Paste the entire report verbatim into your final user-facing summary, in the "What I verified" / "What I did NOT verify" section: the table, the percentages, the FAIL lines. The user will read it directly. You don't get to summarize, simplify, or omit rows.
+**The script's output is static-source evidence, not the deliverable or proof of motion/audio.** Paste the entire report verbatim into your final user-facing summary, in the "What I verified" / "What I did NOT verify" section: the table, the `SUMMARY:` counts (including `PASS`, `FAIL`, `UNKNOWN`, `BLOCKED`, `UNRUN`, and `INFO`), and any FAIL/UNKNOWN/BLOCKED/UNRUN lines. The user will read it directly. You don't get to summarize, simplify, or omit rows.
 
 **If any row says FAIL:**
 
@@ -58,32 +46,20 @@ node <repo-root>/skills/website-to-video/scripts/w2h-verify.mjs <project-dir>
 - Hand-writing your own verification summary that doesn't match the script's output
 - Cherry-picking which rows to include
 - Replacing percentages with adjectives ("most assets used" instead of "8%")
-- Running the script, seeing FAIL, and not mentioning it
+- Running the script, seeing FAIL or exit 3, and reporting a complete PASS
 
-The script's exit code is 0 (all pass) or 1 (one or more fail). If you ship with exit=1, the user knows from the report exactly what they're getting.
+**Exit codes (matching `METHOD.md`, `DEPENDENCIES.md`, and `w2h-verify.mjs`):**
 
-### Per-beat file read
+- `2` = usage / CLI error (missing or invalid arguments, or nonexistent `<project-dir>`)
+- `1` = one or more static verification gates returned `FAIL`
+- `3` = incomplete verification (no `FAIL`, but one or more `UNKNOWN`, `BLOCKED`, or `UNRUN` checks remain — static runs always report `Motion/audio review: UNRUN` and exit `3` until independent playback/seek evidence is attached; never turn an unrun playback into a pass)
+- `0` = all gates pass (unreachable on static-only runs while playback is `UNRUN`)
 
-This is what verification means now: you open each `compositions/beat-N.html` and read it top-to-bottom against DESIGN.md and STORYBOARD.md. Step 5 already required this once before advancing here. Repeat it here as the final check, in case fixes during Step 5 introduced new problems.
+If you ship with exit 1, the user knows from the report what failed; if you ship with exit 3, the user sees which static checks passed and which dynamic/playback checks remain unverified unless backed by separate observed playback evidence.
 
-For each beat, write a per-beat verdict in this form:
+### Reuse the per-beat evidence
 
-```
-Beat N (Ns-Ns), <name>
-  CSS bg: <hex> (DESIGN.md says <hex>, matches: yes/no)
-  CSS accent: <hex> (DESIGN.md says <hex>, matches: yes/no)
-  Headline font-size: <px> (≥80: yes/no)
-  Captured assets referenced: <list of paths from <img>, inline SVG, background-image> (storyboard called for: <list>)
-  GSAP timeline coverage: events from <first t> to <last t>, beat duration <N>s (full coverage: yes/no)
-  Storyboard alignment: <one sentence, does this beat deliver what its STORYBOARD.md section described>
-  VERDICT: PASS / NEEDS FIX (<what specifically>)
-```
-
-The pre-fix-era flow took longer specifically because it caught these problems. Don't trade the careful look for a green checkmark.
-
-**Why this matters:** The natural tendency is to look at a contact sheet, see that content is present, and declare it done. That is not verification. That is pattern-matching to a completion signal. Verification means opening every file the sub-agents produced, reading every line, and reporting the raw result. "Frame 7 at 14.2s shows the Raycast logo SVG drawing its final stroke at 0.85 opacity against #07080A, the headline 'Crush your sprint' has settled in 96px Inter SemiBold below" is evidence. "The video looks great" is not.
-
----
+Use Step 5’s evidence block. Refresh only affected evidence after a change; keep its original-file provenance. Compare snapshot observations to the sampled frames and storyboard; stills cannot establish motion or audio.
 
 ## Lint + Validate + Snapshot
 
@@ -130,20 +106,18 @@ After lint and validate pass, capture snapshot frames to SEE your own output. **
 Scale snapshot count to the video, not a fixed number. Formula: `max(beats × 3, ceil(duration_seconds / 2))`. A 3-beat 10s video: max(9, 5) = 9 frames. An 8-beat 60s video: max(24, 30) = 30 frames. Aim for at least 3 frames per beat: entrance, hold, and near-exit.
 
 ```bash
-# Use the verified installed CLI. Optional cloud descriptions require
-# explicit data-destination/budget authority and secure configured access.
+# Use the verified installed CLI to capture local snapshot frames (no cloud vision required):
 hyperframes snapshot <project-dir> --frames <N>
 
-# Pass a custom question to Gemini instead of the default prompt:
+# Optional: ONLY when the user explicitly selects and authorizes sending frames to a
+# cloud vision provider (such as Gemini) with approved budget and secure credentials:
 hyperframes snapshot <project-dir> --frames <N> \
   --describe "Is the brand logo visible in every beat? Is any beat showing a black or blank frame?"
 ```
 
-Output lands in `<project-dir>/snapshots/`. Gemini writes `snapshots/descriptions.md` automatically.
+Output lands in `<project-dir>/snapshots/`.
 
-**If cloud descriptions are unavailable or unauthorized, use direct image review.** Do not change credential setup just to satisfy this checklist.
-
-**Fallback if Gemini is genuinely unavailable** (no key, key invalid, or quota exhausted): use your own image-reading capability to inspect each frame in `snapshots/` directly. For each frame, write one sentence describing what's on screen. Focus on the dimensions Gemini would catch (blank/dark frames, missing brand assets, text legibility, layout problems). Save these descriptions as `snapshots/descriptions.md` yourself so the rest of the checklist still has a single source of truth. State explicitly in your verdict that descriptions were agent-authored, not Gemini-authored, so the user knows to spot-check.
+**Approved local image review is a first-class primary route — never require Gemini when local inspection is available.** Inspect each frame in `snapshots/` directly with your local image-reading capability (no external transmission, no API key, no credential changes) and write one concrete sentence per frame to `snapshots/descriptions.md` covering blank/dark frames, brand asset presence, text legibility, and layout accuracy. Label `snapshots/descriptions.md` explicitly with its actual author/source (e.g., local direct inspection). Use optional cloud descriptions (such as Gemini) only when explicitly chosen and authorized by the user; do not change credential setup or transmit frames to satisfy this checklist.
 
 **A dark first or last frame is acceptable only if deliberately storyboarded; never assume these are harmless:**
 
@@ -154,14 +128,14 @@ Every other frame described as "black," "blank," "no visible content," or "loadi
 
 **Two required reads. Both, not one. Then a per-beat verdict.**
 
-1. **Read `snapshots/descriptions.md`**: Gemini's objective written analysis of every frame. Read every line. Do not skim.
+1. **Read `snapshots/descriptions.md`** (authored via your approved local frame inspection or, only when explicitly authorized, a selected cloud vision provider). Read every line and keep the author/source explicit. Do not skim.
 
 2. **View `snapshots/contact-sheet.jpg` cell-by-cell.** Not a glance. Look at every cell, name what's in it. Past agents have reported "contact sheet looks good" after a single scan and missed: a beat that was visually black for 80% of its duration, a logo placed off-screen, a headline clipped at the canvas edge, captions running off the bottom. The contact sheet is the only place these failures are visible together. **For each cell, write one sentence: what's in frame, what's moving, which brand assets are present, anything that looks wrong.** If you find yourself wanting to summarize the contact sheet as a whole, stop and go back to cell-by-cell.
 
 After reading both, write a per-beat verdict for every beat:
 
 ```
-Beat 1 (0.0s-4.5s): [what Gemini described] | [what contact sheet shows] | PASS / NEEDS FIX
+Beat 1 (0.0s-4.5s): [frame description observation + source (local or authorized provider)] | [what contact sheet shows] | PASS / NEEDS FIX
 Beat 2 (4.0s-9.5s): ...
 Beat 3 ...
 CTA beat: ...
@@ -169,110 +143,85 @@ CTA beat: ...
 
 A beat PASSES only if:
 
-- Gemini description matches what STORYBOARD.md says should be happening
+- Observed frame descriptions (from local inspection or an authorized vision provider) match what STORYBOARD.md says should be happening
 - Contact sheet shows visible content (not black, not blank, not loading)
 - Brand colors/fonts visible
 - No elements clipped or mispositioned
 
 A beat that "has some content" does not automatically pass. Compare against what was _planned_, not just "something is there."
 
-**If any beat fails: fix it, re-snapshot, re-read descriptions.md, re-write the per-beat verdict from scratch.** Do not carry forward old verdicts after a fix. Re-evaluate everything because fixes can break adjacent beats.
+**If any beat fails: fix it, re-snapshot, and refresh the affected beat and neighbours.** Keep compatible observations for unchanged beats.
 
-**Keep iterating until every beat passes.** There is no time limit. A video with one black CTA beat is not done.
+**Task-specific review and repair limits (not a global round count):** Fix blocking defects (such as a black CTA beat, missing assets, broken sync, or clipped headlines) before claiming the video is ready, and set review/repair limits **per task** based on beat count, defect severity, user time/cost constraints, and whether each pass produces measurable improvement — never run an unbounded "no time limit" loop and never apply one rigid global round count to every project. If a defect stops improving or hits the task's practical budget, stop iterating and report the exact remaining defect, timestamp, and evidence in "What I did NOT verify".
 
-## Critic Sub-Agent: do not skip
+## Optional critic
 
-**This is not optional. Run it after your per-beat verdicts all pass, before you start preview.**
+Use one fresh reviewer when an independent view would materially help against the brief and the user’s review budget supports it. Give them the actual draft and written criteria; ask for the biggest evidence-linked gap, if any. Do not prime a failure or replace the final checks above. Apply a warranted fix, or record why it was declined.
 
-Spawn a sub-agent with this exact prompt:
+## Audio + motion verification: actual-speed playback vs. partial visual checks
 
-```
-You are a senior motion designer and creative director reviewing a brand video before it ships. You have high standards and have seen hundreds of these.
+Snapshots and extracted PNGs are silent stills. 18 PNG snapshots from a 30s 30fps video = 18/900 = 2% of frames; even a silent 5fps sample from a rendered MP4 covers only 150/900 = 16.7% of frames and **zero audio**. **Never call a static snapshot or silent frame sample (including 5fps PNG extracts) an audiovisual pass.**
 
-Read these files:
-- STORYBOARD.md (what was planned)
-- DESIGN.md (brand rules)
-- snapshots/descriptions.md (what Gemini sees in each frame)
-- snapshots/contact-sheet.jpg (view it)
+### Full audiovisual PASS (only route that verifies both motion and audio): Actual-speed 1.0× visual+audio playback
 
-Score each dimension 1-5. Be specific. Name the beat and timestamp for every problem you identify.
-
-1. **Beat execution** (1-5): Does every beat deliver what STORYBOARD.md planned? Name any beat that underdelivers and what exactly is wrong.
-2. **Brand accuracy** (1-5): Does this feel made for THIS brand specifically, or could it be for any company? Name one element that is distinctly on-brand and one that is generic.
-3. **Captured asset utilization** (1-5): The user captured the brand's actual SVG logos, hero illustrations, and screenshots into `capture/assets/`. Are they on screen in this video, or did the agents recreate everything from divs and CSS? List which captured assets appear in which beats. If beats are missing them, flag it. A video that recreates everything in CSS is generic, not branded.
-4. **Visual quality** (1-5): Any blank frames, clipped text, centering failures, invisible elements? Cite exact frame timestamps.
-5. **Motion design** (1-5): Do animations feel intentional and polished, or default and mechanical? Name the weakest transition and why.
-6. **CTA beat** (1-5): Is the final beat clear, centered, readable, and does it hold long enough? Describe exactly what is visible on the CTA frame.
-
-End with: What is the single most important fix before this ships? Name the beat, the element, and the specific change.
-
-If you cannot find any problems and want to score everything 4-5, you are not looking hard enough. Look again.
-```
-
-Read every score. Fix anything below 3 before showing the user. If the CTA scores below 3, fix the CTA. Do not rationalize low scores as "the user can decide."
-
-## Audio + motion verification: three paths, pick one
-
-Snapshots are silent stills. 18 PNG snapshots from a 30s 30fps video = 18/900 = 2% of frames. The other 98%, including all motion, all transitions, all audio, is unverified by snapshots alone. "Confirmed via snapshot" is not coverage.
-
-You MUST do ONE of these three paths before declaring done:
-
-### Path 1 (preferred): Play the preview
-
-Open the Studio URL in a browser via Playwright (or another browser tool you have). Play start-to-end at 1.0× speed (NOT scrubbed). Confirm:
+Play the full preview (or rendered video) front-to-back at **actual 1.0× speed** with **both visuals and audio observed** — either via a supported browser/player with working audio observation or manual watch-and-listen playback (NOT scrubbed, and NOT silent headless playback alone):
 
 ```
-[ ] Played full video front-to-back at 1.0×, actually played, not scrubbed
+[ ] Played full video front-to-back at 1.0× with both visuals and audio observed (not scrubbed, not silent)
 [ ] For each SFX in STORYBOARD.md: sound lands at the visual moment within ±0.1s
     (Beat N SFX `<file>`: storyboard says t=<x>s → heard at t=<y>s → drift <z>s)
-[ ] Narration delivers the right line per beat (no off-by-one or missing lines)
+[ ] Narration delivers the right line per beat (no off-by-one, mispronunciation, or missing lines)
 [ ] No moments where audio is present but visual is mid-transition unintentionally
-[ ] Audio audible and not clipped/peaked
+[ ] Audio audible and not clipped/peaked; motion and transitions smooth at full frame rate
 ```
 
-### Path 2: Render a low-res MP4 and read it frame-by-frame
+If browser playback is visual-only (no audio listening capability in the session), record visual motion as observed in playback and keep audio listening explicitly **UNRUN** in the disclosure below.
 
-When Playwright isn't available, render at 540p (fast, ~30s for a 30s video) and read the MP4:
+### Optional visual-only check (NOT an audiovisual pass): Render a check MP4 and inspect sampled frames
+
+When real-time visual+audio playback isn't available in this session, you may still render a 540p check clip using the verified installed HyperFrames CLI and inspect sampled frames (e.g. 5fps via `ffmpeg -i <mp4> -r 5 frames/frame-%04d.png`) to catch mid-beat visual glitches, black frames, or visual-only transition breaks:
 
 ```bash
-node /<repo-root>/packages/cli/dist/cli.js render <project-dir> \
+hyperframes render <project-dir> \
   --width 960 --height 540 --quality medium
 ```
 
-Then sample the resulting MP4 at minimum 5fps (use `ffmpeg -i <mp4> -r 5 frames/frame-%04d.png` if needed). Read those frames sequentially. For each SFX moment in STORYBOARD.md, find the corresponding frame and confirm the visual matches.
+**Strict boundary:** Silent 5fps (or any rate) PNG frame samples inspect sampled visuals only — they **cannot** verify audio audibility, mix levels, clipping, narration pronunciation/sync, SFX timing, or full-rate motion between sampled frames. Running this visual-only check does **NOT** pass `Audio + motion verification` and MUST be paired with the deferred disclosure below listing audio and full-rate playback as **UNRUN**.
 
-### Path 3 (last resort): Explicit deferred disclosure with quantified gap
+### Deferred audiovisual disclosure (REQUIRED whenever 1.0× visual+audio playback was not run)
 
-If neither Path 1 nor Path 2 is possible in this session, your final summary MUST contain this verbatim:
+Whenever actual-speed 1.0× visual+audio playback was not observed in this session (including when only snapshots or silent 5fps rendered frame samples were inspected), your final summary MUST include this verbatim block with exact numbers:
 
 ```
-**Audio + motion verification: NOT POSSIBLE in this session.**
-- Snapshots cover: <N> frames out of <video_duration × fps> total (<percentage>% coverage)
-- NOT verified: motion between snapshots, SFX/visual timing alignment, shader transition smoothness, audio mix levels, narration sync to beats
-- Recommended user action: open the preview URL above and play start-to-end; flag anything that feels off
+**Audio + motion verification: UNRUN / PARTIAL in this session (not an audiovisual pass).**
+- Visual frames inspected: <N> frames out of <video_duration × fps> total (<percentage>% coverage; state snapshots vs. silent 5fps samples)
+- NOT verified: actual-speed 1.0× visual+audio playback, full-rate motion between sampled frames, SFX audibility and audiovisual sync, audio mix levels/clipping, spoken narration intelligibility and sync
+- Recommended user action: play the verified preview URL or rendered video start-to-end at 1.0× with audio on; flag anything that feels off
 ```
 
 **Forbidden everywhere:**
 
+- Calling static snapshots or silent 5fps PNG extracts an audiovisual pass
+- Claiming audio was verified from silent browser playback, `ffprobe` stream presence, or frame-timestamp math alone
 - "Confirmed via snapshot" or "snapshots look right" as audio/motion evidence
 - "Preview is running, looks good" without actually playing it
-- Path 3 disclosure that omits the quantified coverage gap (the percentage is mandatory)
+- Deferred disclosure that omits the quantified coverage gap (the percentage is mandatory) or hides that audio was unverified
 
-## Preview (always do this)
+## Preview (when requested or as a verified review step)
 
-Always start the preview so the user can see and scrub through the project:
+When an editable preview is requested (or helpful before a separate export), start the preview with the verified installed CLI:
 
 ```bash
 hyperframes preview
 ```
 
-The Studio URL is the deliverable. In your final response, always include it:
+Verify that the user can actually reach the preview before presenting a Studio URL — cloud or container `localhost` is not automatically the user's `localhost`. When reachable, include the actual port and project name from the preview command output:
 
 ```text
 http://localhost:<port>/#project/<project-name>
 ```
 
-Use the actual port and project name from the preview command output. Do NOT present `index.html` as the project link. That's the source file. The user-facing project is the running Studio preview.
+Do NOT present `index.html` as a running preview link. If the preview is inaccessible, disclose that. Export only when the user requested or authorized it.
 
 ### Honest disclosure: REQUIRED in your final summary
 
@@ -287,8 +236,8 @@ Your final message to the user MUST end with these two sections, even if everyth
 
 **What I did NOT verify (spot-check these):**
 - <one bullet per item you skipped, deferred, or could not complete, and why>
-  (e.g. "Audio + motion verification deferred, no Playwright in this session. SFX timing is computed but unconfirmed in playback.")
-  (e.g. "animation-map.json skipped, script not found at expected path; manually confirmed timeline coverage in per-beat reads instead.")
+  (e.g. "Audio + motion verification UNRUN: no 1.0× visual+audio playback in this session (18 snapshots / 2.0% of frames; silent frame samples do not verify audio). SFX timing is computed but unconfirmed in playback.")
+  (e.g. "animation-map check UNRUN: optional external helper not installed; verified timeline coverage via per-beat reads and runtime seeks instead.")
   (e.g. "Beat 5 has a 0.4s window where the doc card is visible but contents are still opacity 0. Sub-agent flagged it, I chose not to fix because it was below my threshold; worth your eye.")
 ```
 
@@ -303,13 +252,15 @@ The user reads this section to know what to spot-check.
 
 Lying or omitting here is worse than skipping a check honestly. A short user spot-check beats a hidden broken video every time.
 
-## Render (on-demand only)
+## Render / Final Export (match the user's request)
 
-**Do NOT render automatically.** Preview is the delivery. The user scrubs, spots tweaks, and you iterate. Rendering takes minutes per pass and is wasted if the user wants changes.
+Follow the user's requested deliverable (aligned with `METHOD.md`):
 
-Only render when the user **explicitly asks**: "render it", "make the final", "export the MP4", "I'm happy, produce the file."
+- **When the user requests a finished video or final export** (e.g., "render it", "make the final", "export the MP4", "deliver a finished video"): **run the export when supported** using the verified installed HyperFrames CLI and explicit flags, then probe and inspect the fresh rendered media (duration, dimensions, frame rate, codecs, streams, and representative frames/audio) before delivery. Do not stop at a preview URL or refuse export when the user asked for a finished export.
+- **When the user requests only a preview, plan, or editable source**: do NOT render automatically — deliver the verified preview/source and offer rendering as a next step.
+- **When a requested export is unsupported** (missing verified renderer, browser, or FFmpeg): report the exact missing dependency as `BLOCKED`/`UNRUN` rather than treating preview or an unprobed `.mp4` filename as a finished export.
 
-When rendering, **always specify quality and resolution explicitly.** Don't use defaults silently. Pick the right settings for the use case and tell the user what you're rendering:
+When rendering, **always specify quality and resolution explicitly** (using verified flags for the installed version). Don't use defaults silently. Pick the right settings for the use case and tell the user what you're rendering:
 
 ```bash
 # Standard quality, 1080p landscape (default for most videos)

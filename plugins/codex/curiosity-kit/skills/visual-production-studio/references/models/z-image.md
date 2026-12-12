@@ -13,7 +13,7 @@ new_current_discovery
 Owner example uses a detailed visible scene with bilingual quoted text. Turbo guidance_scale0; nine scheduler steps for eight DiT forwards. Do not add conventional CFG negatives to Turbo from base behavior.
 
 ### Controls
-Owner distinguishes base Z-Image with CFG/negative prompting from Turbo. HostedTurbo isT2Ionly,oneoutput,up to 2048² per catalog.
+Owner distinguishes base Z-Image with CFG/negative prompting from Turbo. Hosted Turbo is T2I only, one output, up to 2048² per catalog.
 
 ### Guide gap
 Model card usage/example available; no dedicated full craft guide read. Omni-Base and Edit listed to-be-released, not treated as available current routes.

@@ -2,7 +2,7 @@
 
 # Seedance Technical Patterns
 
-Production patterns for Seedance prompts, updated for Seedance 2.5 as the primary target. Use these to harden BUILD and ANIMATE output. Selected-version platform facts and limits live in the [current Seedance profile](../../../references/models/seedance.md); the [complete Seedance method](../../methods/seedance.md) governs recipe selection and optimizer use. Full prompt scaffolds live in `../assets/seedance-25-templates.md`.
+Production patterns for Seedance prompts, updated for Seedance 2.5 as the primary target. Use these to harden BUILD and ANIMATE output. Selected-version platform facts and limits live in the [current Seedance profile](../../../references/models/seedance.md); the [complete Seedance method](../../methods/seedance.md) governs recipe selection and optimizer use. Build a full prompt from these patterns and the matching recipe in `../assets/animation-recipes/`; write the scaffold for the shot in hand rather than reusing a fixed template.
 
 ## Timeline Brackets
 

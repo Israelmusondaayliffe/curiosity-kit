@@ -27,7 +27,7 @@ The example is synthetic, not a real researched fact. Use `--help` or command `-
 - `scope`, `sources`, `claims`, `findings` as below
 - Optional `public_metadata` and `derivation` only
 
-All object fields are explicitly enumerated. Unknown fields, duplicate JSON keys/IDs, nonfinite numbers, wrong types, impossible dates, invalid versions, unsafe IDs/links and dangling evidence references are errors. Convert useful donor fields into the supported provenance structures or retain the original as a clearly private legacy artifact; never silently discard useful evidence. This is a new versioned normalized record, not compatibility with the old donor dataclass/agent JSON.
+All object fields are explicitly enumerated. Unknown fields, duplicate JSON keys/IDs, nonfinite numbers, wrong types, impossible dates, invalid versions, unsafe IDs/links and dangling evidence references are errors. Convert useful legacy fields into the supported provenance structures or retain the original as a clearly private legacy artifact; never silently discard useful evidence. This is a new versioned normalized record, not compatibility with the older dataclass/agent JSON format.
 
 ### Scope
 
@@ -101,6 +101,8 @@ Scope file is exactly the run scope object. Add optionally accepts `--schedule T
 Revisions are global for this store’s watch configuration. Every mutation except new add requires `--expected-revision`; add can also supply it. Atomic creation of the next numbered full snapshot is a compare-and-swap commit: concurrent writers for the same revision cannot both succeed. Stale revision fails and prior snapshots remain. Reload state before retrying. No lock stealing or stale-PID guess. Ordinary removal archives, never deletes runs/history; restore is reversible.
 
 `watch record NAME RUN_ID` binds an existing validated run without collecting anything. Query/entity/selection/lane outcomes/window mismatch requires `--relationship 'Describe changed scope and limits'`; exact absolute window differences also require it. Recording already-bound run is unchanged. Saving a schedule is not a registered automation; use actual supported host tools only when authorized.
+
+[assets/watch-state.example.json](../assets/watch-state.example.json) shows one saved watch snapshot (revision 1). `validate` checks run records, so it rejects this file; `watch list` reads snapshots like it from the store.
 
 `delta BEFORE AFTER --root STORE` compares exact run IDs. Entity, query, selection/cap, source lane health, timezone/boundary and window duration must be comparable. Failed/partial/incompatible comparisons return comparable false/status unverifiable. Comparable results have categories added/continuing/changed/not_observed/aged_out/unverifiable with source IDs and URL. Identity is lane+URL+origin, not mutable title. Body/title/metric/date differences are mechanical changed. Missing body is unverifiable. Aged-out requires publication in the before interval and before the after interval; a source already old in both cannot age out. Not-observed is not removal/disappearance. No change of factual truth or quality is inferred.
 

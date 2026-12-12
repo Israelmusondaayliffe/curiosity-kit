@@ -2,7 +2,7 @@
   "name": "curiosity-kit",
   "version": "0.1.4",
   "description": "Curiosity Kit, the ever-curious: independent domain skills, each with its own playbooks, references and tools.",
-  "author": {"name": "Curiosity Kit contributors"},
-  "keywords": ["harness", "skills", "personal"],
+  "author": {"name": "Original author"},
+  "keywords": ["skills", "research", "writing", "coding", "workflows"],
   "skills": "./skills/"
 }

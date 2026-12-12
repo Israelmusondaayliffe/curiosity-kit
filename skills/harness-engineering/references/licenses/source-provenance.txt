@@ -1,6 +1,6 @@
 # Source provenance
 
-Writing Enforcer is the canonical owner of the merged private writing capability.
+These sources supplied the writing-pattern families now in `references/unslop-method.md` and `scripts/hecore/unslop_patterns.py`, through the earlier Writing Enforcer capability that merged them.
 
 ## Merged sources
 
@@ -11,6 +11,4 @@ Writing Enforcer is the canonical owner of the merged private writing capability
 - `avoid-ai-writing`, copyright 2026 Conor Bronsdon, MIT. It remains a cited source for the extended pattern catalog.
 - `Wikipedia:Signs of AI writing`, by its Wikipedia contributors, revision `1371562925`, CC BY-SA 4.0. The local pattern taxonomy adapts and extends its categories for production writing.
 
-The retired loose folders remain in the dated rollback backup recorded by the consolidation receipt. They are not independent active routes after successful release.
-
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream URLs, copyright notices, license terms, and the separate share-alike license that applies to the adapted taxonomy.
+See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for upstream URLs, copyright notices, license terms, and the separate share-alike license that applies to the adapted taxonomy.

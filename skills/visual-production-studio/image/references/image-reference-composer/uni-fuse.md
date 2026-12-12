@@ -1,17 +1,9 @@
 # agent-fuse recipes
 
 
-## Enforcement
+## Exploration spread
 
-```
-DIVERSITY ASSIGNMENT:
-1. [Fusion Strategy] — SAFE
-2. [Fusion Strategy] — INVENTIVE
-...
-10. [Fusion Strategy] — EXPERIMENTAL
-
-10 different strategies? ✓/✗
-```
+If the user asks for a spread of directions, label each by risk level; count follows the request.
 
 
 ## Step 1: Reference Role Mapping

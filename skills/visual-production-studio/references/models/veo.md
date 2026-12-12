@@ -28,16 +28,16 @@ Retain version-labelled historical prompt patterns without an active execution p
 Veo2 edit or silent-video features must not be relabelled Veo3/3.1. Veo2 complete current status not independently audited here.
 
 ### Primary evidence
-- [Gemini API deprecations](https://ai.google.dev/gemini-api/docs/deprecations). primary lifecycle table opened Publication/update: not established. Access: 2026-10-09.
-- [Google enterprise Veo 3 model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-0-generate). primary model page opened Publication/update: not established. Access: 2026-10-09.
-- [Gemini API Veo guide](https://ai.google.dev/gemini-api/docs/veo). primary guide body opened; mode and limit sections inspected Publication/update: not established. Access: 2026-10-09.
+- [Gemini API deprecations](https://ai.google.dev/gemini-api/docs/deprecations). primary lifecycle table opened. Publication/update: not established. Access: 2026-10-09.
+- [Google enterprise Veo 3 model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-0-generate). primary model page opened. Publication/update: not established. Access: 2026-10-09.
+- [Gemini API Veo guide](https://ai.google.dev/gemini-api/docs/veo). primary guide body opened; mode and limit sections inspected. Publication/update: not established. Access: 2026-10-09.
 
 ## 3.1, 3.1 Fast, 3.1 Lite
 
 Surface: Gemini API
 
 ### Status
-Preview IDs; earliest shutdown 2026-10-22; recommended successor is a different family
+Preview IDs. As of 9 October 2026: earliest shutdown 2026-10-22, now past; confirm current status. Recommended successor is a different family.
 
 ### Source preservation
 Explicit Stage-2 Veo3.1 target
@@ -64,17 +64,17 @@ Subject, action, context, style and cinematography; separately describe dialogue
 Lite support differs between Gemini and enterprise docs; verify selected route. Arbitrary video reference/edit is not established by Veo extension support. Two-day output retention in guide; downloading is a distinct authorized action.
 
 ### Primary evidence
-- [Gemini API Veo guide](https://ai.google.dev/gemini-api/docs/veo). primary guide body opened; mode and limit sections inspected Publication/update: not established. Access: 2026-10-09.
-- [Gemini API deprecations](https://ai.google.dev/gemini-api/docs/deprecations). primary lifecycle table opened Publication/update: not established. Access: 2026-10-09.
-- [Google video prompt guide](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide). primary page body opened Publication/update: not established. Access: 2026-10-09.
-- [DeepMind Veo prompt guide](https://deepmind.google/models/veo/prompt-guide/). primary page body opened Publication/update: not established. Access: 2026-10-09.
+- [Gemini API Veo guide](https://ai.google.dev/gemini-api/docs/veo). primary guide body opened; mode and limit sections inspected. Publication/update: not established. Access: 2026-10-09.
+- [Gemini API deprecations](https://ai.google.dev/gemini-api/docs/deprecations). primary lifecycle table opened. Publication/update: not established. Access: 2026-10-09.
+- [Google video prompt guide](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide). primary page body opened. Publication/update: not established. Access: 2026-10-09.
+- [DeepMind Veo prompt guide](https://deepmind.google/models/veo/prompt-guide/). primary page body opened. Publication/update: not established. Access: 2026-10-09.
 
 ## 3.1 GA, 3.1 Fast GA
 
 Surface: Google enterprise API
 
 ### Status
-GA; retirement date November 17 2026 or later shown on model page
+GA. As of 9 October 2026 the model page showed retirement on November 17 2026 or later, now past; confirm current status.
 
 ### Source preservation
 Surface-specific counterpart, never merged with preview aliases
@@ -99,8 +99,8 @@ Apply model-specific Google video prompt guide, then validate enterprise control
 Enterprise lifecycle is independent of Gemini preview retirement. Model-page internal Lite modality/extension inconsistencies unresolved.
 
 ### Primary evidence
-- [Google enterprise Veo 3.1 model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate). primary model page opened Publication/update: 2026-10-09. Access: 2026-10-09.
-- [Google video prompt guide](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide). primary page body opened Publication/update: not established. Access: 2026-10-09.
+- [Google enterprise Veo 3.1 model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate). primary model page opened. Publication/update: 2026-10-09. Access: 2026-10-09.
+- [Google video prompt guide](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/video-gen-prompt-guide). primary page body opened. Publication/update: not established. Access: 2026-10-09.
 
 
 ## Version-specific authoring examples

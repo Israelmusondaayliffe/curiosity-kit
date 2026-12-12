@@ -162,6 +162,8 @@ ask_secret() {
 # Supports spaces, $, #, backslashes and double quotes. Apostrophe/CR/LF require
 # the human's target-parser-aware editor/tool; reject before creating any file.
 # Never shell-escape dotenv, source it, follow a symlink or truncate in place.
+# Call it as `write_env KEY "$VALUE" || SKIPPED+=("KEY (not written)")` so a
+# rejected value is reported by finish instead of stopping the whole wizard.
 write_env() {
   local key="$1" value="$2" tmp mode="600" before="missing" line rhs
   _valid_key "$key" || { warn "invalid variable name"; return 1; }
@@ -190,6 +192,7 @@ write_env() {
     mode=$(stat -c '%a' "$ENV_FILE" 2>/dev/null || stat -f '%Lp' "$ENV_FILE") || return 1
     before=$(cksum < "$ENV_FILE") || return 1
   fi
+  _cleanup # Remove a temp left by an earlier failed write before making another.
   tmp=$(mktemp "${ENV_FILE}.wizard.XXXXXX") || return 1
   _WIZARD_TMP="$tmp"
   chmod "$mode" "$tmp" || return 1
@@ -296,8 +299,8 @@ step "On the API keys page, copy the Publishable key (starts pk_test_)."
 ask STRIPE_PUBLISHABLE_KEY "Paste the publishable key:"
 step "Click 'Reveal test key' on the Secret key row, then copy it."
 ask_secret STRIPE_SECRET_KEY "Paste the secret key:"
-write_env STRIPE_PUBLISHABLE_KEY "$STRIPE_PUBLISHABLE_KEY"
-write_env STRIPE_SECRET_KEY "$STRIPE_SECRET_KEY"
+write_env STRIPE_PUBLISHABLE_KEY "$STRIPE_PUBLISHABLE_KEY" || SKIPPED+=("STRIPE_PUBLISHABLE_KEY in $ENV_FILE (not written)")
+write_env STRIPE_SECRET_KEY "$STRIPE_SECRET_KEY" || SKIPPED+=("STRIPE_SECRET_KEY in $ENV_FILE (not written)")
 set_secret STRIPE_SECRET_KEY "$STRIPE_SECRET_KEY"   # CI needs this one
 # ──────────────────────────────────────────────────────────────────────────
 

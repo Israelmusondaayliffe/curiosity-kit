@@ -88,14 +88,6 @@ When the task requires alternatives, make each a usable complete option with its
 
 Do not generate extra alternatives merely to fill a quota. A small claim audit or a clear factual memo often needs one direct result.
 
-## Inspect before review
-
-Read the artifact through five lenses:
-
-1. **Brief:** all questions, sections, constraints and requested outputs are fulfilled.
-2. **Evidence:** final factual wording stays within support; citations and figures match actual sources.
-3. **Reasoning:** assumptions, alternatives, causal limits and reconsideration conditions are visible.
-4. **Reader:** concepts arrive before use and the intended decision/action is possible.
-5. **Language:** prose is clear and complete without invented promises, certainty or voice.
+## Hand off to review
 
 When a file deliverable requires a traceable evidence record, keep it in the [evidence contract](../references/evidence-contract.md) format and run its checker on the final artifact. A checker finding can reveal a broken link between declared IDs; a passing record cannot establish that your final prose is true or complete. Review the actual draft using [review and repair](review-and-repair.md), then perform final [verification and delivery](verify-and-deliver.md).

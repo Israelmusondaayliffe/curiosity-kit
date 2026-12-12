@@ -153,6 +153,6 @@ Return the strongest supported conclusion, relevant counterevidence, exact artif
 
 ## 6. Recheck the whole affected outcome
 
-For every repair, replay the original case, the focused regression and the adjacent behavior the change could break. For redesign, capture the new real render under the same relevant conditions as before and replay the affected flows. For refactor, keep the agreed parity criterion; for intentional redesign, compare with the selected design tolerances rather than demand unchanged pixels.
+For redesign, capture the new real render under the same relevant conditions as before and replay the affected flows. For refactor, keep the agreed parity criterion; for intentional redesign, compare with the selected design tolerances rather than demand unchanged pixels.
 
 Remove only this task's temporary instrumentation/experiments and verify protected changes survived. Pass the exact candidate, findings, before/after artifacts, checks and gaps to [verify](verify.md). Explain the symptom, supported cause, scoped change, actual result and remaining qualification in plain language. A read-only diagnosis can be complete without a patch; an unobserved repair cannot be called a verified fix.

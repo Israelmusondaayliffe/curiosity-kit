@@ -67,7 +67,7 @@ The paths illustrate invocation; use real resolved authorized paths. Python 3.9+
 
 Inspect the returned findings. A schema error, an unresolved review, a stale artifact hash and a semantic claim failure are different problems. Fix the underlying fact or perform the missing check; do not manipulate metadata to obtain exit 0. When recording a real review, bind it to the actual artifact and honest verdicts. A declared reviewer name or passing status is not independent evidence of a review.
 
-Canonical Markdown markers help detect unknown declared references, but cannot find every unsupported sentence. Other formats receive only file-presence/identity checks from this helper. It cannot certify truth, source independence, comprehensive claim coverage, correct arithmetic, live freshness, visual quality, authorization, consent or delivery. For tasks without a required shipped-checker gate, equivalent user records can be checked manually with that limitation stated; no dummy `deliverable.md` or copied shadow document is required. If the gate is required and the checker cannot run, useful work may continue, but that gate remains incomplete.
+Canonical Markdown markers help detect unknown declared references, but cannot find every unsupported sentence. Other formats receive only file-presence/identity checks from this helper. The contract lists what the helper cannot certify. For tasks without a required shipped-checker gate, equivalent user records can be checked manually with that limitation stated; no dummy `deliverable.md` or copied shadow document is required. If the gate is required and the checker cannot run, useful work may continue, but that gate remains incomplete.
 
 ## Package the useful result
 
