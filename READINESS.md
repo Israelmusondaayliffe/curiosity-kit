@@ -10,6 +10,20 @@ Original contributions are MIT-licensed under LICENSE. Third-party notices and t
 
 Private plans, qualification runs, conversation evidence, evaluation archives and historical development files are excluded from this public tree. The source edition keeps that evidence privately. The public repository began with a new clean root; the private review ancestry and unsanitized seed were not imported.
 
+## Version 0.1.5
+
+This release changes only the version number. The December 12, 2026 refinements were published as 0.1.4, the same number as the November 27 release. Claude Code and Codex compare version numbers, so a November 27 installation reported itself as current and kept the older files. Version 0.1.5 carries the same skill content under a new number, so the standard update commands deliver it.
+
+The December 12 refinements:
+
+- Harness Engineering gained an Unhobble playbook for instructions that now hold capable models back. Its plain route needs no code: the AI shows each proposed change and why, and nothing changes until the user says yes to that group. A local scanner reports candidate patterns.
+- LoopKit gained recovery and duplicate-effect checks for interrupted work.
+- Instructions across the skills were simplified after a review of both editions, keeping approval, safety and explicit-selection rules.
+- Publication writing keeps two independent reviewers.
+- The video tools and guides agree on headline sizing, local dependencies and the limits of automated playback checks.
+- Verified credits are preserved, and uncleared text and assets stay excluded.
+- The hook notes describe the locally verified Codex hook run.
+
 ## Version 0.1.4
 
 This release repairs four findings from the review of release f36c937.

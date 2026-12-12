@@ -61,7 +61,7 @@ Install Curiosity Kit for me from https://github.com/Israelmusondaayliffe/curios
 
 The package is [curiosity-kit-chatgpt.zip](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-chatgpt.zip). The AI can fetch it directly; you do not need to download it before asking.
 
-If the AI needs you to complete an upload, it should guide you through the controls available in your account. Eligible workspace owners and administrators can use **Admin console > select workspace > Plugins > Add > Upload plugin**. Access varies by account, workspace and role. See [OpenAI's upload guidance](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+If the AI needs you to complete an upload, it should guide you through the controls available in your account. In a personal account, open **Plugins** in ChatGPT on the web or in the ChatGPT desktop app, choose **Add**, then **Upload plugin archive**. Eligible workspace owners and administrators can use **Admin console > select workspace > Plugins > Add > Upload plugin**. Access varies by account, workspace and role. See [OpenAI's upload guidance](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
 You should end with Curiosity Kit installed and selected in a fresh Work chat. A downloaded file or chat attachment alone does not establish installation. Use the check below to confirm skill loading.
 
@@ -76,6 +76,34 @@ Install Curiosity Kit for me from https://github.com/Israelmusondaayliffe/curios
 The package is [curiosity-kit-claude.zip](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-claude.zip). The AI can fetch it directly. If it needs you to complete the upload, the custom-plugin controls are under **Customize > Plugins** on supported paid plans. A repository alternative is **Plugins > Add > Add marketplace > Add from a repository** with `Israelmusondaayliffe/curiosity-kit`; organisation policies may restrict sources.
 
 You should end with Curiosity Kit installed and Chief of Staff available in a fresh session. Claude chat supports skill instructions, while hooks and sub-agents require Cowork or Claude Code. Supported account-installed plugins can sync to Claude Code; check the actual Code session before relying on that. See [Anthropic's plugin guidance](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
+
+## Update to a new version
+
+Version 0.1.5 carries the December 12, 2026 changes. An installation made before that date shows version 0.1.4. Paste the message for your app.
+
+Claude Code:
+
+```text
+Update Curiosity Kit. Run:
+
+claude plugin marketplace update curiosity-kit
+claude plugin update curiosity-kit@curiosity-kit
+
+Then run claude plugin list and confirm the new version. If it still shows the old version, uninstall the plugin and install it again from the same marketplace. Preserve my other plugins and settings. Tell me when to open a fresh session.
+```
+
+Codex:
+
+```text
+Update Curiosity Kit. Run:
+
+codex plugin marketplace upgrade curiosity-kit
+codex plugin add curiosity-kit@curiosity-kit
+
+Then run codex plugin list and confirm the new version. If it still shows the old version, remove the plugin and add it again from the same marketplace. Preserve my other plugins and settings. Tell me when to open a fresh session.
+```
+
+ChatGPT Work and the Claude app: replace the uploaded plugin with the current ZIP from this repository. Use **Upload new version** on the plugin's edit page where your app offers it. Otherwise uninstall and delete the old plugin, then upload the new ZIP, so only one copy remains. A repository marketplace in the Claude app updates from its source; check its version after syncing.
 
 ## Ask the AI for help
 
@@ -103,13 +131,14 @@ For your next task, give the desired result, source material, constraints and pe
 - **A command failed.** Give the AI the error and ask it to diagnose that error. Do not paste passwords or tokens.
 - **A tool is missing.** Memory needs a separately installed Claude Mem engine. Browser checks need a browser. Image or video generation needs an available provider. Installation does not supply those services.
 - **A hook did not run.** Check its registration, trust and execution in that host. Cloud and local behavior can differ; see the [hook limits](README.md#cloud-and-hooks).
-- **I have an older manually uploaded ZIP.** Use the plugin's update/upload-new-version control when available. Replacing the repository download does not update an existing account installation.
+- **I have an older manually uploaded ZIP.** Use **Upload new version** on the plugin's edit page when available, or uninstall and delete the old plugin before uploading the new ZIP. Replacing the repository download does not update an existing account installation.
+- **The update command says I already have the latest version.** Check the version in the plugin list. If it shows 0.1.4, update the marketplace first, then remove and reinstall the plugin.
 - **Does the creator receive my work?** The Kit has no creator-operated collection endpoint. Your host, connected services and local workflow records have their own data handling. Read the [full disclosure](README.md#data-handling).
 
 If you need help, record the app, step, exact error and what happened after the attempted fix. A fix is confirmed when it works on your own screen. Keep personal beta feedback private; publish only general fixes and quotations you have permission to share.
 
 ## What has been checked
 
-The downloadable ZIPs contain version 0.1.4 and match the corresponding committed host packages file for file. The repository builder validates both combined packages and all standalone skill packages. On November 27, 2026, Claude Code and Codex each installed and enabled version 0.1.4 with all 26 skills in a clean local profile. Both the GitHub commands and the local-directory commands above worked. The documented removal commands also worked.
+The downloadable ZIPs contain version 0.1.5 and match the corresponding committed host packages file for file. The repository builder validates both combined packages and all standalone skill packages. On November 27, 2026, Claude Code and Codex each installed and enabled version 0.1.4 with all 26 skills in a clean local profile. Both the GitHub commands and the local-directory commands above worked. The documented removal commands also worked.
 
 These checks do not establish a fresh native ZIP installation, skill loading or hook execution in your account. Read [READINESS.md](READINESS.md) for release evidence and limits, and use the small task above to check your own setup.

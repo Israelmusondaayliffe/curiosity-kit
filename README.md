@@ -34,12 +34,30 @@ Ask your AI to run the commands for its host. If you already have a local copy, 
 
 After installation, check `codex plugin list` or `claude plugin list`, then open a fresh session and select the installed `curiosity-kit:chief-of-staff` entry. Claude Code uses `/curiosity-kit:chief-of-staff`. There are 26 installed skills; Codex's automatic-discovery list may show 21 because five require explicit selection. A plugin-list entry alone does not prove skill loading or hook execution.
 
+### Update an existing installation
+
+Version 0.1.5 carries the December 12, 2026 changes. An installation made before that date shows version 0.1.4 and needs this update. Run the two commands for your host, then open a fresh session.
+
+```sh
+codex plugin marketplace upgrade curiosity-kit
+codex plugin add curiosity-kit@curiosity-kit
+```
+
+```sh
+claude plugin marketplace update curiosity-kit
+claude plugin update curiosity-kit@curiosity-kit
+```
+
+Check that `codex plugin list` or `claude plugin list` shows the new version. If it still shows the old one, remove the plugin and install it again with the install commands above.
+
 ### ChatGPT Work
 
 Ask Work to fetch and install the [Work ZIP](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-chatgpt.zip) from this repository, then verify the installed plugin in a fresh Work chat. See [the guide](INSTALL.md#chatgpt-work) for the install message and help with any account controls that need your action.
 
 <a id="chatgpt-web"></a>
 The ChatGPT download link has not changed; it always serves the current package. Use the plugin ZIP, not GitHub's whole-repository Download ZIP. Attaching a ZIP to a chat does not by itself install a plugin.
+
+To upload it yourself, open **Plugins** in ChatGPT on the web or in the ChatGPT desktop app, choose **Add**, then **Upload plugin archive**, and select the ZIP. To replace an older upload, use **Upload new version** on the plugin's edit page, or uninstall and delete the old plugin before uploading, so only one copy remains. Available controls vary by account and workspace.
 
 ### Claude app / Cowork
 
