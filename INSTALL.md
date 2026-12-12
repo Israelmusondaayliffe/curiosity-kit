@@ -139,6 +139,10 @@ If you need help, record the app, step, exact error and what happened after the 
 
 ## What has been checked
 
-The downloadable ZIPs contain version 0.1.5 and match the corresponding committed host packages file for file. The repository builder validates both combined packages and all standalone skill packages. On November 27, 2026, Claude Code and Codex each installed and enabled version 0.1.4 with all 26 skills in a clean local profile. Both the GitHub commands and the local-directory commands above worked. The documented removal commands also worked.
+The downloadable ZIPs contain version 0.1.5 and match the corresponding committed host packages file for file. The repository builder validates both combined packages and all standalone skill packages.
+
+On December 12, 2026, in clean local profiles, the GitHub install commands above installed and enabled version 0.1.5 in Claude Code and Codex, and the installed files matched the committed host packages exactly. The update commands moved existing 0.1.4 installations in both CLIs to 0.1.5 with the same exact match. The ChatGPT download link served the 0.1.5 package.
+
+On November 27, 2026, Claude Code and Codex each installed and enabled version 0.1.4 with all 26 skills in a clean local profile. Both the GitHub commands and the local-directory commands above worked. The documented removal commands also worked.
 
 These checks do not establish a fresh native ZIP installation, skill loading or hook execution in your account. Read [READINESS.md](READINESS.md) for release evidence and limits, and use the small task above to check your own setup.

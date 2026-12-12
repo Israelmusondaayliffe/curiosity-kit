@@ -24,6 +24,8 @@ The December 12 refinements:
 - Verified credits are preserved, and uncleared text and assets stay excluded.
 - The hook notes describe the locally verified Codex hook run.
 
+Checks for 0.1.5: every CI suite passed locally on Python 3.9 and 3.12, and GitHub's package checks passed on 3.9, 3.11 and 3.13. The builder validated both combined packages and all 52 standalone packages, the committed payloads matched the build, and each ZIP matched its host package file for file. In clean local profiles, the documented commands installed 0.1.5 fresh and updated 0.1.4 installations to 0.1.5 in both Claude Code and Codex, with installed files matching the committed packages exactly. A fresh installation in a ChatGPT or Claude account, skill loading and hook execution were outside this check.
+
 ## Version 0.1.4
 
 This release repairs four findings from the review of release f36c937.
