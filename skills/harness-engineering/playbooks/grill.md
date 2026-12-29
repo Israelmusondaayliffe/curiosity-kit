@@ -1,5 +1,7 @@
 # Grill
 
+If an answer needs local evidence, do not open or print raw settings, config, env or credential files. Use the redacting audit only on request, with `--home <config home>` for the authorized profile. Ask for a redacted observation if unavailable.
+
 A grill is a setup interview. It asks numbered questions one at a time, then closes with a working draft of the setup in the same reply. The draft is a proposal. The grill itself writes, installs and changes nothing. [Setup](setup.md) takes the draft through approval and hand-over.
 
 ## Decide first

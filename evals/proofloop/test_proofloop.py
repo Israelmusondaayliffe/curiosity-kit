@@ -10,7 +10,7 @@ import tempfile
 import time
 import unittest
 
-CLI = Path(os.environ.get('PROOFLOOP_TEST_CLI', str(Path(__file__).resolve().parents[2] / 'skills/proofloop/scripts/proofloop.py')))
+CLI = Path(os.environ.get('PROOFLOOP_TEST_CLI', str(Path(__file__).resolve().parents[2] / 'skills/gauntlet/scripts/proofloop.py')))
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
@@ -204,7 +204,7 @@ class PublicCLI(unittest.TestCase):
         for command in commands:
             with self.subTest(command=command):
                 self.call(command, {}, False)
-        p = subprocess.run([sys.executable, '-m', 'skills.proofloop.scripts.proofloop', '--help'], cwd=CLI.parents[3], capture_output=True)
+        p = subprocess.run([sys.executable, '-m', 'skills.gauntlet.scripts.proofloop', '--help'], cwd=CLI.parents[3], capture_output=True)
         self.assertEqual(p.returncode, 0)
 
     def test_creative_preference_direct_scoped_observation(self):

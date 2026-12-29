@@ -1,0 +1,2 @@
+## Evidence records for a deliverable
+Use check_evidence.py when you have an evidence record from earlier work and the deliverable it supports. Run it on the record, with --artifact naming the deliverable. Treat each reported gap as an unsupported claim. Fix the deliverable or mark the claim unproven. Never edit the record to make it fit. New work uses check.py. Check independently by opening each cited source and confirming the claim, date and wording match. A clean report shows that the record and the artifact agree. It does not show that the claims are true.

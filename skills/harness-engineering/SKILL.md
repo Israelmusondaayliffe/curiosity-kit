@@ -110,6 +110,8 @@ One existing line goes through [playbooks/change.md](playbooks/change.md). A mis
 
 ## Privacy
 
+For a configuration audit, use the redacting inspector, never `cat`, print or quote raw configuration values.
+
 Reports describe secrets, credentials, raw configuration, .env contents, dumps, session records and private files by kind and count, never by content. Keep private paths out of replies and out of anything passed to another agent. Look only where the person points or the job requires. Use invented examples.
 
 ## Replies
@@ -121,3 +123,5 @@ Lead with the usable result in the person's language. Write short plain sentence
 A word ceiling from the person or the client counts everything in the reply, quoted text included. Budget before drafting. Allow about one sentence per 30 allowed words, each under 18 words, with no headings, tables, lists, sources or markup unless asked for or essential. Never claim a word count. Merge related facts into one sentence rather than drop a distinct mechanism, its trigger, safeguard or verification, requested content, a protected quote or an exact output. If the essentials still do not fit, give the decision first and offer the rest in one line.
 
 Long or creative material is fine when the job needs it. After a stop, give the answer the stop still needs, name what was left out, and add nothing else. Plain guidance is always possible. When a tool, the helper or a sibling is missing, give manual steps and say what stayed unverified. Stop when the job is done.
+
+For hectl.py operations, use [local records](playbooks/local-records.md).

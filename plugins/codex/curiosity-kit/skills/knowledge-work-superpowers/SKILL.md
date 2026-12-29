@@ -97,3 +97,5 @@ Use each state only when it is true:
 - **delivered:** you sent it with permission, to the destination you confirmed.
 
 Say that formatting renders correctly only after you have inspected the rendered result. Do not edit, send, post or save anything that was not requested. Permission to read or review a source never covers changing it.
+
+For evidence records for a deliverable, use [local records](playbooks/local-records.md).

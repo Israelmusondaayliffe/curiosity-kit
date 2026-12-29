@@ -90,3 +90,5 @@ Direction works by hand with no tools. The tools are optional and run offline on
   - `--repair` lets a granted compile replace a hand edit to an output this tool demonstrably owns, never another owner's file.
   - [vocab.py](scripts/film_lib/vocab.py) validates, [compose.py](scripts/film_lib/compose.py) builds the expected outputs, and [ledger.py](scripts/film_lib/ledger.py) compares and commits.
 - **Takes.** [takes.py](scripts/takes.py) binds scene, shot, take and version to actual media bytes. Follow [media-ledger](references/media-ledger.md) for the exact command.
+
+For existing film packages, use [local records](playbooks/local-records.md).

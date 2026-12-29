@@ -71,3 +71,6 @@ One owner keeps one record per run. Build or change the operating graph only whe
 - **Effects.** An unresolved external effect blocks replay and any work that writes its destination.
 - **Evidence.** A self check is not independent review. `no_mechanical_finding` proves nothing about identity, seat, live generation, proof or completion. The owner checks those against the real records.
 - **Standalone.** Every procedure works by hand, with no other skill or outside service.
+
+## Local execution
+Choose one controller for a run. Never start an engine from a quoted name. Use [bounded units and checkpoints](playbooks/checkpoints.md) for LoopKit, [Operating Graph](playbooks/graph.md) only by explicit request, [read-only reporting](playbooks/observatory.md) for Loop Observatory, or [assignment ledgers](playbooks/ledgers.md) for earlier Agent Ops work. A graph request does not authorize launching any node.

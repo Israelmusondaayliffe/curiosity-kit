@@ -53,3 +53,5 @@ When the user asks to continue in Knowledge Work Superpowers, Outcome Engine or 
 ## Helpers
 
 [scripts/mix.py](scripts/mix.py) splits a pooled change into within-group and mix parts, as described in [playbooks/compare.md](playbooks/compare.md). [scripts/chart.py](scripts/chart.py) exports a dot chart as SVG, as described in [playbooks/chart.md](playbooks/chart.md). Both paths are relative to this skill's folder. Stay in the caller's working directory and call each script by its full path, as in `python3 <this skill's folder>/scripts/mix.py`, so relative input and output paths resolve against the caller's working directory. Both run offline on local inputs and check structure and arithmetic only. Neither judges statistics, design or readiness to publish.
+
+For charts from a checked csv, use [local records](playbooks/local-records.md).

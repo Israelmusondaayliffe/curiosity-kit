@@ -42,6 +42,7 @@ Before the first edit to any file, take its baseline as [playbooks/recovery.md](
 
 | Request | Read |
 |---|---|
+| recording analysis, product metrics, capture consent or release narrative | [playbooks/exploration.md](playbooks/exploration.md#recorded-product-feedback) |
 | a question, learning a codebase, a recorded demonstration, a scratch prototype, choosing between alternatives | [playbooks/exploration.md](playbooks/exploration.md) |
 | a plan, slices, product evidence turned into a change, check-ins with the user, resuming an approved plan | [playbooks/planning.md](playbooks/planning.md) |
 | finding, recording or refreshing a lesson, project vocabulary, a handoff or resuming from one, a retro, retuning a reused instruction | [playbooks/learning.md](playbooks/learning.md) |
@@ -60,3 +61,5 @@ When a request spans several routes, read the ones it needs, in order, and read 
 ## Evidence
 
 This applies to results you ran. Name the command, its result and the exact code it ran on, so someone else can repeat it. For example, report `npm test -- export.spec.ts` with its 14 passing tests and the code identity that [references/verification.md](references/verification.md) asks for, which covers uncommitted changes. Report a conclusion drawn from supplied text as read from that text, not as run. When something cannot run, say what it was, why it could not run, and the next step that still works.
+
+For before and after evidence snapshots, use [local records](playbooks/local-records.md).

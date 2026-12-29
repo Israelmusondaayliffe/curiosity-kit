@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest import mock
 import datetime
-SCRIPTS=Path(__file__).resolve().parents[1]/'scripts'
+SCRIPTS=Path(__file__).resolve().parents[3] / 'skills/gauntlet/scripts'
 sys.path.insert(0,str(SCRIPTS))
 import state
 import review

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Dev-only public-fixture tests for visual-production-studio/production methods.
+"""Dev-only public-fixture tests for visual-production-studio/scripts methods.
 
-Exercises real Node CLI entrypoints (website-to-video/scripts/w2h-verify.mjs and
-media-use/scripts/resolve.mjs) and checks doc/contract consistency without network,
+Exercises real Node CLI entrypoints (website-to-video/w2h-verify.mjs and
+media-use/resolve.mjs) and checks doc/contract consistency without network,
 external providers, private files, or host modifications.
 
 Set VISUAL_PRODUCTION_SKILL to an emitted package's skills/visual-production-studio
@@ -26,11 +26,12 @@ SKILL = Path(
     os.environ.get("VISUAL_PRODUCTION_SKILL")
     or (REPO / "skills" / "visual-production-studio")
 ).resolve()
-PRODUCTION = SKILL / "production"
-W2V = PRODUCTION / "website-to-video"
-W2V_VERIFY = W2V / "scripts" / "w2h-verify.mjs"
-MEDIA_USE = PRODUCTION / "media-use"
-MEDIA_RESOLVE = MEDIA_USE / "scripts" / "resolve.mjs"
+PRODUCTION = SKILL
+PLAY = SKILL / "playbooks"
+W2V = SKILL / "scripts"
+W2V_VERIFY = W2V / "w2h-verify.mjs"
+MEDIA_USE = SKILL / "scripts/media-use"
+MEDIA_RESOLVE = MEDIA_USE / "resolve.mjs"
 
 
 def make_png(rgb=(20, 40, 80)):
@@ -200,9 +201,9 @@ class WebsiteToVideoVerifyTests(unittest.TestCase):
         for script in (
             W2V_VERIFY,
             MEDIA_RESOLVE,
-            MEDIA_USE / "scripts" / "lib" / "manifest.mjs",
-            MEDIA_USE / "scripts" / "lib" / "adopt.mjs",
-            MEDIA_USE / "scripts" / "lib" / "cache.mjs",
+            MEDIA_USE / "lib" / "manifest.mjs",
+            MEDIA_USE / "lib" / "adopt.mjs",
+            MEDIA_USE / "lib" / "cache.mjs",
         ):
             with self.subTest(script=str(script.relative_to(PRODUCTION))):
                 proc = subprocess.run(["node", "--check", str(script)], capture_output=True, text=True)
@@ -237,9 +238,10 @@ class WebsiteToVideoVerifyTests(unittest.TestCase):
             deep_method = (
                 tmp_path
                 / "a/b/c/d/e/f/g/h/i/j/k/l/m"
-                / "skills/visual-production-studio/production/website-to-video"
+                / "skills/visual-production-studio/scripts/website-to-video"
             )
-            shutil.copytree(W2V, deep_method)
+            deep_method.mkdir(parents=True)
+            shutil.copy2(W2V_VERIFY, deep_method / W2V_VERIFY.name)
             project = tmp_path / "project"
             build_nested_w2v_fixture(project, include_mp4=True)
             other_cwd = tmp_path / "unrelated-cwd"
@@ -247,7 +249,7 @@ class WebsiteToVideoVerifyTests(unittest.TestCase):
 
             env = dict(os.environ, HOME=str(tmp_path / "nonexistent-home"))
             proc = run_node(
-                deep_method / "scripts" / "w2h-verify.mjs",
+                deep_method / "w2h-verify.mjs",
                 ["--json", str(project)],
                 cwd=other_cwd,
                 env=env,
@@ -412,62 +414,15 @@ class WebsiteToVideoVerifyTests(unittest.TestCase):
             self.assertIn("1.0x visual+audio playback", by_name_no_mp4["Rendered MP4"]["detail"].lower())
 
     def test_website_to_video_docs_and_exclusions_agree(self):
-        for rel in (
-            "METHOD.md",
-            "DEPENDENCIES.md",
-            "references/step-0-capture.md",
-            "references/step-1-design.md",
-            "references/step-2-brief.md",
-            "references/step-3-storyboard.md",
-            "references/step-4-vo.md",
-            "references/step-5-build.md",
-            "references/step-6-validate.md",
-            "scripts/w2h-verify.mjs",
-        ):
-            text = (W2V / rel).read_text(encoding="utf-8")
-            with self.subTest(file=rel):
-                self.assertNotIn('find "$HOME"', text)
-                self.assertNotIn("skills/website-to-video/scripts/w2h-verify.mjs", text)
-                self.assertNotIn("/<repo-root>/packages/cli/dist/cli.js", text)
-                self.assertNotIn("node <repo-root>/skills/hyperframes/scripts/animation-map.mjs", text)
-
-        step6 = (W2V / "references" / "step-6-validate.md").read_text(encoding="utf-8")
-        method = (W2V / "METHOD.md").read_text(encoding="utf-8")
-        deps = (W2V / "DEPENDENCIES.md").read_text(encoding="utf-8")
-        step0 = (W2V / "references" / "step-0-capture.md").read_text(encoding="utf-8")
-
-        self.assertNotIn("There is no time limit", step6)
-        self.assertNotIn("Do NOT render automatically.** Preview is the delivery", step6)
-        self.assertNotIn("The script's exit code is 0 (all pass) or 1 (one or more fail)", step6)
-        self.assertIn("not a global round count", step6)
-        self.assertIn("rather than a global round count", method)
-        self.assertIn("run the export when supported", step6)
-        self.assertIn("run the export when supported", method)
-        self.assertIn("exit `3`", step6)
-
-        # Silent 5fps samples must never count as an audiovisual pass; 1.0x visual+audio playback preserved
-        self.assertNotIn("You MUST do ONE of these three paths", step6)
-        self.assertNotIn("Path 2: Render a low-res MP4 and read it frame-by-frame", step6)
-        self.assertIn("NEVER an audiovisual pass", step6)
-        self.assertIn("1.0× visual+audio playback", step6)
-        self.assertIn("manual watch-and-listen", step6)
-        self.assertIn("NEVER count as an audiovisual pass", method)
-        self.assertIn("1.0× visual-plus-audio playback", method)
-        self.assertIn("never an audiovisual pass", deps)
-
-        # Approved local image inspection is primary; never require Gemini when local review is available
-        self.assertNotIn("quote the WORST frame Gemini described", step6)
-        self.assertNotIn("Gemini writes `snapshots/descriptions.md` automatically", step6)
-        self.assertNotIn("Fallback if Gemini is genuinely unavailable", step6)
-        self.assertNotIn("Gemini's objective written analysis", step6)
-        self.assertNotIn("- Gemini description matches", step6)
-        self.assertIn("never require Gemini when local inspection is available", step6)
-        self.assertIn("explicitly chosen and authorized", step6)
-        self.assertIn("never require Gemini", method)
-        self.assertIn("never require Gemini", deps)
-        self.assertIn("never requires Gemini", step0)
-
-        sfx_dir = W2V / "assets" / "sfx"
+        guide = (PLAY / 'produce-story.md').read_text()
+        for forbidden in ('find "$HOME"', 'There is no time limit', 'Do NOT render automatically',
+                          'Render a low-res MP4 and read it frame-by-frame', 'Gemini writes', 'packages/cli/dist/cli.js'):
+            self.assertNotIn(forbidden, guide + W2V_VERIFY.read_text())
+        for obligation in ('rather than a global round count', 'run the export when supported', 'exit `3`',
+                           '1.0× visual-plus-audio playback', 'manual watch-and-listen', 'never an audiovisual pass',
+                           'explicitly chosen and authorized', 'Never require Gemini when local inspection is available'):
+            self.assertIn(obligation, guide)
+        sfx_dir = SKILL / "assets" / "sfx"
         self.assertEqual(list(sfx_dir.glob("*.mp3")), [])
         self.assertTrue((sfx_dir / "CREDITS.md").is_file())
         self.assertTrue((sfx_dir / "RIGHTS-STATUS.json").is_file())
@@ -636,7 +591,7 @@ class MediaUseDeduplicationTests(unittest.TestCase):
 
 class DeliveryInspectionTests(unittest.TestCase):
     def test_reports_frame_rate_from_a_local_probe(self):
-        script = PRODUCTION / "video-delivery-qc" / "scripts" / "inspect_delivery.py"
+        script = SKILL / "scripts/inspect_delivery.py"
         probe = {"streams": [{"codec_type": "video", "width": 1920, "height": 1080,
                               "avg_frame_rate": "30000/1001"}], "format": {"duration": "4.0"}}
         with tempfile.TemporaryDirectory() as tmp:
@@ -668,20 +623,10 @@ def resolve_shot_plan_directive(plan):
 
 
 class Phase9ProductionPortTests(unittest.TestCase):
-    OWNED_MODULES = (
-        "faceless-explainer",
-        "product-launch-video",
-        "pr-to-video",
-        "motion-graphics",
-    )
-
     def iter_owned_files(self, suffix=None):
-        for mod in self.OWNED_MODULES:
-            for path in sorted((PRODUCTION / mod).rglob("*")):
-                if not path.is_file() or path.name == "catalog-map.md":
-                    continue
-                if suffix and path.suffix != suffix:
-                    continue
+        files = list(PLAY.glob('produce-*.md')) + list((SKILL / 'scripts').rglob('*.mjs'))
+        for path in files:
+            if suffix is None or path.suffix == suffix:
                 yield path
 
     def test_p10_contextual_guidance_replaces_rigid_quotas(self):
@@ -737,27 +682,18 @@ class Phase9ProductionPortTests(unittest.TestCase):
                             self.assertIn(anchor, anchors(dest))
 
         # Approvals preserved but conditional when plan already approved or end-to-end authorized
+        story = (PLAY / 'produce-story.md').read_text()
         for mod in ("faceless-explainer", "product-launch-video", "pr-to-video"):
-            sd = (PRODUCTION / mod / "references" / "story-design.md").read_text(encoding="utf-8")
-            with self.subTest(module=mod):
-                self.assertIn("when storyboard/script approval is still needed", sd)
-                self.assertIn("skip forcing a review pause", sd)
-
-        # Absent external formats (MOV / ProRes) are never promised as assumed
-        for rel in (
-            "motion-graphics/agents/builder.md",
-            "motion-graphics/references/shot-plan-ir.md",
-            "motion-graphics/categories/lower-thirds/module.md",
-            "motion-graphics/categories/asset-fusion/module.md",
-        ):
-            text = (PRODUCTION / rel).read_text(encoding="utf-8")
-            with self.subTest(file=rel):
-                self.assertNotIn("render --format webm/mov", text)
-                self.assertNotIn("Lossless delivery: `--format mov` (ProRes)", text)
-                self.assertNotIn("(transparent webm/mov)", text)
+            self.assertIn("## " + mod, story)
+        self.assertIn("when storyboard/script approval is still needed", story)
+        self.assertIn("skip forcing a review pause", story)
+        motion = (PLAY / 'produce-motion.md').read_text()
+        self.assertIn("renderer actually offers", motion)
+        for bad in ("render --format webm/mov", "Lossless delivery: `--format mov` (ProRes)", "(transparent webm/mov)"):
+            self.assertNotIn(bad, motion)
 
         # Stage-assets entrypoint works with canonical assets/<basename> and exits 1 on missing asset
-        stage_script = PRODUCTION / "product-launch-video" / "scripts" / "stage-assets.mjs"
+        stage_script = SKILL / "scripts/product-launch-video/stage-assets.mjs"
         with tempfile.TemporaryDirectory() as tmp:
             proj = Path(tmp) / "proj"
             write_bytes(proj / "capture" / "assets" / "hero.png", make_png((12, 34, 56)))
@@ -785,11 +721,9 @@ class Phase9ProductionPortTests(unittest.TestCase):
             self.assertEqual(bad.returncode, 1, bad.stdout + bad.stderr)
 
     def test_p12_top_level_block_customize_schema_and_equivalence(self):
-        director = (PRODUCTION / "motion-graphics" / "agents" / "director.md").read_text(encoding="utf-8")
-        builder = (PRODUCTION / "motion-graphics" / "agents" / "builder.md").read_text(encoding="utf-8")
-        self.assertIn("top-level `block` + `customize`", director)
-        self.assertNotIn("Finalize `shot-plan.json`: `content.block`", director)
-        self.assertIn("Top-level `block` →", builder)
+        builder = (PLAY / "produce-motion.md").read_text()
+        self.assertIn("top-level `block` and `customize`", builder)
+        self.assertIn("Stop on conflicting values", builder)
         self.assertNotIn("- `content.block` →", builder)
 
         # Public valid shot-plan examples: top-level canonical vs legacy nested equivalence + conflict rejection
@@ -825,16 +759,8 @@ class Phase9ProductionPortTests(unittest.TestCase):
             resolve_shot_plan_directive(conflicting)
 
     def test_p13_agent_files_use_resolved_cli_and_registry_authorization(self):
-        for rel in (
-            "motion-graphics/agents/builder.md",
-            "motion-graphics/agents/finalize.md",
-            "motion-graphics/categories/charts/module.md",
-            "motion-graphics/categories/kinetic-type/module.md",
-            "motion-graphics/categories/maps/module.md",
-            "motion-graphics/categories/tweet/module.md",
-            "pr-to-video/references/code-vocabulary.md",
-        ):
-            text = (PRODUCTION / rel).read_text(encoding="utf-8")
+        for rel in ("produce-motion.md","produce-story.md"):
+            text = (PLAY / rel).read_text()
             with self.subTest(file=rel):
                 self.assertNotIn("npx hyperframes", text)
                 self.assertIn("resolved locally installed", text)
@@ -866,12 +792,12 @@ class Phase9ProductionPortTests(unittest.TestCase):
                     self.assertNotIn(bad, text)
 
         # Retained real sample exists
-        self.assertTrue((PRODUCTION / "motion-graphics" / "samples" / "asset-fusion" / "_ref-circle-highlight.html").is_file())
+        self.assertTrue((SKILL / "assets/overlays/circle.html").is_file())
 
         # Verified unused code removed and JS syntax intact
-        locate_src = (PRODUCTION / "motion-graphics" / "grounding" / "locate.mjs").read_text(encoding="utf-8")
+        locate_src = (SKILL / "scripts/locate.mjs").read_text(encoding="utf-8")
         self.assertNotIn("copyFileSync", locate_src)
-        bake_src = (PRODUCTION / "motion-graphics" / "categories" / "maps" / "bake-basemap.mjs").read_text(encoding="utf-8")
+        bake_src = (SKILL / "scripts/bake-basemap.mjs").read_text(encoding="utf-8")
         self.assertNotIn("__dirname", bake_src)
         self.assertNotIn("--no-sandbox is intentional", bake_src)
         self.assertNotIn("process.exitCode = 1", bake_src)
@@ -882,14 +808,14 @@ class Phase9ProductionPortTests(unittest.TestCase):
                 self.assertEqual(proc.returncode, 0, proc.stderr)
 
     def test_p18_python3_and_actual_attribution_preserved(self):
-        qc_method = (PRODUCTION / "video-delivery-qc" / "METHOD.md").read_text(encoding="utf-8")
-        self.assertIn("python3 <METHOD_DIR>/scripts/inspect_delivery.py", qc_method)
+        qc_method = (PLAY / "produce-delivery.md").read_text(encoding="utf-8")
+        self.assertIn("python3 scripts/inspect_delivery.py", qc_method)
         self.assertNotRegex(qc_method, r"\bpython\s+<METHOD_DIR>")
 
-        maps_mod = (PRODUCTION / "motion-graphics" / "categories" / "maps" / "module.md").read_text(encoding="utf-8")
+        maps_mod = (PLAY / "produce-motion.md").read_text(encoding="utf-8")
         self.assertIn("Esri, Maxar, Earthstar Geographics", maps_mod)
         self.assertIn("© CARTO, © OpenStreetMap", maps_mod)
-        protocol = (PRODUCTION / "motion-graphics" / "grounding" / "PROTOCOL.md").read_text(encoding="utf-8")
+        protocol = (PLAY / "produce-motion.md").read_text(encoding="utf-8")
         self.assertIn("RSVP, ACL 2025", protocol)
 
 

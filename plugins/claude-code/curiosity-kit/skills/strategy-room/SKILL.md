@@ -49,3 +49,5 @@ Name the choice with the most impact, its owner, who must approve, the deadline,
 | [references/ledger.md](references/ledger.md) | A handoff arrives with the optional index, or the user asks for one |
 | [references/examples.md](references/examples.md) | Calibrating an output against worked cases and counterexamples |
 | [scripts/check_ledger.py](scripts/check_ledger.py) | Optional structural check of that index when local Python 3.9+ is available, used as [references/ledger.md](references/ledger.md) describes |
+
+For dossier and artifact checks, use [local records](playbooks/local-records.md).

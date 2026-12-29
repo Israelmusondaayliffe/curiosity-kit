@@ -72,3 +72,5 @@ When work is interrupted, note the last confirmed state: what was confirmed, whe
 - **Terminal practice:** [Practice with a text file](references/terminal-practice.md) is a synthetic walkthrough of safe file writing for a newcomer. Offer it as optional practice. It is not a pattern for command documentation.
 
 Done when the deliverable exists in final form for the named reader, every stated status matches what actually happened, and the chosen playbook's completion test passes.
+
+For older guide checks, use [local records](playbooks/local-records.md).

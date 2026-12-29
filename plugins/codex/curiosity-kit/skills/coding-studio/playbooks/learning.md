@@ -10,7 +10,13 @@ Example: a past duplicate page cursor failure bears on today's retry bug only if
 
 ## Record
 
-Record only when losing the reasoning would cause a repeat that code and tests do not prevent. Record a verified fix, or label an open idea as research. Update an overlapping lesson rather than adding a copy. If the write fails, return the full lesson and the error.
+Record only when losing the reasoning would cause a repeat that code and tests do not prevent, and only with consent as [exploration.md](exploration.md#keep-a-lesson-only-with-consent) describes.
+
+1. Gather the symptom, the deciding observation, the fix and how it was checked.
+2. Record a verified fix, or label an open idea as research. A plausible story is never a solved record.
+3. Update an overlapping lesson rather than adding a copy.
+4. Confirm that cited paths and links resolve.
+5. Read the written file back, then report its path and what stays unverified. If the write fails, return the full lesson and the error.
 
 Good: "The importer acknowledged a page before its writes committed, so a retry after a crash skipped records. Acknowledge inside the transaction. Tested locally with a crash before commit. Queue redelivery unverified." Bad: "Fixed importer reliability."
 
@@ -34,4 +40,11 @@ Use only the record the user names. Find one repeated failure with an example. F
 
 ## Tune a recurring instruction
 
-Only on explicit request with a repeatable task, a way to run it and an approved budget, else return a plan. Use matched baseline runs, reusing valid ones before considering new trials. Fix tasks and the stop rule, change one thing and leave pinned checks untouched. Overlapping results are inconclusive. Shorter is not by itself better.
+Tune only on explicit request with a repeatable task, a way to run it and an approved budget. Otherwise return a plan.
+
+1. Map each phase to an observable call, artifact or check. Loading is not execution.
+2. Reuse valid baseline runs, then run A/A on identical pinned trees. Confirm with a positive control that the selector loads the candidate, and stop if it does not.
+3. Fix the tasks, outcomes, broken-run treatment and stop rule before editing.
+4. Change one thing and leave pinned checks untouched. Missing history never permits deleting security guards, machine strings or platform failure protections.
+5. Treat overlapping matched results as inconclusive. Shorter is not by itself better, and a candidate result does not qualify an installed host.
+6. Report changed files, protected behaviors, results, unmeasured paths and rollback. Committing the candidate follows [delivery.md](delivery.md), verified from the receiving side.

@@ -1,0 +1,2 @@
+## Dossier and artifact checks
+Use dossier_check.py on an existing decision dossier. Set --effort to light, standard or deep and --pace to fast, standard or slow, matching the decision. Set --as-of to the date it is judged on. Add --json for a structured report. Use validate_artifact.py with one kind, router, synthesis or register, followed by the artifact file. Fix flagged gaps in the dossier or the artifact. New ledgers use check_ledger.py. A clean check makes no decision. The owner still decides. Check each claim independently against its dated source.

@@ -4,7 +4,7 @@ Use this at session start, after compaction or any interruption, to pause a run,
 
 ## Hook reminders
 
-Each host registers exactly one SessionStart callback and one PreCompact callback for this skill. Each event has one handler here: SessionStart goes to section 1, and PreCompact goes to section 6. Each callback prints one fixed reminder only when `.agent-ops/current.json` is a valid selection in state `active`, `paused` or `cancelling`, bound to this host and workspace. Otherwise it prints nothing, and nothing follows from that silence: no record is searched for, created or written. A repeated reminder adds nothing, so its section runs once per event. A reminder proves nothing about the run's state, and silence does not prove there is no run. Nothing runs on its own. With no bound run, do no run work.
+Each host registers one callback per event. For a workspace explicitly bound to a LoopKit run, use [checkpoints](checkpoints.md#host-events). Otherwise the following applies to the newer record alone. Each host registers exactly one SessionStart callback and one PreCompact callback for this skill. Each event has one handler here: SessionStart goes to section 1, and PreCompact goes to section 6. Each callback prints one fixed reminder only when `.agent-ops/current.json` is a valid selection in state `active`, `paused` or `cancelling`, bound to this host and workspace. Otherwise it prints nothing, and nothing follows from that silence: no record is searched for, created or written. A repeated reminder adds nothing, so its section runs once per event. A reminder proves nothing about the run's state, and silence does not prove there is no run. Nothing runs on its own. With no bound run, do no run work.
 
 ## 1. Confirm the binding
 

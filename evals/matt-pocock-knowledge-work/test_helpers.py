@@ -16,12 +16,12 @@ import time
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-RES = ROOT / 'skills/matt-pocock-knowledge-work/resources'
+RES = ROOT / 'skills/guided-methods/scripts'
 HELPERS = {
-    'wizard': RES / 'wizard/template.sh',
-    'hitl': RES / 'diagnosing-bugs/scripts/hitl-loop.template.sh',
-    'guard': RES / 'git-guardrails-claude-code/scripts/block-dangerous-git.sh',
-    'config': RES / 'setup-ts-deep-modules/dependency-cruiser.config.cjs',
+    'wizard': RES / 'wizard.template.sh',
+    'hitl': ROOT / 'skills/coding-studio/scripts/hitl-loop.template.sh',
+    'guard': RES / 'block-dangerous-git.sh',
+    'config': RES / 'dependency-cruiser.config.cjs',
 }
 BASH = shutil.which('bash')
 NODE = shutil.which('node')

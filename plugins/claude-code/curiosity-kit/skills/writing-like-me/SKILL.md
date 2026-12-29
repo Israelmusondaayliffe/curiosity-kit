@@ -74,3 +74,5 @@ A post is ready to publish after two independent reviews and then the author's o
 
 - [assets/writing-guide.md](assets/writing-guide.md): the blank guide that [learn](playbooks/learn.md) places in a writing home once the author confirms one.
 - [references/sources.md](references/sources.md): credits, background and how disagreements between sources are settled.
+
+For voice guides and draft checks, use [local records](playbooks/local-records.md).

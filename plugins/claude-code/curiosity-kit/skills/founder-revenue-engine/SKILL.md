@@ -52,3 +52,5 @@ Use these only when they are available and the request needs them. Send facts, l
 - **Writing Like Me:** putting an approved draft into the founder's voice with every fact lock intact.
 - **Pure polish:** text that needs only wording changes, with no revenue decision, goes to the writer with its locks.
 - **Manual fallback:** when a handoff is unavailable, do the step here with the matching playbook and say so in one line.
+
+For existing revenue reports, use [local records](playbooks/local-records.md).

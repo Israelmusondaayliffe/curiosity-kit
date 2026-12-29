@@ -100,3 +100,5 @@ The model and effort stay as they are. A process never switches either one.
     - the destination already exists
     - the destination does not already hold the same lesson
   - Stop there.
+
+For frozen trials and prompt checks, use [local records](playbooks/local-records.md).

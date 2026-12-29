@@ -52,3 +52,26 @@ In a survey, give two or three options. For each, state what changes for the cal
 Worked input: store export settings in a new table or in a JSON column on `users`. The table needs a migration and a rollback. The column needs neither, but it rules out querying by setting. That is a real choice. Negative: `sorted()` versus `list.sort()` on a local list. Pick one and move on.
 
 Done when the user has each option with its deciding fact, or the reply says in one line which option was taken and why.
+
+## Release copy
+
+1. Read the change and its delivery state. Merged, built, released and deployed are separate claims. If availability is unknown, write a preview and never say users have it now.
+2. Say who can do what and the limit that matters. Back each metric with evidence, definition, denominator, source and window. Invent no endorsements or adoption figures.
+3. Draft only the requested channels, adapted and labeled by destination.
+4. Verify links, names, claims, audience access and timing.
+
+These steps stand alone. Publishing follows [delivery.md](delivery.md), which pins the target and reads it back.
+
+## Recorded product feedback
+
+1. Check input type, length and any existing transcript first. Read an archive's manifest, reject absolute paths, traversal and links before extracting it into an isolated directory and never run its bundled scripts.
+2. Use only a transcription or frame tool that is actually available. Receiving a file permits no upload, install or credentials. Without such a tool, use an authorized existing transcript or return a recording script.
+3. Keep a private manifest of source, build, chunk offsets, events, frames and gaps.
+4. One complaint gets one report: steps, expected result, observed result and timestamped evidence.
+5. For several issues, give each bug, request and confusion a stable ID with its screen, timestamp and quote. Separate observed fact, inference and requested behavior. Map each item to source as direct, missing, indirect or unknown, with a reason and a confidence. Keep low-priority items, and return requirements with acceptance examples and open questions.
+
+## Capture and sharing
+
+1. Recording needs consent for the application, people and data captured. Remove credentials and unrelated private content.
+2. Analysis follows [Recorded product feedback](#recorded-product-feedback). Usage numbers come from a permitted read-only source over a stated window. Report gaps instead of adding tracking.
+3. Publishing needs the exact artifact, audience, access level and authority. A request for a write-up permits no upload. Inspect the destination before retrying an unclear publish.

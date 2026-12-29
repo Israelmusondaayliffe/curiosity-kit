@@ -15,7 +15,7 @@ import types
 import unittest
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'scripts' / 'memory_health.py'
+SCRIPT = Path(__file__).resolve().parents[3] / 'skills/continuity-vault/scripts' / 'memory_health.py'
 spec = importlib.util.spec_from_file_location('memory_health', SCRIPT)
 health = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(health)

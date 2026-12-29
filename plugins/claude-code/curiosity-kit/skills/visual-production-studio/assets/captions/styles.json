@@ -1,0 +1,2764 @@
+{
+ "cinematic": {
+  "documentary": {
+   "name": "documentary",
+   "title": "Documentary — Errol Morris dignity",
+   "register": "formal",
+   "when": "interviews, serious subject matter, journalism, testimonial. Burn-in reveals (no animation), bone on charcoal, a deliberately modest hero. Gravitas IS the style — stillness, no accent color, no glow.",
+   "font": {
+    "family": "Inter",
+    "weights": [
+     500,
+     700
+    ]
+   },
+   "palette": {
+    "scheme": "light-on-dark",
+    "cap_color": "#F5EFE6",
+    "blend": "normal",
+    "accent": "#F5EFE6",
+    "accent_fallback": "#F5EFE6"
+   },
+   "optics": {
+    "depthMatch": true,
+    "contactShadow": true,
+    "warmBloom": false
+   },
+   "filter": "none",
+   "motion": {
+    "soft": {
+     "reveal": "burn"
+    },
+    "present": {
+     "y": 0,
+     "dur": 0.18,
+     "ease": "power1.out"
+    },
+    "impact": {
+     "y": 6,
+     "scale": 1.03,
+     "dur": 0.2,
+     "ease": "power2.out"
+    },
+    "exit": {
+     "dur": 0.15,
+     "ease": "power1.in",
+     "stagger": 0
+    }
+   },
+   "hero": {
+    "entrance": "rise",
+    "perLetter": false,
+    "letterStagger": 0,
+    "glow": 0,
+    "dimOthers": 0.3,
+    "breathe": 0,
+    "case": "none",
+    "tracking": "-0.015em",
+    "sizeRange": [
+     0.09,
+     0.15
+    ],
+    "css": "font-weight: 700;"
+   },
+   "css": "",
+   "deliveries": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "the lower-third IS documentary's home register (Errol Morris); column stays deliberately modest"
+   }
+  },
+  "chrome": {
+   "name": "chrome",
+   "title": "Chrome — Y2K liquid metal",
+   "register": "loud-luxe",
+   "when": "fashion-tech, music, Y2K-revival, product-flex content. The hero is cast in liquid metal — a gradient sheen sweeps across it once during the hold. Supporting lines stay cool steel.",
+   "font": {
+    "family": "Audiowide",
+    "weights": [
+     400
+    ]
+   },
+   "palette": {
+    "scheme": "light-on-dark",
+    "cap_color": "#e8edf2",
+    "blend": "normal",
+    "accent": "#9fb6cc",
+    "accent_fallback": "#9fb6cc"
+   },
+   "optics": {
+    "depthMatch": true,
+    "contactShadow": true,
+    "warmBloom": false
+   },
+   "filter": "none",
+   "motion": {
+    "soft": {
+     "y": 6,
+     "scale": 1.04,
+     "dur": 0.3,
+     "ease": "power3.out"
+    },
+    "present": {
+     "y": 6,
+     "scale": 1.06,
+     "dur": 0.26,
+     "ease": "power3.out"
+    },
+    "impact": {
+     "y": 8,
+     "scale": 1.1,
+     "dur": 0.22,
+     "ease": "power4.out"
+    },
+    "exit": {
+     "dur": 0.25,
+     "ease": "power2.in",
+     "stagger": 0
+    }
+   },
+   "hero": {
+    "entrance": "settle",
+    "perLetter": false,
+    "letterStagger": 0,
+    "glow": 0.15,
+    "dimOthers": 0.4,
+    "breathe": 0.008,
+    "sheen": true,
+    "case": "uppercase",
+    "tracking": "0.02em",
+    "sizeRange": [
+     0.18,
+     0.3
+    ],
+    "css": "",
+    "wordCss": "background: linear-gradient(105deg,#3a4350 0%,#f6fbff 20%,#8fa0b2 38%,#ffffff 50%,#2e3742 64%,#eef6fd 82%,#6b7888 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none;"
+   },
+   "css": "",
+   "deliveries": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "signature = liquid-metal wordCss + sheen sweep (engine fx) — std ignores wordCss/fx"
+   }
+  },
+  "neon": {
+   "name": "neon",
+   "title": "Neon — the sign in the scene",
+   "register": "loud-cyber",
+   "when": "cyberpunk / nightlife / tech-noir / music content on dark scenes. The captions ARE neon signage hanging in the room: electric cyan tubes, ignition flicker, a hum of glow. The hero powers ON like a sign being lit.",
+   "font": {
+    "family": "Orbitron",
+    "weights": [
+     400,
+     700
+    ]
+   },
+   "palette": {
+    "scheme": "light-on-dark",
+    "cap_color": "#d9f7ff",
+    "blend": "screen",
+    "accent": "#22e6ff",
+    "accent_fallback": "#22e6ff",
+    "heroColor": "accent"
+   },
+   "optics": {
+    "depthMatch": false,
+    "contactShadow": false,
+    "warmBloom": false
+   },
+   "filter": "none",
+   "motion": {
+    "soft": {
+     "reveal": "flicker"
+    },
+    "present": {
+     "reveal": "flicker"
+    },
+    "impact": {
+     "reveal": "flicker"
+    },
+    "exit": {
+     "dur": 0.18,
+     "ease": "power2.in",
+     "stagger": 0
+    }
+   },
+   "hero": {
+    "entrance": "flicker-on",
+    "perLetter": false,
+    "letterStagger": 0,
+    "glow": 0.5,
+    "dimOthers": 0.4,
+    "breathe": 0.01,
+    "case": "uppercase",
+    "tracking": "0.04em",
+    "sizeRange": [
+     0.18,
+     0.3
+    ],
+    "css": "text-shadow: 0 0 14px rgba(34,230,255,0.65), 0 0 40px rgba(34,230,255,0.35), 0 0 80px rgba(34,230,255,0.18);"
+   },
+   "css": ".cap { text-shadow: 0 0 10px rgba(34,230,255,0.4), 0 0 26px rgba(34,230,255,0.2); }",
+   "deliveries": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "signature = flicker-on + glow layer (engine hero fx) — rail keeps only the cyan skin"
+   }
+  },
+  "loud": {
+   "name": "loud",
+   "title": "Loud — the sanctioned blast",
+   "register": "loud",
+   "when": "hype, social reels, sport, music, motivational shorts — content that WANTS the type to compete with the face (k-pop-lyric lineage; deliberately breaks 'subject wins' at the hero). Machine-gun letter staggers, slam entrances, scene-sampled saturated accent on the hero. Body lines ANNOUNCE in front of the subject (bodyLayer:fg — k-pop lyric depth); only the hero embeds behind.",
+   "font": {
+    "family": "Anton",
+    "weights": [
+     400
+    ]
+   },
+   "palette": {
+    "scheme": "light-on-dark",
+    "cap_color": "#ffffff",
+    "blend": "normal",
+    "accent": "scene",
+    "accent_fallback": "#ffd600",
+    "heroColor": "accent",
+    "accentMode": "counter"
+   },
+   "optics": {
+    "depthMatch": false,
+    "contactShadow": true,
+    "warmBloom": false
+   },
+   "filter": "none",
+   "motion": {
+    "soft": {
+     "y": 0,
+     "scale": 1.3,
+     "rot": 1.2,
+     "dur": 0.18,
+     "ease": "back.out(1.7)"
+    },
+    "present": {
+     "y": 0,
+     "scale": 1.35,
+     "rot": 1.2,
+     "dur": 0.18,
+     "ease": "back.out(1.7)"
+    },
+    "impact": {
+     "y": 0,
+     "scale": 1.45,
+     "rot": 1.5,
+     "dur": 0.16,
+     "ease": "back.out(1.9)"
+    },
+    "exit": {
+     "dur": 0.14,
+     "scale": 0.96,
+     "ease": "power3.in",
+     "stagger": 0
+    }
+   },
+   "hero": {
+    "entrance": "slam",
+    "perLetter": false,
+    "letterStagger": 0.01,
+    "glow": 0.25,
+    "dimOthers": 0.55,
+    "breathe": 0.016,
+    "case": "uppercase",
+    "tracking": "-0.005em",
+    "sizeRange": [
+     0.26,
+     0.4
+    ],
+    "css": "-webkit-text-stroke: 2px rgba(0,0,0,0.35); paint-order: stroke fill;",
+    "ripple": 3,
+    "loom": 0.03
+   },
+   "css": "",
+   "bodyLayer": "fg",
+   "deliveries": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "slam maps; bodyLayer:fg already a std-shaped hybrid; validated both"
+   }
+  },
+  "cream": {
+   "name": "cream",
+   "title": "Warm cream — the poetic default",
+   "register": "premium-warm",
+   "when": "dark / mid-tone warm scenes (band luma < 150): studios, evening interiors, moody interviews. Introspective, narrative, emotional content. The successor of cinematic-cream.",
+   "font": {
+    "family": "Inter",
+    "weights": [
+     500,
+     600,
+     700,
+     900
+    ]
+   },
+   "palette": {
+    "scheme": "light-on-dark",
+    "cap_color": "#fff5df",
+    "blend": "screen",
+    "accent": "scene",
+    "accent_fallback": "#e3c06a"
+   },
+   "optics": {
+    "depthMatch": true,
+    "contactShadow": true,
+    "warmBloom": true
+   },
+   "filter": "contrast(1.08)",
+   "motion": {
+    "soft": {
+     "y": 8,
+     "blur": 2.5,
+     "dur": 0.5,
+     "ease": "power2.out"
+    },
+    "present": {
+     "y": 6,
+     "blur": 1.5,
+     "scale": 1.03,
+     "dur": 0.3,
+     "ease": "power3.out"
+    },
+    "impact": {
+     "y": 12,
+     "blur": 1.5,
+     "scale": 1.08,
+     "dur": 0.24,
+     "ease": "power4.out"
+    },
+    "exit": {
+     "dur": 0.45,
+     "y": -8,
+     "ease": "sine.in",
+     "stagger": 0
+    }
+   },
+   "hero": {
+    "entrance": "emergence",
+    "perLetter": true,
+    "letterStagger": 0.016,
+    "glow": 0.3,
+    "dimOthers": 0.45,
+    "breathe": 0.012,
+    "case": "uppercase",
+    "tracking": "-0.03em",
+    "sizeRange": [
+     0.2,
+     0.34
+    ],
+    "letterBlur": 2.5
+   },
+   "css": "",
+   "deliveries": {
+    "home": "column",
+    "rail": "validated",
+    "note": "standard-mode lineage IS cinematic-cream; validated std renders (jimeng)"
+   }
+  },
+  "glitch": {
+   "name": "glitch",
+   "title": "Glitch — signal corruption",
+   "register": "loud-cyber",
+   "when": "digital / hacker / AI / dystopia content; anything that wants the captions to feel like a corrupted feed. RGB-split echoes snap together as each beat lands; timing is machine-percussive; nothing eases politely.",
+   "font": {
+    "family": "Space Grotesk",
+    "weights": [
+     400,
+     700
+    ]
+   },
+   "palette": {
+    "scheme": "light-on-dark",
+    "cap_color": "#eaffff",
+    "blend": "screen",
+    "accent": "#ff3df0",
+    "accent_fallback": "#ff3df0"
+   },
+   "optics": {
+    "depthMatch": false,
+    "contactShadow": false,
+    "warmBloom": false
+   },
+   "filter": "none",
+   "motion": {
+    "soft": {
+     "x": -6,
+     "stretchX": 1.12,
+     "dur": 0.12,
+     "ease": "power4.out"
+    },
+    "present": {
+     "x": -8,
+     "stretchX": 1.18,
+     "dur": 0.11,
+     "ease": "power4.out"
+    },
+    "impact": {
+     "x": -10,
+     "stretchX": 1.25,
+     "dur": 0.1,
+     "ease": "power4.out"
+    },
+    "exit": {
+     "dur": 0.1,
+     "scale": 1.02,
+     "ease": "power4.in",
+     "stagger": 0
+    }
+   },
+   "hero": {
+    "entrance": "settle",
+    "perLetter": false,
+    "letterStagger": 0,
+    "glow": 0.18,
+    "dimOthers": 0.45,
+    "breathe": 0,
+    "ripple": 2,
+    "case": "uppercase",
+    "tracking": "0.01em",
+    "sizeRange": [
+     0.2,
+     0.32
+    ],
+    "css": "font-weight: 700;",
+    "echoes": [
+     {
+      "dx": -5,
+      "dy": 0,
+      "color": "#22e6ff",
+      "opacity": 0.75
+     },
+     {
+      "dx": 5,
+      "dy": 1,
+      "color": "#ff3df0",
+      "opacity": 0.75
+     }
+    ]
+   },
+   "css": "",
+   "deliveries": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "signature = RGB-split echoes converge (engine fx) — rail keeps only a tinted skin"
+   }
+  },
+  "editorial": {
+   "name": "editorial",
+   "title": "Editorial — serif voice, magazine cadence",
+   "register": "editorial-luxe",
+   "when": "introspective monologue, fashion / beauty, poetic or lyrical content, premium brand films on mid/dark scenes. The serif italic carries intimacy that a grotesque can't. The hero stays lowercase italic — elegance over shout.",
+   "font": {
+    "family": "Bodoni Moda",
+    "weights": [
+     400,
+     700
+    ]
+   },
+   "palette": {
+    "scheme": "light-on-dark",
+    "cap_color": "#f2ead8",
+    "blend": "screen",
+    "accent": "scene",
+    "accent_fallback": "#c9a36a"
+   },
+   "optics": {
+    "depthMatch": true,
+    "contactShadow": true,
+    "warmBloom": true
+   },
+   "filter": "contrast(1.06)",
+   "motion": {
+    "soft": {
+     "x": -10,
+     "y": 0,
+     "dur": 0.55,
+     "ease": "power2.out"
+    },
+    "present": {
+     "x": -8,
+     "y": 0,
+     "scale": 1.02,
+     "dur": 0.34,
+     "ease": "power2.out"
+    },
+    "impact": {
+     "x": -10,
+     "y": 0,
+     "scale": 1.06,
+     "dur": 0.28,
+     "ease": "power3.out"
+    },
+    "exit": {
+     "dur": 0.4,
+     "x": 8,
+     "ease": "sine.in",
+     "stagger": 0.07
+    }
+   },
+   "hero": {
+    "entrance": "emergence",
+    "perLetter": true,
+    "letterStagger": 0.022,
+    "glow": 0.18,
+    "dimOthers": 0.5,
+    "breathe": 0.01,
+    "case": "none",
+    "tracking": "-0.01em",
+    "sizeRange": [
+     0.18,
+     0.3
+    ],
+    "css": "font-style: italic; font-weight: 700;",
+    "letterBlur": 1.5
+   },
+   "css": "",
+   "deliveries": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "italic serif rail reads fine; the signature x-glide + line cascade-out exits don't exist in the std enum"
+   }
+  },
+  "ink": {
+   "name": "ink",
+   "title": "Ink — printed on the scene",
+   "register": "premium",
+   "when": "BRIGHT scenes (band luma > 150): white offices, daylight, pale walls — the scenes where cream/screen washes out. Multiply blend makes the type read as printed ON the wall, picking up its texture. Confident, editorial-tech tone.",
+   "font": {
+    "family": "Inter",
+    "weights": [
+     500,
+     700,
+     900
+    ]
+   },
+   "palette": {
+    "scheme": "dark-on-light",
+    "cap_color": "#1b1714",
+    "blend": "multiply",
+    "accent": "scene",
+    "accent_fallback": "#9a3b2e"
+   },
+   "optics": {
+    "depthMatch": true,
+    "contactShadow": true,
+    "warmBloom": false
+   },
+   "filter": "contrast(1.05)",
+   "motion": {
+    "soft": {
+     "y": 0,
+     "scale": 1.06,
+     "dur": 0.22,
+     "ease": "power3.out"
+    },
+    "present": {
+     "y": 0,
+     "scale": 1.08,
+     "dur": 0.2,
+     "ease": "power3.out"
+    },
+    "impact": {
+     "y": 0,
+     "scale": 1.12,
+     "dur": 0.18,
+     "ease": "power4.out"
+    },
+    "exit": {
+     "dur": 0.22,
+     "ease": "power2.in",
+     "stagger": 0
+    }
+   },
+   "hero": {
+    "entrance": "settle",
+    "perLetter": false,
+    "letterStagger": 0.014,
+    "glow": 0,
+    "dimOthers": 0.4,
+    "breathe": 0,
+    "case": "uppercase",
+    "tracking": "-0.035em",
+    "sizeRange": [
+     0.2,
+     0.34
+    ]
+   },
+   "css": "",
+   "deliveries": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "rail works (scale-press→settle) but the letterpress identity wants a scene surface to press INTO"
+   }
+  },
+  "keynote": {
+   "name": "keynote",
+   "title": "Keynote — Apple-grade confidence",
+   "register": "tech-premium",
+   "when": "product walkthroughs, launches, founder updates, tech explainers. Opaque white type, dead-center planes, few words held long. Confidence comes from mass and stillness, not motion.",
+   "font": {
+    "family": "Inter",
+    "weights": [
+     400,
+     600,
+     800
+    ]
+   },
+   "palette": {
+    "scheme": "light-on-dark",
+    "cap_color": "#ffffff",
+    "blend": "normal",
+    "accent": "scene",
+    "accent_fallback": "#8ab4ff"
+   },
+   "optics": {
+    "depthMatch": true,
+    "contactShadow": true,
+    "warmBloom": false
+   },
+   "filter": "none",
+   "motion": {
+    "soft": {
+     "reveal": "burn"
+    },
+    "present": {
+     "reveal": "burn"
+    },
+    "impact": {
+     "reveal": "burn"
+    },
+    "lineReveal": {
+     "type": "wipe-x",
+     "dur": 0.4,
+     "ease": "expo.out"
+    },
+    "exit": {
+     "dur": 0.3,
+     "ease": "power2.in",
+     "stagger": 0
+    }
+   },
+   "hero": {
+    "entrance": "wipe-up",
+    "perLetter": false,
+    "letterStagger": 0,
+    "glow": 0,
+    "dimOthers": 0.35,
+    "breathe": 0,
+    "case": "uppercase",
+    "tracking": "-0.045em",
+    "sizeRange": [
+     0.16,
+     0.3
+    ],
+    "css": "font-weight: 800;"
+   },
+   "css": "",
+   "deliveries": {
+    "home": "column",
+    "rail": "validated",
+    "note": "wipe-up maps to the std entrance enum; keynote_std validated (Shine)"
+   }
+  },
+  "velocity": {
+   "name": "velocity",
+   "title": "Velocity — speed lines",
+   "register": "loud-sport",
+   "when": "sport, automotive, fitness, anything kinetic. Every word arrives ALONG its own motion vector (streak + skew settles upright); the hero passes through with speed trails behind it. Condensed italic forward lean.",
+   "font": {
+    "family": "Teko",
+    "weights": [
+     400,
+     700
+    ]
+   },
+   "palette": {
+    "scheme": "light-on-dark",
+    "cap_color": "#ffffff",
+    "blend": "normal",
+    "accent": "scene",
+    "accent_fallback": "#ffd600",
+    "heroColor": "accent",
+    "accentMode": "counter"
+   },
+   "optics": {
+    "depthMatch": false,
+    "contactShadow": true,
+    "warmBloom": false
+   },
+   "filter": "none",
+   "motion": {
+    "soft": {
+     "x": -22,
+     "skewX": -8,
+     "stretchX": 1.3,
+     "dur": 0.22,
+     "ease": "expo.out"
+    },
+    "present": {
+     "x": -26,
+     "skewX": -10,
+     "stretchX": 1.35,
+     "dur": 0.2,
+     "ease": "expo.out"
+    },
+    "impact": {
+     "x": -32,
+     "skewX": -12,
+     "stretchX": 1.45,
+     "dur": 0.18,
+     "ease": "expo.out"
+    },
+    "exit": {
+     "dur": 0.16,
+     "x": 14,
+     "ease": "power3.in",
+     "stagger": 0.04
+    }
+   },
+   "hero": {
+    "entrance": "streak",
+    "perLetter": false,
+    "letterStagger": 0,
+    "glow": 0,
+    "dimOthers": 0.5,
+    "breathe": 0,
+    "loom": 0.025,
+    "case": "uppercase",
+    "tracking": "0.015em",
+    "sizeRange": [
+     0.24,
+     0.38
+    ],
+    "css": "font-weight: 700; font-style: italic;",
+    "echoes": [
+     {
+      "dx": -10,
+      "dy": 0,
+      "color": "#ffffff",
+      "opacity": 0.22,
+      "blur": 1
+     },
+     {
+      "dx": -20,
+      "dy": 0,
+      "color": "#ffffff",
+      "opacity": 0.1,
+      "blur": 2
+     }
+    ]
+   },
+   "css": "",
+   "deliveries": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "signature = streak + trail echoes along the speed vector (engine fx) — rail loses all of it"
+   }
+  }
+ },
+ "theme": {
+  "chalkboard": {
+   "name": "chalkboard",
+   "voice": "night lecture — the lower third is a worn deep-green chalk band where every word is SCRIBBLED in fast chalk (2-frame pop + scribble reveal + dust puff, seeded crooked), emphasis gets double underline dashes and the final word lands in yellow chalk; between sentences an ERASER SWIPE smears the old words off and leaves ghost smudges. At the apex the band grows into a full blackboard behind the subject and the hero word is HAND-WRITTEN 130px tall in chalk stroke by stroke (jittered nib, dust falling from the pen), finished with a hand-slap dust clap and two violent underlines, then the halo breathes.",
+   "when": "education/explainers, science and lecture content, teacher channels, documentary asides, 'professor energy' brand spots. Reads as handwriting, so it suits thoughtful pacing; the deep-green board supplies its own contrast on bright scenes.",
+   "register": "scholarly-warm",
+   "fonts": {
+    "body": "Caveat",
+    "tag": "Caveat",
+    "strokeFont": "HersheyScript1.svg"
+   },
+   "palette": {
+    "body": "#f3f6ee",
+    "em": "#f3d96b",
+    "accent": "#fbf9ef",
+    "chalk": "#fbf9ef",
+    "dust": "#f6f4e9",
+    "board": "#1d3328",
+    "boardHi": "#22392c",
+    "boardLo": "#182b22",
+    "bandHi": "#23392d",
+    "bandLo": "#16271f",
+    "rim": "#8a6a48",
+    "rimLo": "#5f452c"
+   },
+   "body": {
+    "paradigm": "chalkrail",
+    "layer": "fg",
+    "fontPx": 52,
+    "strip": {
+     "w": 1200,
+     "h": 148,
+     "bottomPx": 0
+    },
+    "rows": [
+     26,
+     82
+    ],
+    "tag": "OBSERVATORY — NIGHT LECTURE · wk 07",
+    "seed": 13,
+    "eraseDelay": 0.23,
+    "yield": {
+     "dim": 0.55,
+     "pre": 0.07,
+     "post": 0.41
+    }
+   },
+   "hero": {
+    "setpiece": "chalkwrite",
+    "layer": "bg",
+    "params": {
+     "targetWidth": 860,
+     "window": 0.78,
+     "coreWidth": 7,
+     "haloWidth": 14,
+     "halo": 0.18,
+     "dustN": 8,
+     "seed": 7,
+     "jitterSeed": 21,
+     "dim": 0.22,
+     "vig": 0.35,
+     "boardGap": 0.554
+    }
+   },
+   "fx": {
+    "chalkclap": 12,
+    "seed": 13
+   },
+   "plate": {
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "anchor": {
+   "name": "anchor",
+   "voice": "the quiet professional — a verbatim rail that simply reads (2-frame fade-ups, accent emphasis), and one climax that settles into the scene behind the subject with a drawn accent underline. No spectacle: discipline IS the style. This is the conservative default that replaced Standard mode.",
+   "when": "explainers, tutorials, product walkthroughs, corporate and news-adjacent clips — anywhere every word must be read and nothing should show off. Pick it when unsure.",
+   "register": "calm",
+   "fonts": {
+    "body": "Sora",
+    "hero": "Sora",
+    "tag": "Sora"
+   },
+   "palette": {
+    "body": "#F2EFE9",
+    "accent": "#D9B98C",
+    "em": "#EFCB9A"
+   },
+   "body": {
+    "paradigm": "rail",
+    "layer": "fg",
+    "fontPx": 46,
+    "bottomPx": 96,
+    "letterSpacing": "0.012em",
+    "entrance": "fade",
+    "exit": "fade",
+    "minorScale": 1.0,
+    "yield": {
+     "dim": 0.55,
+     "pre": 0.2,
+     "post": 0.9
+    }
+   },
+   "hero": {
+    "setpiece": "settle",
+    "layer": "bg",
+    "fontPx": 150,
+    "params": {}
+   },
+   "plate": {
+    "dim": 0.16,
+    "pushIn": 0.012,
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "stomp": {
+   "name": "stomp",
+   "voice": "full-frame typographic takeover — every beat is a hard-cut center card over a dimmed plate; a long-held card creeps with tension into a true VOID, then the apex detonates in the accent color; the final word dissolves to blur.",
+   "when": "hooks, manifestos, ads, hype openers. The plate runs dimmed throughout — content where the words ARE the show. Body stays bg (text behind the subject is the identity).",
+   "register": "takeover",
+   "fonts": {
+    "body": "Anton"
+   },
+   "palette": {
+    "body": "#F5F1E8",
+    "accent": "#FF5C39"
+   },
+   "body": {
+    "paradigm": "takeover",
+    "layer": "bg",
+    "anchors": [
+     [
+      640,
+      330
+     ],
+     [
+      612,
+      302
+     ],
+     [
+      668,
+      358
+     ],
+     [
+      640,
+      388
+     ],
+     [
+      618,
+      336
+     ]
+    ],
+    "baseDim": 0.42,
+    "entrance": "cut",
+    "creepScale": 1.1,
+    "hotSnap": 1.18,
+    "sizes": {
+     "function": 150,
+     "content": 200,
+     "minor": 230
+    }
+   },
+   "hero": {
+    "setpiece": "colorflip",
+    "inline": true,
+    "fontPx": 196,
+    "params": {
+     "crushFrom": 2.6,
+     "dimKick": 0.62,
+     "flash": 0.9,
+     "dissolveLast": true
+    }
+   },
+   "fx": {
+    "flash": 0.9
+   },
+   "plate": {
+    "punch": 0.05,
+    "punchDecay": 9,
+    "shakeAmpX": 8,
+    "shakeAmpY": 5,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.6,
+    "grain": 7,
+    "minorPunch": 0.02
+   },
+   "linkages": []
+  },
+  "neonsign": {
+   "name": "neonsign",
+   "voice": "sign district at dusk — body lines are warm tube light flicking on word by word and dying like power cuts; the apex is a hand-bent neon tube WRITTEN onto the scene stroke by stroke (single-line font draw-on), then it hums.",
+   "when": "lifestyle, night/dusk scenes, music, fashion, mood pieces. Needs a darker or dusk backdrop for the glow to read; rose accent loves cool/dusk palettes.",
+   "register": "creator-warm",
+   "fonts": {
+    "body": "Space Grotesk",
+    "strokeFont": "HersheyScript1.svg"
+   },
+   "palette": {
+    "body": "#ffe9d6",
+    "accent": "#ff3fae",
+    "em": "#ff9ed2"
+   },
+   "body": {
+    "paradigm": "rail",
+    "layer": "fg",
+    "fontPx": 46,
+    "bottomPx": 98,
+    "letterSpacing": "0.02em",
+    "entrance": "flick",
+    "exit": "powercut",
+    "emScale": 1.18,
+    "rule": {
+     "width": 560,
+     "color": "#ff9ed2"
+    },
+    "glow": "0 0 7px rgba(255,214,170,0.65), 0 0 22px rgba(255,180,120,0.35), 0 2px 10px rgba(0,0,0,0.55)"
+   },
+   "hero": {
+    "setpiece": "drawon",
+    "layer": "bg",
+    "x": 560,
+    "y": 200,
+    "params": {
+     "targetWidth": 640,
+     "window": 0.78,
+     "tubeWidth": 7,
+     "haloWidth": 22,
+     "hum": true,
+     "buzzDipAt": -0.18,
+     "rotate": -3,
+     "spill": 0.38
+    },
+    "maxHold": 0
+   },
+   "fx": {},
+   "plate": {
+    "pushIn": 0.012,
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "brush": {
+   "name": "brush",
+   "voice": "sumi-e study — the lower third is a washi paper band (deckle-edged under-sheets, warm translucent sheet) where every word is brush-WIPED on behind a traveling brush-head shadow in a Mincho serif, seeded ±1° tilt; emphasis words get a double curved ink underline drawn beneath, and spent lines are wiped OFF right-to-left like a wet cloth. At the apex a warm paper wash charges behind the subject and the hero word is written in ONE violent calligraphic gesture — a pressure-tapered wet brush (four stacked stroke widths) slapping down on a start-splat, spattering droplets at the sharpest curves, ink flecks kicking past the subject — then the ink BLEEDS into the paper through the hold and a vermilion SEAL chop stamps the work with the plate punch.",
+   "when": "calm-authority explainers, craft / design / philosophy / Japan-adjacent content, tea-ceremony-paced brand films, meditation and writing channels — anything that wants ink-and-paper elegance with one violent flourish. The dark ink needs a mid/bright scene band (the paper wash supplies its own ground on bright skies).",
+   "register": "contemplative-elegant",
+   "fonts": {
+    "body": "Shippori Mincho",
+    "seal": "Shippori Mincho",
+    "strokeFont": "HersheyScript1.svg"
+   },
+   "palette": {
+    "ink": "#19120b",
+    "nib": "#1a130c",
+    "body": "#221a12",
+    "ulInk": "#2a1c12",
+    "bh": "#281e14",
+    "paperHi": "#efe8d7",
+    "paperLo": "#e7dfcb",
+    "sheetHi": "#f5efe2",
+    "sheetLo": "#ece4d2",
+    "wash": "#f6f0e2",
+    "wash2": "#f4edde",
+    "seal": "#d24a32",
+    "sealMid": "#c03422",
+    "sealLo": "#a92a1a",
+    "sealText": "#f7efe2",
+    "accent": "#c03422"
+   },
+   "body": {
+    "paradigm": "brushrail",
+    "layer": "fg",
+    "fontPx": 44,
+    "weight": 600,
+    "strip": {
+     "w": 820,
+     "h": 90,
+     "bottomPx": 61
+    },
+    "maxHold": 0.78,
+    "seed": 20260611,
+    "yield": {
+     "dim": 0.55,
+     "pre": 0.16,
+     "post": 0.46
+    }
+   },
+   "hero": {
+    "setpiece": "brushwrite",
+    "layer": "bg",
+    "params": {
+     "targetWidth": 760,
+     "window": 0.45,
+     "bleedWidth": 16,
+     "fatWidth": 18,
+     "midWidth": 10,
+     "coreWidth": 5,
+     "spatterN": 6,
+     "wash": 0.34,
+     "washSettle": 0.27,
+     "washH": 420,
+     "bleed": 0.38,
+     "breatheHz": 0.55,
+     "sealGlyph": "観",
+     "sealDelay": 0.04,
+     "sealSize": 64,
+     "seed": 380611
+    }
+   },
+   "fx": {
+    "brushflecks": 6,
+    "seed": 20260611
+   },
+   "plate": {
+    "punch": 0.04,
+    "punchDecay": 9,
+    "punchOffset": 0.49,
+    "shakeAmpX": 7,
+    "shakeAmpY": 5,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.6,
+    "grain": 6
+   },
+   "linkages": []
+  },
+  "inkwater": {
+   "name": "inkwater",
+   "voice": "sumi ink dropped in still water — the scene offers paper-white radial washes to the text zones, then Mincho-serif ink words BLEED into a lower-third of three fixed reading rows (blur + scale carry the bleed over a paper-glow halo, a dark blurred halo overshoots and tightens, an ink-settling hairline draws under each line, emphasis words shed a curling ink wisp) and spent lines re-dissolve upward like ink dispersing. At the apex a dark drop falls into the frame, hits an invisible water surface at the word point and BLOOMS — three stacked blurred ink ellipses at different rates, two thin ripple rings — and the hero words resolve out of the blob (blur 16→0) on their own spoken times while the world stills under a gentle vignette; through the hold the glyph edges breathe and the ink finally re-dissolves before the next thought needs the reader.",
+   "when": "contemplative, literary or scientific-wonder narration, astronomy / nature / memory / essay films, poetry and slow-craft channels — anything spoken quietly that wants one liquid, meditative event instead of an impact. Dark ink needs a mid/bright scene band (the paper washes supply their own ground on bright skies).",
+   "register": "contemplative-still",
+   "fonts": {
+    "body": "Shippori Mincho",
+    "hero": "Shippori Mincho"
+   },
+   "palette": {
+    "body": "#14110e",
+    "ink": "#14110e",
+    "paper": "#fffaee",
+    "paper2": "#fff8e8",
+    "wash": "#fff9ee",
+    "washApex": "#fffaf0",
+    "accent": "#14110e"
+   },
+   "body": {
+    "paradigm": "inkrail",
+    "layer": "fg",
+    "fontPx": 46,
+    "weight": 400,
+    "letterSpacing": "0.055em",
+    "rowGap": 56,
+    "bottomPx": 36,
+    "yield": {
+     "dim": 0.5,
+     "delay": 0.12,
+     "post": 1.07
+    }
+   },
+   "hero": {
+    "setpiece": "inkbloom",
+    "layer": "bg",
+    "fontPx": 132,
+    "params": {
+     "fall": 0.15,
+     "maxHold": 1.75,
+     "clearGap": 0.24,
+     "vig": 0.34,
+     "washRailW": 1180,
+     "washRailH": 300,
+     "washApexH": 430
+    }
+   },
+   "fx": {},
+   "plate": {
+    "pushIn": 0.012,
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "vhs": {
+   "name": "vhs",
+   "voice": "camcorder tape playback — the whole frame is a VHS deck. A permanent lens vignette and OSD furniture (▶ PLAY, ● REC, green blinking timestamp) frame the clip; body words are an OSD lower third with a permanent 1px red+cyan misregistration fringe, arriving by tracking glitch (instant on + 2-frame y-shake + 1-frame band-slice shift) and exiting as REWIND streaks with flat-white echoes + scrub lines; the deck flips PLAY→REW in dead air. The apex is REC FREEZE: a 1-frame white tear band + head-switching noise bar, then the word slams in as a huge OSD readout behind the subject — three tracking-sliced bands shear in and SNAP into register, heavy red/cyan misregistration cools and keeps breathing through the hold under tape-weave jitter and an auto-iris pump, then the whole readout REWINDS off left.",
+   "when": "retro / nostalgia / found-footage / home-video registers, music and lifestyle edits, '90s tech content, '录像带/VHS/复古/DV' asks — anything that should read as a tape being played back. Mid-loud register; the backlight-comp scrim makes its own contrast on bright skies.",
+   "register": "retro-analog",
+   "fonts": {
+    "body": "VT323",
+    "hero": "VT323",
+    "tag": "VT323"
+   },
+   "palette": {
+    "body": "#F2F2EE",
+    "hot": "#FFFFFF",
+    "accent": "#D9F7D2",
+    "red": "#FF2E2E",
+    "cyan": "#3FE8E8",
+    "green": "#B9FFB0"
+   },
+   "body": {
+    "paradigm": "vhsrail",
+    "layer": "fg",
+    "fontPx": 44,
+    "bottomPx": 108,
+    "letterSpacing": "0.04em",
+    "osd": {
+     "ts": [
+      "JUN.11 2026 PM 7",
+      "42"
+     ]
+    },
+    "yield": {
+     "dim": 0.55,
+     "pre": 0.02,
+     "post": 0.9
+    }
+   },
+   "hero": {
+    "setpiece": "vhsosd",
+    "layer": "bg",
+    "x": 640,
+    "y": 268,
+    "fontPx": 150,
+    "params": {
+     "bandClips": [
+      [
+       0,
+       64
+      ],
+      [
+       36,
+       30
+      ],
+      [
+       70,
+       0
+      ]
+     ],
+     "bandShear": [
+      -46,
+      40,
+      -34
+     ],
+     "misregIn": 11,
+     "misreg": 3,
+     "weave": [
+      -2,
+      1,
+      -1,
+      2,
+      -1,
+      1,
+      -2,
+      0
+     ],
+     "vignette": 0.34,
+     "crush": 0.1,
+     "hold": 1.69
+    }
+   },
+   "plate": {
+    "charge": 0.55,
+    "dim": 0.12,
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "arcade": {
+   "name": "arcade",
+   "voice": "8-bit cabinet attract mode — the whole frame plays through a CRT (scanlines + vignette) above a bordered HUD bar (1UP blinking on the classic cadence, CREDIT 01) where every word coin-pops in on steps(2) with a 1-frame white blip; emphasis words run a cyan→magenta palette swap. The apex is a BOSS INTRO behind the subject: the room dims, WARNING blinks twice, ~64 seeded pixel blocks fall quantized into a matrix grid over the word rect, then the word flashes ON in Press Start 2P with chromatic ghost layers + a 3-frame palette strobe while letterbox bars slam in and a HI-SCORE odometer rolls top-right; everything dissolves checkerboard and the blocks drop away.",
+   "when": "gaming, retro-tech, playful hype, launches, achievement/level-up beats, '像素/街机/8-bit/打游戏' asks — anything that should read as an arcade cabinet boss fight. Loud register; the boss dim + dark HUD bar bring their own contrast on bright skies.",
+   "register": "loud",
+   "fonts": {
+    "body": "Press Start 2P",
+    "hero": "Press Start 2P",
+    "tag": "Press Start 2P"
+   },
+   "palette": {
+    "body": "#FFFFFF",
+    "accent": "#00E5FF",
+    "magenta": "#FF2E88",
+    "yellow": "#FFE600",
+    "credit": "#7ADCFF"
+   },
+   "body": {
+    "paradigm": "hudrail",
+    "layer": "fg",
+    "fontPx": 26,
+    "bar": {
+     "h": 70,
+     "inset": 24,
+     "bottom": 50
+    },
+    "tags": {
+     "left": "1UP",
+     "right": "CREDIT 01"
+    },
+    "scan": 0.06,
+    "textTransform": "uppercase",
+    "yield": {
+     "dim": 0.55,
+     "pre": 0.09,
+     "post": 1.04
+    }
+   },
+   "hero": {
+    "setpiece": "bossintro",
+    "layer": "bg",
+    "fontPx": 84,
+    "params": {
+     "seed": 13013,
+     "rows": 4,
+     "tag": "WARNING",
+     "flashDelay": 0.14,
+     "hold": 1.24,
+     "letterbox": 44
+    }
+   },
+   "fx": {
+    "coinflash": 0.55
+   },
+   "plate": {
+    "dim": 0.58,
+    "punch": 0.04,
+    "punchDecay": 9,
+    "punchOffset": 0.14,
+    "shakeAmpX": 7,
+    "shakeAmpY": 5,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.6,
+    "grain": 6
+   },
+   "linkages": []
+  },
+  "ordnance": {
+   "name": "ordnance",
+   "voice": "military marking system — everything has mass. Body words STAMP in and cool from hot amber to bone; the apex is a sliced stencil stamp that detonates: sheared slices snap into register, paint cools, positioning bars + designation tag deploy, the room reacts.",
+   "when": "punchy announcements, hype, product drops, sports, anything that should hit. Loud register. Needs a scene that tolerates a charge-dim (any luma).",
+   "register": "loud",
+   "fonts": {
+    "body": "Anton",
+    "hero": "Anton",
+    "tag": "Space Grotesk"
+   },
+   "palette": {
+    "body": "#EDE6D8",
+    "hot": "#FFB347",
+    "accent": "#FFB347"
+   },
+   "body": {
+    "paradigm": "rail",
+    "layer": "fg",
+    "fontPx": 56,
+    "bottomPx": 102,
+    "letterSpacing": "0.03em",
+    "textTransform": "uppercase",
+    "entrance": "stamp",
+    "exit": "drop",
+    "minorScale": 1.4,
+    "yield": {
+     "dim": 0.45,
+     "pre": 0.2,
+     "post": 0.9
+    }
+   },
+   "hero": {
+    "setpiece": "detonation",
+    "layer": "bg",
+    "x": 640,
+    "y": 268,
+    "fontPx": 178,
+    "params": {
+     "slices": [
+      [
+       0,
+       61.5
+      ],
+      [
+       40.5,
+       27.5
+      ],
+      [
+       74.5,
+       0
+      ]
+     ],
+     "sliceShear": [
+      -46,
+      52,
+      -58
+     ],
+     "bars": true,
+     "barWidth": 760,
+     "barDy": 124,
+     "ticks": true,
+     "tag": "APEX-01"
+    }
+   },
+   "fx": {
+    "flash": 0.97,
+    "rings": 2,
+    "sparks": 26,
+    "embers": 7,
+    "seed": 20260611
+   },
+   "plate": {
+    "charge": 0.5,
+    "dim": 0.32,
+    "punch": 0.045,
+    "punchDecay": 9,
+    "shakeAmpX": 7,
+    "shakeAmpY": 5,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.6,
+    "grain": 6
+   },
+   "linkages": []
+  },
+  "transit": {
+   "name": "transit",
+   "voice": "amber LED departure board — the whole video is a station PA system. Body words light column-by-column (L→R LED wipe + 1-frame arrival flicker) on a docked departure strip whose lines page in/out by scroll-snap; furniture: green platform tag, ticking seconds clock, a ⚠ DELAYED → ● ON TIME swap gag after the apex. The apex is a board takeover behind the subject: a big LED panel expands upward inside a chasing marquee border, the word illuminates column-by-column under a PA flash + two brightness 'ding' pulses, glow breathes with LED dropouts, then the word pages up and the panel collapses.",
+   "when": "travel/transit, announcements, schedules, countdowns, retro-terminal or arcade registers — anything that should read as an amber dot-matrix station board. Mid-loud register; needs a lower third that tolerates a dark LED strip.",
+   "register": "loud",
+   "fonts": {
+    "body": "VT323",
+    "hero": "VT323",
+    "tag": "VT323"
+   },
+   "palette": {
+    "body": "#FFB000",
+    "hot": "#FFE9B8",
+    "accent": "#FFB000",
+    "green": "#36E57A",
+    "warn": "#FF9E3D"
+   },
+   "body": {
+    "paradigm": "ledboard",
+    "layer": "fg",
+    "fontPx": 46,
+    "letterSpacing": "0.05em",
+    "board": {
+     "left": 140,
+     "width": 1000,
+     "h": 116,
+     "bottom": 30
+    },
+    "header": {
+     "plt": "PLT 4",
+     "clockPrefix": "19:42:0",
+     "statusWait": "⚠ DELAYED",
+     "statusOk": "● ON TIME"
+    },
+    "yield": {
+     "dim": 0.5,
+     "pre": 0.2,
+     "post": 0.9
+    }
+   },
+   "hero": {
+    "setpiece": "ledwipe",
+    "layer": "bg",
+    "x": 620,
+    "y": 444,
+    "fontPx": 120,
+    "params": {
+     "panelW": 1080,
+     "wipeDur": 0.3,
+     "headerLeft": "NOW ARRIVING ▸ 19:42",
+     "headerRight": "GATE A4"
+    }
+   },
+   "fx": {
+    "paflash": 0.5
+   },
+   "plate": {
+    "charge": 0.5,
+    "dim": 0.2,
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "laser": {
+   "name": "laser",
+   "voice": "concert laser rig — the room goes to blackout and the light operator types the transcript. Every body word is IGNITED where two thin beams (green from the top-left, magenta from the top-right) converge on it two frames early: flare pop, snap-on in laser green, single strobe on emphasis; a sweeper beam carries each line away. The apex is the drop: a 6-beam array sweeps to one hot point, the word ignites behind the subject in an additive glow stack with two controlled strobe pops, a criss-cross beam cage draws itself around it, then the array fans out slow and wide during the hold before the beams sweep everything off L→R.",
+   "when": "music, nightlife, festivals, drops, hype reveals, tech keynote 'one more thing' beats — anything that should read as a light show. Loud register; the concert blackout makes its own contrast on any plate (bright skies included).",
+   "register": "loud",
+   "fonts": {
+    "body": "Audiowide",
+    "hero": "Audiowide",
+    "tag": "Audiowide"
+   },
+   "palette": {
+    "body": "#58ff9d",
+    "accent": "#58ff9d",
+    "magenta": "#ff4df0",
+    "core": "#eefff5",
+    "glowSoft": "#c9ffe2"
+   },
+   "body": {
+    "paradigm": "laserrail",
+    "layer": "fg",
+    "fontPx": 40,
+    "bottomPx": 98,
+    "letterSpacing": "0.02em",
+    "wordGapEm": 0.24,
+    "textTransform": "uppercase",
+    "minorScale": 1.325,
+    "yield": {
+     "dim": 0.5,
+     "beamDim": 0.55,
+     "pre": 0.04,
+     "post": 0.9
+    }
+   },
+   "hero": {
+    "setpiece": "lasercage",
+    "layer": "bg",
+    "fontPx": 100,
+    "params": {}
+   },
+   "fx": {
+    "laserflash": 0.85
+   },
+   "plate": {
+    "charge": 0.46,
+    "dim": 0.3,
+    "punch": 0.04,
+    "punchDecay": 9,
+    "punchOffset": 0.07,
+    "shakeAmpX": 5,
+    "shakeAmpY": 4,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.5,
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "lastpage": {
+   "name": "lastpage",
+   "voice": "the speaker reads from a manuscript that already exists — a blurred future-transcript haunts the room all video; one rack-focus reveals every faint line was the apex word. The future was only ever one sentence.",
+   "when": "visionary thesis, prophecy-toned founder talks, trailers, literary content. Mid/dark scenes (the field needs air).",
+   "register": "literary-prophetic",
+   "fonts": {
+    "body": "Cormorant Garamond"
+   },
+   "palette": {
+    "body": "#F0E9D8"
+   },
+   "body": {
+    "paradigm": "lastpage",
+    "layer": "bg",
+    "fontPx": 44,
+    "bottomPx": 96,
+    "fieldCount": 9,
+    "fieldBlur": 9,
+    "seed": 4242
+   },
+   "hero": {
+    "setpiece": "rackfocus",
+    "inline": true,
+    "params": {},
+    "maxHold": 0
+   },
+   "fx": {},
+   "plate": {
+    "pushIn": 0.012,
+    "grain": 6
+   },
+   "linkages": [
+    "field-is-the-apex"
+   ]
+  },
+  "graffiti": {
+   "name": "graffiti",
+   "voice": "street bombing run — the lower third is a marker rail where words FLICK on crooked like fast handstyles (1-frame squeak skew, seeded rotation, back.out settle); emphasis words take alternating paint colors (yellow/magenta) with a spray-underline swoosh + overspray dots, spent lines are ROLLER-BUFFED away by a gray paint roller whose wet smear lingers, and the final word lands BIG in yellow with the punch. At the apex a writer steps up behind the subject: the dusk wall dims, the can RATTLES, and the hero word is spray-TAGGED stroke by stroke in fat yellow paint (dark under-stroke armor + soft overspray halo + glowing nib), drips grow from the low points through the hold and a magenta paint splat pops at the pen-finish.",
+   "when": "street culture, hip-hop / rap, sneaker and fashion drops, urban sports, skate/BMX, rebellious brand spots — anything that wants real handstyle energy. Loud register; the dark under-stroke armors the tag against bright skies.",
+   "register": "loud-street",
+   "fonts": {
+    "body": "Permanent Marker",
+    "tag": "Permanent Marker",
+    "strokeFont": "HersheyScript1.svg"
+   },
+   "palette": {
+    "body": "#f7f2e7",
+    "accent": "#ffd23f",
+    "em": "#ffd23f",
+    "em2": "#ff2e88",
+    "under": "#241008",
+    "nib": "#fff6d9",
+    "dripMid": "#eab928",
+    "dripLo": "#d8a51d",
+    "rollerHi": "#8d8a86",
+    "rollerLo": "#6f6c69",
+    "roller": "#807d79"
+   },
+   "body": {
+    "paradigm": "markerrail",
+    "layer": "fg",
+    "fontPx": 46,
+    "bottomPx": 98,
+    "seed": 20260611,
+    "yield": {
+     "dim": 0.5,
+     "pre": 0.04,
+     "post": 0.17
+    }
+   },
+   "hero": {
+    "setpiece": "spraytag",
+    "layer": "bg",
+    "params": {
+     "targetWidth": 1000,
+     "window": 0.58,
+     "underWidth": 21,
+     "haloWidth": 36,
+     "coreWidth": 13,
+     "haloOpacity": 0.5,
+     "osprayN": 6,
+     "drips": 3,
+     "seed": 140987,
+     "dim": 0.22,
+     "scrim": 0.62
+    }
+   },
+   "fx": {
+    "paintsplat": 6,
+    "seed": 20260611
+   },
+   "plate": {
+    "punch": 0.04,
+    "punchDecay": 9,
+    "punchOffset": 0.63,
+    "shakeAmpX": 7,
+    "shakeAmpY": 5,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.6,
+    "grain": 6
+   },
+   "linkages": []
+  },
+  "papercut": {
+   "name": "papercut",
+   "voice": "stop-motion paper craft — the frame becomes an animator's table. Body words are cream paper chips PLACED one by one on a kraft strip (steps(2) drop, seeded crooked, handmade jitter weave, washi-tape slaps on emphasis, accent-red sign-off chip); the apex is a torn kraft mat slapped down behind the subject where torn-edge letter chips DROP with stepped gravity, land crooked, wobble at 8fps, then a table bump scatters them off-frame on the final word. A red paper star stands in for the hero word on the rail (rail↔climax hand-off).",
+   "when": "craft/DIY, kids and family content, indie product demos, behind-the-scenes, maker channels — anything warm and handmade that suits a 12fps stop-motion heartbeat. Playful register; needs a lower third that tolerates a kraft-paper strip.",
+   "register": "playful",
+   "fonts": {
+    "body": "Inter",
+    "hero": "Anton",
+    "tag": "Caveat"
+   },
+   "palette": {
+    "body": "#2b241b",
+    "ink": "#2b241b",
+    "accent": "#ff4f3f",
+    "accentEdge": "#c93527",
+    "chip": "#f6edd8",
+    "chipEdge": "#cdb98e",
+    "paper": "#f8f0dd",
+    "paper2": "#efe3c6",
+    "tag": "#503d20"
+   },
+   "body": {
+    "paradigm": "paperrail",
+    "layer": "fg",
+    "fontPx": 38,
+    "strip": {
+     "w": 1140,
+     "h": 88,
+     "bottomPx": 26
+    },
+    "tag": "cut & paste · 12 fps",
+    "tapeDelay": 0.25,
+    "seed": 150372,
+    "yield": {
+     "dim": 0.6,
+     "pre": 0.2,
+     "post": 0.9
+    }
+   },
+   "hero": {
+    "setpiece": "papermat",
+    "layer": "bg",
+    "fontPx": 130,
+    "params": {
+     "step": 0.09,
+     "seed": 151515,
+     "vig": 0.3
+    }
+   },
+   "fx": {
+    "paperscraps": 3,
+    "seed": 150372
+   },
+   "plate": {
+    "grain": 6
+   },
+   "linkages": []
+  },
+  "spectrum": {
+   "name": "spectrum",
+   "voice": "an oscilloscope is listening — a dark scope band hosts an always-alive waveform (speech grows it, silence flattens it, every word kicks a local burst) and body words are traced on in phosphor mono with a just-traced flash; the apex is the trace itself LEAPING off the scope to hand-write the hero word in a thin phosphor stroke, fill flicker, hum, then collapse to a flatline — and on the final word the whole trace explodes, flatlines to a single dot and stamps SIGNAL LOST.",
+   "when": "science / signal / audio / measurement / astronomy explainers, data-nerd content, retro-lab or synth aesthetics, \"示波器/波形/信号字幕\" asks. The band brings its own dark glass; bright scenes fine.",
+   "register": "tech-retro",
+   "fonts": {
+    "body": "VT323",
+    "tag": "VT323",
+    "strokeFont": "HersheyScript1.svg"
+   },
+   "palette": {
+    "body": "#4dff88",
+    "accent": "#4dff88",
+    "bright": "#d6ffe4",
+    "flash": "#eafff2",
+    "em": "#ffb347",
+    "hud": "#2f8f55",
+    "panic": "#ff5f47"
+   },
+   "body": {
+    "paradigm": "scoperail",
+    "layer": "fg",
+    "fontPx": 40,
+    "bandH": 164,
+    "waveTop": 80,
+    "waveH": 84,
+    "lineDy": 34,
+    "hudL": "SPECTRUM // CH1",
+    "siglost": "— SIGNAL LOST —",
+    "waveSeed": 7,
+    "chipSeed": 11,
+    "yield": {
+     "dim": 0.52,
+     "pre": 0.13,
+     "post": 0.97
+    }
+   },
+   "hero": {
+    "setpiece": "scopetrace",
+    "layer": "bg",
+    "params": {
+     "targetWidth": 720,
+     "window": 0.6,
+     "flickGap": 0.12,
+     "clearGap": 0.215,
+     "coreWidth": 4,
+     "haloWidth": 14,
+     "spill": 0.55
+    }
+   },
+   "fx": {},
+   "plate": {
+    "scrim": 0.62,
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "nightcity": {
+   "name": "nightcity",
+   "voice": "broken-UI hardware register meets the cover mark — body words BOOT in as corrupted cyan for a frame before settling to acid-yellow UI (minors keep a cyan/red registration shadow); the apex word slams in BEHIND the subject SET IN the replica typeface of the CP2077 cover lettering (real brush chops, blade terminals, spikes in the glyphs; logo case), with the cyan duplicate offset, a baseline streak merged into the glyph feet, cyan debris and a circuit trace off the tail. Tear-in slices, living print, tear-out.",
+   "when": "tech edge, gaming, glitch-culture content, hype drops — a game-cover title moment without the frame ever leaving footage. Loud register.",
+   "register": "loud",
+   "fonts": {
+    "body": "Rajdhani",
+    "hero": "Anton",
+    "tag": "Space Grotesk"
+   },
+   "palette": {
+    "body": "#FCEE0A",
+    "accent": "#52BEDC",
+    "hot": "#FCEE0A"
+   },
+   "body": {
+    "paradigm": "rail",
+    "layer": "fg",
+    "fontPx": 50,
+    "bottomPx": 96,
+    "letterSpacing": "0.06em",
+    "textTransform": "uppercase",
+    "entrance": "bootflick",
+    "exit": "powercut",
+    "minorScale": 1.3,
+    "yield": {
+     "dim": 0.4,
+     "pre": 0.2,
+     "post": 0.9
+    }
+   },
+   "hero": {
+    "setpiece": "coverword",
+    "layer": "bg",
+    "fontPx": 150,
+    "params": {
+     "seed": 77
+    }
+   },
+   "fx": {
+    "flash": 0.55,
+    "seed": 20260611
+   },
+   "plate": {
+    "punch": 0.04,
+    "punchDecay": 9,
+    "shakeAmpX": 6,
+    "shakeAmpY": 4,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.5,
+    "rgbashift": 4,
+    "grain": 6
+   },
+   "linkages": []
+  },
+  "hologram": {
+   "name": "hologram",
+   "voice": "volumetric projection — every caption is LIGHT cast from an emitter. The body rail is a scanlined projection plate fed by a desk cone; words boot with a rising sweep + 1-frame interference glitch + chromatic fringe, emphasis words drop out for 2 frames and restore brighter, lines drift in rotationY and exit with the projector cut (collapse to a slit, then a dot). The apex is the full volumetric boot: emitter dot pop, cone snap, seed beam, 7-layer hologram word with climbing interference bands; a hand passes through it before the projector cuts it to the base dot.",
+   "when": "tech / sci-fi / AI / product-reveal explainers, futuristic UI talk, space and imaging content — anything that should feel projected rather than printed. Sleek register. Needs a lower frame edge for the emitter dots; the apex scrim makes its own contrast on bright scenes.",
+   "register": "sleek",
+   "fonts": {
+    "body": "Orbitron",
+    "hero": "Orbitron",
+    "tag": "Orbitron"
+   },
+   "palette": {
+    "body": "#C7F1FF",
+    "accent": "#7AE8FF",
+    "magenta": "#FF5FD6",
+    "glow": "#3ECCF2",
+    "core": "#EAFBFF",
+    "em": "#F4FEFF",
+    "glowEm": "#A0F2FF",
+    "band": "#D8FAFF",
+    "dot": "#BFF0FF",
+    "dotHot": "#DFF8FF"
+   },
+   "body": {
+    "paradigm": "holorail",
+    "layer": "fg",
+    "fontPx": 38,
+    "bottomPx": 108,
+    "plateW": 980,
+    "plateH": 96,
+    "lineDy": 9,
+    "letterSpacing": "0.02em",
+    "tag": "VOLUMETRIC FEED // CH-07",
+    "emphDelay": 0.34,
+    "yield": {
+     "dim": 0.5,
+     "pre": 0.18,
+     "post": 0.37
+    }
+   },
+   "hero": {
+    "setpiece": "holoboot",
+    "layer": "bg",
+    "fontPx": 118,
+    "params": {
+     "passAt": 1.29,
+     "coneW": 800
+    }
+   },
+   "fx": {
+    "holoflash": 0.5
+   },
+   "plate": {
+    "scrim": 0.58,
+    "charge": 0.28,
+    "dim": 0.18,
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "aurora": {
+   "name": "aurora",
+   "voice": "polar-night elegance — the sky is alive and every caption is woven light. Two huge aurora blobs drift the top of frame all clip; body words are silk serif ink whose rose→teal→violet sheen drifts continuously through the letters (emphasis words get one bright highlight sweep), lines share two coexisting rows like a woven couplet and dissolve UPWARD into drifting light streaks. The apex is a SILK RIBBON: the hero word is hand-WRITTEN into the sky behind the subject stroke by stroke (single-line script font, blurred halo + bright core, a light mote riding the pen) — and the signature: the aurora gradient keeps FLOWING through the drawn ribbon during the hold while a soft spill tints the sky and light motes rise past the subject. Gentle — no shake.",
+   "when": "dreamy / romantic / wonder content, night-sky and travel pieces, poetry, weddings, elegant brand films, '极光/丝带/优雅手写字幕' asks — anything that should feel written by light rather than printed. Soft register; the apex scrim + dark understroke carry contrast on bright skies.",
+   "register": "elegant",
+   "fonts": {
+    "body": "Cormorant Garamond",
+    "strokeFont": "HersheyScript1.svg"
+   },
+   "palette": {
+    "body": "#F2EFF7",
+    "rose": "#FF9EC4",
+    "accent": "#7FE0D4",
+    "violet": "#B9A8FF",
+    "deep": "#070C24"
+   },
+   "body": {
+    "paradigm": "sheenrail",
+    "layer": "fg",
+    "fontPx": 48,
+    "bottomPx": 76,
+    "rowDy": 58,
+    "band": {
+     "w": 860,
+     "h": 170
+    },
+    "streaks": 4,
+    "seed": 20260611,
+    "yield": {
+     "dim": 0.5,
+     "pre": 0.16,
+     "post": 0.62
+    }
+   },
+   "hero": {
+    "setpiece": "silkribbon",
+    "layer": "bg",
+    "params": {
+     "targetWidth": 880,
+     "window": 0.68,
+     "haloWidth": 18,
+     "coreWidth": 6,
+     "wash": 0.12,
+     "deepen": 0.2,
+     "spill": 0.3
+    }
+   },
+   "fx": {
+    "silkmotes": 6,
+    "seed": 20260612
+   },
+   "plate": {
+    "scrim": 0.72,
+    "pushIn": 0.012,
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "scoreboard": {
+   "name": "scoreboard",
+   "voice": "stadium split-flap departures board — every body word is a mechanical flap tile on a chyron bar that flip-cycles two seeded wrong words before clacking onto the real one (hot amber flash, cools to bone); a ROW counter flips at each line change and an odometer chip rolls beside the first emphasis line. The apex is a board takeover behind the subject: floodlights swing on, a giant departures housing clacks down, one huge flap tile per letter flip-cycles wrong glyphs then locks the word left→right under a crowd-flash, the status ticker types on, one tile re-flutters during the hold.",
+   "when": "sports, transit/travel, scores, countdowns, announcements and reveals — anything that should read as DEPARTURES-board mechanical. Loud register; needs a lower third that tolerates a dark chyron bar.",
+   "register": "loud",
+   "fonts": {
+    "body": "Teko",
+    "hero": "Anton",
+    "tag": "Teko"
+   },
+   "palette": {
+    "body": "#F5EEDD",
+    "hot": "#FFB347",
+    "accent": "#FFB347",
+    "grey": "#B9BEC7",
+    "boardBone": "#F6EFDF"
+   },
+   "body": {
+    "paradigm": "flaprail",
+    "layer": "fg",
+    "fontPx": 48,
+    "barH": 96,
+    "letterSpacing": "1px",
+    "seed": 808,
+    "chyron": {
+     "tag": "DEPARTURES",
+     "counter": "ROW"
+    },
+    "chip": {
+     "label": "LIMIT",
+     "value": "1.2",
+     "unit": "PX",
+     "x": 884,
+     "y": 563
+    },
+    "yield": {
+     "dim": 0.55,
+     "pre": 0.07,
+     "post": 0.47
+    }
+   },
+   "hero": {
+    "setpiece": "flapboard",
+    "layer": "bg",
+    "fontPx": 138,
+    "params": {
+     "seed": 8088,
+     "glyphs": "ABCDEFGHIKLMNOPRSTUVXYZ0123456789",
+     "lockWindow": 0.34,
+     "gap": 7,
+     "headerLeft": "★ DEPARTURES",
+     "headerRight": "GATE 06  22:40",
+     "tag": "STATUS // NOW BOARDING"
+    }
+   },
+   "fx": {
+    "crowdflash": [
+     0.5,
+     0.45
+    ]
+   },
+   "plate": {
+    "charge": 0.62,
+    "dim": 0.34,
+    "punch": 0.045,
+    "punchDecay": 9,
+    "punchOffset": 0.34,
+    "shakeAmpX": 7,
+    "shakeAmpY": 5,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.6,
+    "grain": 6
+   },
+   "linkages": []
+  },
+  "stardust": {
+   "name": "stardust",
+   "voice": "celestial condensation — letters condense out of drifting dust into an accumulating poem; the apex assembles from inbound star particles; on the final word the entire visible poem disperses back into dust (semantic exit).",
+   "when": "introspective, poetic, memory, science-wonder monologues. The poem column needs one clear side; a soft gradient scrim (behind the subject) handles bright skies.",
+   "register": "poetic",
+   "fonts": {
+    "body": "Cormorant Garamond"
+   },
+   "palette": {
+    "body": "#f7f0dd"
+   },
+   "body": {
+    "paradigm": "poem",
+    "layer": "fg",
+    "fontPx": 58,
+    "left": 84,
+    "stanzaTops": [
+     110,
+     222,
+     292
+    ],
+    "entrance": "condense",
+    "exit": "drift",
+    "bigScale": 2.0,
+    "emScale": 1.38,
+    "scrim": {
+     "side": "left",
+     "opacity": 0.62
+    },
+    "seed": 777
+   },
+   "hero": {
+    "setpiece": "assembly",
+    "inline": true,
+    "params": {
+     "particles": 22,
+     "spread": 150
+    }
+   },
+   "fx": {},
+   "plate": {
+    "pushIn": 0.01,
+    "grain": 5
+   },
+   "linkages": [
+    "disperse-on-last-word"
+   ]
+  },
+  "dossier": {
+   "name": "dossier",
+   "voice": "cold-war case file — the clip is typed onto a manila transcript strip (carbon Special Elite hammered in char by char on seeded baselines, red ink circles around the evidence), and the verdict lands as a RUBBER STAMP behind the subject: the footage goes sepia-archival, the stamp crushes in at -8°, double-strike ghost, thin-ink patches, then holds DEAD STILL — sold only by a breathing paper indent — until the page is filed away with a mechanical yank.",
+   "when": "investigations, exposés, true-crime, document-driven storytelling, 'the record shows' narration, declassified/archival framing. Works on any luma (the manila strip is self-lit; the stamp brings its own sepia charge).",
+   "register": "archival-noir",
+   "fonts": {
+    "body": "Special Elite",
+    "hero": "Special Elite",
+    "tag": "Special Elite"
+   },
+   "palette": {
+    "body": "#2b2722",
+    "accent": "#b3271e",
+    "paper": "#d8c49a",
+    "ink": "#8a6f3f",
+    "fleck": "#8e1f17"
+   },
+   "body": {
+    "paradigm": "carbonstrip",
+    "layer": "fg",
+    "fontPx": 40,
+    "strip": {
+     "w": 764,
+     "h": 132,
+     "bottomPx": 4
+    },
+    "rows": [
+     36,
+     82
+    ],
+    "header": "CASE N°018 — TRANSCRIPT OF RECORDING",
+    "watermark": "CONFIDENTIAL",
+    "seed": 180618,
+    "yield": {
+     "dim": 0.55,
+     "pre": 0.02,
+     "post": 0.41
+    }
+   },
+   "hero": {
+    "setpiece": "rubberstamp",
+    "layer": "bg",
+    "fontPx": 120,
+    "params": {
+     "crush": 0.074,
+     "hold": 2.02,
+     "rotation": -8,
+     "paperRot": 2.4,
+     "sepia": 0.14,
+     "patches": [
+      [
+       27,
+       36,
+       0.72
+      ],
+      [
+       71,
+       68,
+       0.57
+      ]
+     ]
+    }
+   },
+   "fx": {
+    "inkflecks": 12,
+    "seed": 180618
+   },
+   "plate": {
+    "charge": 0.32,
+    "dim": 0.26,
+    "punch": 0.04,
+    "punchOffset": 0.074,
+    "punchDecay": 9,
+    "shakeAmpX": 7,
+    "shakeAmpY": 5,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.6,
+    "grain": 6
+   },
+   "linkages": []
+  },
+  "popup": {
+   "name": "popup",
+   "voice": "a pop-up book opens inside the frame — body words POP UP on a baseline hinge (rotationX back.out, paper overshoot) along a cream page strip that unfolds from the bottom edge (center foldline, two reading rows); emphasis words land bigger with a contact squash the page FEELS, then flick-wobble with a paper strut leaning in behind. The apex is THE CENTERFOLD: blue + cream paper starbursts unfold behind the subject, the hero word pops up in three hinged segments, struts appear, backdrop + word wobble-settle together and breathe — then the whole spread folds flat (the book closing). A blue paper star holds the hero slot on the rail (rail↔climax hand-off); paper confetti flicks past the subject at the pop.",
+   "when": "kids and family content, storytelling, education, greeting-card and wholesome brand spots, picture-book or craft channels — anything warm, rounded and gentle that suits a paper toy theater. Playful register; needs a lower third that tolerates a cream paper strip.",
+   "register": "playful",
+   "fonts": {
+    "body": "Baloo 2",
+    "hero": "Baloo 2",
+    "tag": "Baloo 2"
+   },
+   "palette": {
+    "body": "#33271a",
+    "ink": "#33271a",
+    "accent": "#6cb6e3",
+    "accentEdge": "#3f7fae",
+    "blue": "#2e7cb3",
+    "page": "#f7eed8",
+    "page2": "#f0e4c8",
+    "page3": "#e7d8b4",
+    "pageEdge": "rgba(122,96,54,0.55)",
+    "cream": "#f6ecd4",
+    "creamEdge": "#8a6f45",
+    "kraft1": "#a98f5e",
+    "kraft2": "#cdbb92",
+    "kraft3": "#e6d6af",
+    "strut1": "#4f93c4",
+    "strut2": "#6cb6e3",
+    "conf": [
+     "#f6ecd4",
+     "#6cb6e3",
+     "#e3d2ac",
+     "#f6ecd4",
+     "#6cb6e3",
+     "#33271a",
+     "#f6ecd4",
+     "#e3d2ac"
+    ]
+   },
+   "body": {
+    "paradigm": "popuprail",
+    "layer": "fg",
+    "fontPx": 42,
+    "emPx": 52,
+    "strip": {
+     "w": 1230,
+     "h": 124
+    },
+    "rowA": 70,
+    "rowB": 20,
+    "maxHold": 0.95,
+    "yield": {
+     "dim": 0.55,
+     "pre": 0.03,
+     "post": 0.47
+    }
+   },
+   "hero": {
+    "setpiece": "centerfold",
+    "layer": "bg",
+    "fontPx": 120,
+    "params": {
+     "segs": 3,
+     "segStagger": 0.07,
+     "scrim": 0.42
+    }
+   },
+   "fx": {
+    "confetti": 8,
+    "seed": 360372
+   },
+   "plate": {
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "terminal": {
+   "name": "terminal",
+   "voice": "console session — the transcript is a signal log typed into a docked glass panel; the apex decodes out of noise as slot-machine glyph reels, and the log REDACTS the apex words (█████) until the decode locks. The feed corrupts on the final word.",
+   "when": "tech, data, AI, engineering, investigative explainers. Cool scenes preferred (the cyan is scene-motivated on cool/dusk palettes).",
+   "register": "creator-tech",
+   "fonts": {
+    "body": "VT323",
+    "hero": "Orbitron",
+    "tag": "VT323"
+   },
+   "palette": {
+    "body": "#bfeefe",
+    "accent": "#66e0ff",
+    "magenta": "#ff5fd6",
+    "panelBg": "rgba(2,14,22,0.62)",
+    "prompt": "#4d7f93"
+   },
+   "body": {
+    "paradigm": "panel",
+    "layer": "fg",
+    "fontPx": 34,
+    "panel": {
+     "left": 36,
+     "bottom": 30,
+     "width": 470,
+     "header": "SIGNAL LOG_"
+    },
+    "entrance": "type",
+    "exit": "hold",
+    "caret": true,
+    "yield": {
+     "dim": 0.68
+    }
+   },
+   "hero": {
+    "setpiece": "decode",
+    "layer": "bg",
+    "x": 660,
+    "y": 255,
+    "fontPx": 112,
+    "params": {
+     "glyphs": "X017#%/<>+=*KZR",
+     "brackets": true,
+     "lockStagger": 0.045,
+     "exit": "crt-off",
+     "seed": 99
+    }
+   },
+   "fx": {
+    "scanband": true,
+    "lockflash": 0.55
+   },
+   "plate": {
+    "dim": 0.22,
+    "punch": 0.016,
+    "punchDecay": 10,
+    "shakeAmpX": 0,
+    "shakeAmpY": 0,
+    "rgbashift": 4,
+    "grain": 6
+   },
+   "linkages": [
+    "redact-until-hero",
+    "corrupt-on-last-word"
+   ]
+  },
+  "ransom": {
+   "name": "ransom",
+   "voice": "kidnapper's collage — every word is a cutout chip clipped from a different page (cream Anton, black Inter, newsprint typewriter, accent-yellow marker) and PASTED crooked on the rail with torn edges and misaligned baselines; emphasis words get a 1-frame re-paste lift, spent chips are RIPPED off with paper-tear flashes. The apex: the sky darkens behind a collage scrim and the hero word slams in letter by letter as a ransom note — each letter a different chip, flight shadow popping tight on contact — then the whole word JOLTS as the last letter lands (the plate punches with it), looms crooked through the hold, and is torn off chip by chip.",
+   "when": "true crime, mystery / thriller content, heist energy, punk / DIY zine aesthetics, edgy product drops, unhinged-comedy hooks, \"勒索信/剪贴/拼贴字幕\" asks. Loud register; the solid chip backgrounds carry their own contrast on any scene.",
+   "register": "loud-collage",
+   "fonts": {
+    "body": "Anton",
+    "hero": "Anton",
+    "dark": "Inter",
+    "news": "Special Elite",
+    "accent": "Permanent Marker"
+   },
+   "palette": {
+    "body": "#f5f1e4",
+    "paper": "#f5f1e4",
+    "paperInk": "#17130d",
+    "dark": "#141414",
+    "darkInk": "#f7f5ef",
+    "news": "#d8d3c5",
+    "newsInk": "#262017",
+    "accent": "#ffd23f",
+    "accentInk": "#1c160c",
+    "flash": "#fffdf2"
+   },
+   "body": {
+    "paradigm": "ransomrail",
+    "layer": "fg",
+    "fontPx": 46,
+    "bottomPx": 56,
+    "letterSpacing": "0.02em",
+    "emphDelay": 0.23,
+    "seed": 3940,
+    "yield": {
+     "dim": 0.5,
+     "pre": 0.02,
+     "post": 0.71
+    }
+   },
+   "hero": {
+    "setpiece": "ransomnote",
+    "layer": "bg",
+    "fontPx": 130,
+    "params": {
+     "step": 0.06,
+     "crush": 0.09,
+     "ripStag": 0.045,
+     "ripLead": 0.19,
+     "scrim": 0.44,
+     "pulse": 0.2,
+     "seed": 3939
+    }
+   },
+   "fx": {},
+   "plate": {
+    "punch": 0.04,
+    "punchDecay": 9,
+    "punchOffset": 0.64,
+    "shakeAmpX": 7,
+    "shakeAmpY": 5,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.6,
+    "grain": 6
+   },
+   "linkages": []
+  },
+  "biolume": {
+   "name": "biolume",
+   "voice": "deep-sea bioluminescence — the clip sinks into an abyss grade with a breathing vignette and every caption is a living light. Body words GLOW ON like jellyfish (2-frame opacity + radial bloom from center while a cyan glow breathes in), emphasis words pulse a slow double-beat (propulsion), lines float on a gentle drift across two coexisting rows and SINK away dimming; seeded plankton motes drift the open water and the ones ringing the apex get pulled into the bloom. The apex is a bioluminescent BLOOM behind the subject: a creature pre-glow double-beats and crushes to a point, the word condenses in, six luminous tendrils draw outward like filaments while caustics shimmer and cyan light spills onto the scene — then all the light sinks back into the deep.",
+   "when": "ocean / nature / science-wonder docs, dreamy or meditative monologues, slow night-time reveals, 'underwater / 深海 / 发光水母' asks — anything that should feel alive and submerged rather than printed. Soft register; the abyss grade + pocket scrim make their own contrast on bright scenes.",
+   "register": "dreamy",
+   "fonts": {
+    "body": "Fredoka",
+    "hero": "Fredoka",
+    "tag": "Fredoka"
+   },
+   "palette": {
+    "body": "#E9FFFA",
+    "accent": "#6DF2E0",
+    "violet": "#9D7BFF",
+    "ice": "#8FE8FF",
+    "core": "#F2FFFD",
+    "em": "#F4FFFD",
+    "mote": "#96F5E8",
+    "spore": "#BDFFF4"
+   },
+   "body": {
+    "paradigm": "planktonrail",
+    "layer": "fg",
+    "fontPx": 44,
+    "bottomPx": 70,
+    "rowDy": 58,
+    "motes": {
+     "count": 12,
+     "near": 5,
+     "seed": 2929
+    },
+    "yield": {
+     "dim": 0.55,
+     "pre": 0.17,
+     "enter": 0.8,
+     "post": 0.63
+    }
+   },
+   "hero": {
+    "setpiece": "biobloom",
+    "layer": "bg",
+    "fontPx": 120,
+    "params": {
+     "crush": 0.11,
+     "drift": -30,
+     "mood": 0.92
+    }
+   },
+   "fx": {
+    "sporeburst": 7,
+    "seed": 2930
+   },
+   "plate": {
+    "scrim": 0.55,
+    "pushIn": 0.012,
+    "grain": 5
+   },
+   "linkages": []
+  },
+  "thunder": {
+   "name": "thunder",
+   "voice": "the storm is the editor — slate storm mood on the room, ambient slanted rain in front of the subject, and the sky 'kisses' (1-frame brighten) on every body word. Body words arrive on a rain-scrimmed lower third with a lit-bright lightning pop; emphasis words get a sheet-lightning double flash mirrored by a double sky-kiss. The apex is THE STRIKE: a hand-authored branched bolt flashes two frames before the word, then the word slams in lit HARD with its shadow flipped toward the bolt, ozone under-glow breathing through the hold while the rain doubles; everything washes downward with the rain.",
+   "when": "dramatic reveals, storm/weather content, epic hype beats, trailer-toned monologues, anything that should land like a thunderclap. Loud register; the charge-dim + word scrim make their own contrast on any plate (bright skies included).",
+   "register": "loud",
+   "fonts": {
+    "body": "Sora",
+    "hero": "Anton",
+    "tag": "Sora"
+   },
+   "palette": {
+    "body": "#EEF4FB",
+    "hero": "#F2F7FF",
+    "accent": "#9FD0FF",
+    "glow": "#CFE8FF",
+    "core": "#FFFFFF"
+   },
+   "body": {
+    "paradigm": "stormrail",
+    "layer": "fg",
+    "fontPx": 44,
+    "bottomPx": 98,
+    "letterSpacing": "0.015em",
+    "rain": {
+     "count": 18,
+     "opacity": 0.08,
+     "seed": 9021,
+     "seed2": 4477
+    },
+    "yield": {
+     "dim": 0.5,
+     "pre": 0.15,
+     "post": 0.29
+    }
+   },
+   "hero": {
+    "setpiece": "boltstrike",
+    "layer": "bg",
+    "fontPx": 145,
+    "params": {
+     "mood": 0.1,
+     "side": "left",
+     "hold": 2.05
+    }
+   },
+   "fx": {
+    "strikeflash": 0.55
+   },
+   "plate": {
+    "charge": 0.3,
+    "dim": 0.22,
+    "punch": 0.04,
+    "punchDecay": 9,
+    "punchOffset": 0.02,
+    "shakeAmpX": 5,
+    "shakeAmpY": 4,
+    "shakeHz": 12,
+    "shakeDecay": 7,
+    "shakeWindow": 0.5,
+    "grain": 5
+   },
+   "linkages": []
+  }
+ },
+ "identities": [
+  {
+   "id": "chrome",
+   "engine": "cinematic",
+   "voice": null,
+   "when": "fashion-tech, music, Y2K-revival, product-flex content. The hero is cast in liquid metal — a gradient sheen sweeps across it once during the hold. Supporting lines stay cool steel.",
+   "delivery_qualification": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "signature = liquid-metal wordCss + sheen sweep (engine fx) — std ignores wordCss/fx"
+   },
+   "conditional": false
+  },
+  {
+   "id": "cream",
+   "engine": "cinematic",
+   "voice": null,
+   "when": "dark / mid-tone warm scenes (band luma < 150): studios, evening interiors, moody interviews. Introspective, narrative, emotional content. The successor of cinematic-cream.",
+   "delivery_qualification": {
+    "home": "column",
+    "rail": "validated",
+    "note": "standard-mode lineage IS cinematic-cream; validated std renders (jimeng)"
+   },
+   "conditional": false
+  },
+  {
+   "id": "documentary",
+   "engine": "cinematic",
+   "voice": null,
+   "when": "interviews, serious subject matter, journalism, testimonial. Burn-in reveals (no animation), bone on charcoal, a deliberately modest hero. Gravitas IS the style — stillness, no accent color, no glow.",
+   "delivery_qualification": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "the lower-third IS documentary's home register (Errol Morris); column stays deliberately modest"
+   },
+   "conditional": false
+  },
+  {
+   "id": "editorial",
+   "engine": "cinematic",
+   "voice": null,
+   "when": "introspective monologue, fashion / beauty, poetic or lyrical content, premium brand films on mid/dark scenes. The serif italic carries intimacy that a grotesque can't. The hero stays lowercase italic — elegance over shout.",
+   "delivery_qualification": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "italic serif rail reads fine; the signature x-glide + line cascade-out exits don't exist in the std enum"
+   },
+   "conditional": false
+  },
+  {
+   "id": "glitch",
+   "engine": "cinematic",
+   "voice": null,
+   "when": "digital / hacker / AI / dystopia content; anything that wants the captions to feel like a corrupted feed. RGB-split echoes snap together as each beat lands; timing is machine-percussive; nothing eases politely.",
+   "delivery_qualification": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "signature = RGB-split echoes converge (engine fx) — rail keeps only a tinted skin"
+   },
+   "conditional": false
+  },
+  {
+   "id": "ink",
+   "engine": "cinematic",
+   "voice": null,
+   "when": "BRIGHT scenes (band luma > 150): white offices, daylight, pale walls — the scenes where cream/screen washes out. Multiply blend makes the type read as printed ON the wall, picking up its texture. Confident, editorial-tech tone.",
+   "delivery_qualification": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "rail works (scale-press→settle) but the letterpress identity wants a scene surface to press INTO"
+   },
+   "conditional": false
+  },
+  {
+   "id": "keynote",
+   "engine": "cinematic",
+   "voice": null,
+   "when": "product walkthroughs, launches, founder updates, tech explainers. Opaque white type, dead-center planes, few words held long. Confidence comes from mass and stillness, not motion.",
+   "delivery_qualification": {
+    "home": "column",
+    "rail": "validated",
+    "note": "wipe-up maps to the std entrance enum; keynote_std validated (Shine)"
+   },
+   "conditional": false
+  },
+  {
+   "id": "loud",
+   "engine": "cinematic",
+   "voice": null,
+   "when": "hype, social reels, sport, music, motivational shorts — content that WANTS the type to compete with the face (k-pop-lyric lineage; deliberately breaks 'subject wins' at the hero). Machine-gun letter staggers, slam entrances, scene-sampled saturated accent on the hero. Body lines ANNOUNCE in front of the subject (bodyLayer:fg — k-pop lyric depth); only the hero embeds behind.",
+   "delivery_qualification": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "slam maps; bodyLayer:fg already a std-shaped hybrid; validated both"
+   },
+   "conditional": false
+  },
+  {
+   "id": "neon",
+   "engine": "cinematic",
+   "voice": null,
+   "when": "cyberpunk / nightlife / tech-noir / music content on dark scenes. The captions ARE neon signage hanging in the room: electric cyan tubes, ignition flicker, a hum of glow. The hero powers ON like a sign being lit.",
+   "delivery_qualification": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "signature = flicker-on + glow layer (engine hero fx) — rail keeps only the cyan skin"
+   },
+   "conditional": false
+  },
+  {
+   "id": "velocity",
+   "engine": "cinematic",
+   "voice": null,
+   "when": "sport, automotive, fitness, anything kinetic. Every word arrives ALONG its own motion vector (streak + skew settles upright); the hero passes through with speed trails behind it. Condensed italic forward lean.",
+   "delivery_qualification": {
+    "home": "column",
+    "rail": "unvalidated",
+    "note": "signature = streak + trail echoes along the speed vector (engine fx) — rail loses all of it"
+   },
+   "conditional": false
+  },
+  {
+   "id": "anchor",
+   "engine": "theme",
+   "voice": "the quiet professional — a verbatim rail that simply reads (2-frame fade-ups, accent emphasis), and one climax that settles into the scene behind the subject with a drawn accent underline. No spectacle: discipline IS the style. This is the conservative default that replaced Standard mode.",
+   "when": "explainers, tutorials, product walkthroughs, corporate and news-adjacent clips — anywhere every word must be read and nothing should show off. Pick it when unsure.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "arcade",
+   "engine": "theme",
+   "voice": "8-bit cabinet attract mode — the whole frame plays through a CRT (scanlines + vignette) above a bordered HUD bar (1UP blinking on the classic cadence, CREDIT 01) where every word coin-pops in on steps(2) with a 1-frame white blip; emphasis words run a cyan→magenta palette swap. The apex is a BOSS INTRO behind the subject: the room dims, WARNING blinks twice, ~64 seeded pixel blocks fall quantized into a matrix grid over the word rect, then the word flashes ON in Press Start 2P with chromatic ghost layers + a 3-frame palette strobe while letterbox bars slam in and a HI-SCORE odometer rolls top-right; everything dissolves checkerboard and the blocks drop away.",
+   "when": "gaming, retro-tech, playful hype, launches, achievement/level-up beats, '像素/街机/8-bit/打游戏' asks — anything that should read as an arcade cabinet boss fight. Loud register; the boss dim + dark HUD bar bring their own contrast on bright skies.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "aurora",
+   "engine": "theme",
+   "voice": "polar-night elegance — the sky is alive and every caption is woven light. Two huge aurora blobs drift the top of frame all clip; body words are silk serif ink whose rose→teal→violet sheen drifts continuously through the letters (emphasis words get one bright highlight sweep), lines share two coexisting rows like a woven couplet and dissolve UPWARD into drifting light streaks. The apex is a SILK RIBBON: the hero word is hand-WRITTEN into the sky behind the subject stroke by stroke (single-line script font, blurred halo + bright core, a light mote riding the pen) — and the signature: the aurora gradient keeps FLOWING through the drawn ribbon during the hold while a soft spill tints the sky and light motes rise past the subject. Gentle — no shake.",
+   "when": "dreamy / romantic / wonder content, night-sky and travel pieces, poetry, weddings, elegant brand films, '极光/丝带/优雅手写字幕' asks — anything that should feel written by light rather than printed. Soft register; the apex scrim + dark understroke carry contrast on bright skies.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "biolume",
+   "engine": "theme",
+   "voice": "deep-sea bioluminescence — the clip sinks into an abyss grade with a breathing vignette and every caption is a living light. Body words GLOW ON like jellyfish (2-frame opacity + radial bloom from center while a cyan glow breathes in), emphasis words pulse a slow double-beat (propulsion), lines float on a gentle drift across two coexisting rows and SINK away dimming; seeded plankton motes drift the open water and the ones ringing the apex get pulled into the bloom. The apex is a bioluminescent BLOOM behind the subject: a creature pre-glow double-beats and crushes to a point, the word condenses in, six luminous tendrils draw outward like filaments while caustics shimmer and cyan light spills onto the scene — then all the light sinks back into the deep.",
+   "when": "ocean / nature / science-wonder docs, dreamy or meditative monologues, slow night-time reveals, 'underwater / 深海 / 发光水母' asks — anything that should feel alive and submerged rather than printed. Soft register; the abyss grade + pocket scrim make their own contrast on bright scenes.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "brush",
+   "engine": "theme",
+   "voice": "sumi-e study — the lower third is a washi paper band (deckle-edged under-sheets, warm translucent sheet) where every word is brush-WIPED on behind a traveling brush-head shadow in a Mincho serif, seeded ±1° tilt; emphasis words get a double curved ink underline drawn beneath, and spent lines are wiped OFF right-to-left like a wet cloth. At the apex a warm paper wash charges behind the subject and the hero word is written in ONE violent calligraphic gesture — a pressure-tapered wet brush (four stacked stroke widths) slapping down on a start-splat, spattering droplets at the sharpest curves, ink flecks kicking past the subject — then the ink BLEEDS into the paper through the hold and a vermilion SEAL chop stamps the work with the plate punch.",
+   "when": "calm-authority explainers, craft / design / philosophy / Japan-adjacent content, tea-ceremony-paced brand films, meditation and writing channels — anything that wants ink-and-paper elegance with one violent flourish. The dark ink needs a mid/bright scene band (the paper wash supplies its own ground on bright skies).",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "chalkboard",
+   "engine": "theme",
+   "voice": "night lecture — the lower third is a worn deep-green chalk band where every word is SCRIBBLED in fast chalk (2-frame pop + scribble reveal + dust puff, seeded crooked), emphasis gets double underline dashes and the final word lands in yellow chalk; between sentences an ERASER SWIPE smears the old words off and leaves ghost smudges. At the apex the band grows into a full blackboard behind the subject and the hero word is HAND-WRITTEN 130px tall in chalk stroke by stroke (jittered nib, dust falling from the pen), finished with a hand-slap dust clap and two violent underlines, then the halo breathes.",
+   "when": "education/explainers, science and lecture content, teacher channels, documentary asides, 'professor energy' brand spots. Reads as handwriting, so it suits thoughtful pacing; the deep-green board supplies its own contrast on bright scenes.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "dossier",
+   "engine": "theme",
+   "voice": "cold-war case file — the clip is typed onto a manila transcript strip (carbon Special Elite hammered in char by char on seeded baselines, red ink circles around the evidence), and the verdict lands as a RUBBER STAMP behind the subject: the footage goes sepia-archival, the stamp crushes in at -8°, double-strike ghost, thin-ink patches, then holds DEAD STILL — sold only by a breathing paper indent — until the page is filed away with a mechanical yank.",
+   "when": "investigations, exposés, true-crime, document-driven storytelling, 'the record shows' narration, declassified/archival framing. Works on any luma (the manila strip is self-lit; the stamp brings its own sepia charge).",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "graffiti",
+   "engine": "theme",
+   "voice": "street bombing run — the lower third is a marker rail where words FLICK on crooked like fast handstyles (1-frame squeak skew, seeded rotation, back.out settle); emphasis words take alternating paint colors (yellow/magenta) with a spray-underline swoosh + overspray dots, spent lines are ROLLER-BUFFED away by a gray paint roller whose wet smear lingers, and the final word lands BIG in yellow with the punch. At the apex a writer steps up behind the subject: the dusk wall dims, the can RATTLES, and the hero word is spray-TAGGED stroke by stroke in fat yellow paint (dark under-stroke armor + soft overspray halo + glowing nib), drips grow from the low points through the hold and a magenta paint splat pops at the pen-finish.",
+   "when": "street culture, hip-hop / rap, sneaker and fashion drops, urban sports, skate/BMX, rebellious brand spots — anything that wants real handstyle energy. Loud register; the dark under-stroke armors the tag against bright skies.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "hologram",
+   "engine": "theme",
+   "voice": "volumetric projection — every caption is LIGHT cast from an emitter. The body rail is a scanlined projection plate fed by a desk cone; words boot with a rising sweep + 1-frame interference glitch + chromatic fringe, emphasis words drop out for 2 frames and restore brighter, lines drift in rotationY and exit with the projector cut (collapse to a slit, then a dot). The apex is the full volumetric boot: emitter dot pop, cone snap, seed beam, 7-layer hologram word with climbing interference bands; a hand passes through it before the projector cuts it to the base dot.",
+   "when": "tech / sci-fi / AI / product-reveal explainers, futuristic UI talk, space and imaging content — anything that should feel projected rather than printed. Sleek register. Needs a lower frame edge for the emitter dots; the apex scrim makes its own contrast on bright scenes.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "inkwater",
+   "engine": "theme",
+   "voice": "sumi ink dropped in still water — the scene offers paper-white radial washes to the text zones, then Mincho-serif ink words BLEED into a lower-third of three fixed reading rows (blur + scale carry the bleed over a paper-glow halo, a dark blurred halo overshoots and tightens, an ink-settling hairline draws under each line, emphasis words shed a curling ink wisp) and spent lines re-dissolve upward like ink dispersing. At the apex a dark drop falls into the frame, hits an invisible water surface at the word point and BLOOMS — three stacked blurred ink ellipses at different rates, two thin ripple rings — and the hero words resolve out of the blob (blur 16→0) on their own spoken times while the world stills under a gentle vignette; through the hold the glyph edges breathe and the ink finally re-dissolves before the next thought needs the reader.",
+   "when": "contemplative, literary or scientific-wonder narration, astronomy / nature / memory / essay films, poetry and slow-craft channels — anything spoken quietly that wants one liquid, meditative event instead of an impact. Dark ink needs a mid/bright scene band (the paper washes supply their own ground on bright skies).",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "laser",
+   "engine": "theme",
+   "voice": "concert laser rig — the room goes to blackout and the light operator types the transcript. Every body word is IGNITED where two thin beams (green from the top-left, magenta from the top-right) converge on it two frames early: flare pop, snap-on in laser green, single strobe on emphasis; a sweeper beam carries each line away. The apex is the drop: a 6-beam array sweeps to one hot point, the word ignites behind the subject in an additive glow stack with two controlled strobe pops, a criss-cross beam cage draws itself around it, then the array fans out slow and wide during the hold before the beams sweep everything off L→R.",
+   "when": "music, nightlife, festivals, drops, hype reveals, tech keynote 'one more thing' beats — anything that should read as a light show. Loud register; the concert blackout makes its own contrast on any plate (bright skies included).",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "lastpage",
+   "engine": "theme",
+   "voice": "the speaker reads from a manuscript that already exists — a blurred future-transcript haunts the room all video; one rack-focus reveals every faint line was the apex word. The future was only ever one sentence.",
+   "when": "visionary thesis, prophecy-toned founder talks, trailers, literary content. Mid/dark scenes (the field needs air).",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "neonsign",
+   "engine": "theme",
+   "voice": "sign district at dusk — body lines are warm tube light flicking on word by word and dying like power cuts; the apex is a hand-bent neon tube WRITTEN onto the scene stroke by stroke (single-line font draw-on), then it hums.",
+   "when": "lifestyle, night/dusk scenes, music, fashion, mood pieces. Needs a darker or dusk backdrop for the glow to read; rose accent loves cool/dusk palettes.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "nightcity",
+   "engine": "theme",
+   "voice": "broken-UI hardware register meets the cover mark — body words BOOT in as corrupted cyan for a frame before settling to acid-yellow UI (minors keep a cyan/red registration shadow); the apex word slams in BEHIND the subject SET IN the replica typeface of the CP2077 cover lettering (real brush chops, blade terminals, spikes in the glyphs; logo case), with the cyan duplicate offset, a baseline streak merged into the glyph feet, cyan debris and a circuit trace off the tail. Tear-in slices, living print, tear-out.",
+   "when": "tech edge, gaming, glitch-culture content, hype drops — a game-cover title moment without the frame ever leaving footage. Loud register.",
+   "delivery_qualification": null,
+   "conditional": true
+  },
+  {
+   "id": "ordnance",
+   "engine": "theme",
+   "voice": "military marking system — everything has mass. Body words STAMP in and cool from hot amber to bone; the apex is a sliced stencil stamp that detonates: sheared slices snap into register, paint cools, positioning bars + designation tag deploy, the room reacts.",
+   "when": "punchy announcements, hype, product drops, sports, anything that should hit. Loud register. Needs a scene that tolerates a charge-dim (any luma).",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "papercut",
+   "engine": "theme",
+   "voice": "stop-motion paper craft — the frame becomes an animator's table. Body words are cream paper chips PLACED one by one on a kraft strip (steps(2) drop, seeded crooked, handmade jitter weave, washi-tape slaps on emphasis, accent-red sign-off chip); the apex is a torn kraft mat slapped down behind the subject where torn-edge letter chips DROP with stepped gravity, land crooked, wobble at 8fps, then a table bump scatters them off-frame on the final word. A red paper star stands in for the hero word on the rail (rail↔climax hand-off).",
+   "when": "craft/DIY, kids and family content, indie product demos, behind-the-scenes, maker channels — anything warm and handmade that suits a 12fps stop-motion heartbeat. Playful register; needs a lower third that tolerates a kraft-paper strip.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "popup",
+   "engine": "theme",
+   "voice": "a pop-up book opens inside the frame — body words POP UP on a baseline hinge (rotationX back.out, paper overshoot) along a cream page strip that unfolds from the bottom edge (center foldline, two reading rows); emphasis words land bigger with a contact squash the page FEELS, then flick-wobble with a paper strut leaning in behind. The apex is THE CENTERFOLD: blue + cream paper starbursts unfold behind the subject, the hero word pops up in three hinged segments, struts appear, backdrop + word wobble-settle together and breathe — then the whole spread folds flat (the book closing). A blue paper star holds the hero slot on the rail (rail↔climax hand-off); paper confetti flicks past the subject at the pop.",
+   "when": "kids and family content, storytelling, education, greeting-card and wholesome brand spots, picture-book or craft channels — anything warm, rounded and gentle that suits a paper toy theater. Playful register; needs a lower third that tolerates a cream paper strip.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "ransom",
+   "engine": "theme",
+   "voice": "kidnapper's collage — every word is a cutout chip clipped from a different page (cream Anton, black Inter, newsprint typewriter, accent-yellow marker) and PASTED crooked on the rail with torn edges and misaligned baselines; emphasis words get a 1-frame re-paste lift, spent chips are RIPPED off with paper-tear flashes. The apex: the sky darkens behind a collage scrim and the hero word slams in letter by letter as a ransom note — each letter a different chip, flight shadow popping tight on contact — then the whole word JOLTS as the last letter lands (the plate punches with it), looms crooked through the hold, and is torn off chip by chip.",
+   "when": "true crime, mystery / thriller content, heist energy, punk / DIY zine aesthetics, edgy product drops, unhinged-comedy hooks, \"勒索信/剪贴/拼贴字幕\" asks. Loud register; the solid chip backgrounds carry their own contrast on any scene.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "scoreboard",
+   "engine": "theme",
+   "voice": "stadium split-flap departures board — every body word is a mechanical flap tile on a chyron bar that flip-cycles two seeded wrong words before clacking onto the real one (hot amber flash, cools to bone); a ROW counter flips at each line change and an odometer chip rolls beside the first emphasis line. The apex is a board takeover behind the subject: floodlights swing on, a giant departures housing clacks down, one huge flap tile per letter flip-cycles wrong glyphs then locks the word left→right under a crowd-flash, the status ticker types on, one tile re-flutters during the hold.",
+   "when": "sports, transit/travel, scores, countdowns, announcements and reveals — anything that should read as DEPARTURES-board mechanical. Loud register; needs a lower third that tolerates a dark chyron bar.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "spectrum",
+   "engine": "theme",
+   "voice": "an oscilloscope is listening — a dark scope band hosts an always-alive waveform (speech grows it, silence flattens it, every word kicks a local burst) and body words are traced on in phosphor mono with a just-traced flash; the apex is the trace itself LEAPING off the scope to hand-write the hero word in a thin phosphor stroke, fill flicker, hum, then collapse to a flatline — and on the final word the whole trace explodes, flatlines to a single dot and stamps SIGNAL LOST.",
+   "when": "science / signal / audio / measurement / astronomy explainers, data-nerd content, retro-lab or synth aesthetics, \"示波器/波形/信号字幕\" asks. The band brings its own dark glass; bright scenes fine.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "stardust",
+   "engine": "theme",
+   "voice": "celestial condensation — letters condense out of drifting dust into an accumulating poem; the apex assembles from inbound star particles; on the final word the entire visible poem disperses back into dust (semantic exit).",
+   "when": "introspective, poetic, memory, science-wonder monologues. The poem column needs one clear side; a soft gradient scrim (behind the subject) handles bright skies.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "stomp",
+   "engine": "theme",
+   "voice": "full-frame typographic takeover — every beat is a hard-cut center card over a dimmed plate; a long-held card creeps with tension into a true VOID, then the apex detonates in the accent color; the final word dissolves to blur.",
+   "when": "hooks, manifestos, ads, hype openers. The plate runs dimmed throughout — content where the words ARE the show. Body stays bg (text behind the subject is the identity).",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "terminal",
+   "engine": "theme",
+   "voice": "console session — the transcript is a signal log typed into a docked glass panel; the apex decodes out of noise as slot-machine glyph reels, and the log REDACTS the apex words (█████) until the decode locks. The feed corrupts on the final word.",
+   "when": "tech, data, AI, engineering, investigative explainers. Cool scenes preferred (the cyan is scene-motivated on cool/dusk palettes).",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "thunder",
+   "engine": "theme",
+   "voice": "the storm is the editor — slate storm mood on the room, ambient slanted rain in front of the subject, and the sky 'kisses' (1-frame brighten) on every body word. Body words arrive on a rain-scrimmed lower third with a lit-bright lightning pop; emphasis words get a sheet-lightning double flash mirrored by a double sky-kiss. The apex is THE STRIKE: a hand-authored branched bolt flashes two frames before the word, then the word slams in lit HARD with its shadow flipped toward the bolt, ozone under-glow breathing through the hold while the rain doubles; everything washes downward with the rain.",
+   "when": "dramatic reveals, storm/weather content, epic hype beats, trailer-toned monologues, anything that should land like a thunderclap. Loud register; the charge-dim + word scrim make their own contrast on any plate (bright skies included).",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "transit",
+   "engine": "theme",
+   "voice": "amber LED departure board — the whole video is a station PA system. Body words light column-by-column (L→R LED wipe + 1-frame arrival flicker) on a docked departure strip whose lines page in/out by scroll-snap; furniture: green platform tag, ticking seconds clock, a ⚠ DELAYED → ● ON TIME swap gag after the apex. The apex is a board takeover behind the subject: a big LED panel expands upward inside a chasing marquee border, the word illuminates column-by-column under a PA flash + two brightness 'ding' pulses, glow breathes with LED dropouts, then the word pages up and the panel collapses.",
+   "when": "travel/transit, announcements, schedules, countdowns, retro-terminal or arcade registers — anything that should read as an amber dot-matrix station board. Mid-loud register; needs a lower third that tolerates a dark LED strip.",
+   "delivery_qualification": null,
+   "conditional": false
+  },
+  {
+   "id": "vhs",
+   "engine": "theme",
+   "voice": "camcorder tape playback — the whole frame is a VHS deck. A permanent lens vignette and OSD furniture (▶ PLAY, ● REC, green blinking timestamp) frame the clip; body words are an OSD lower third with a permanent 1px red+cyan misregistration fringe, arriving by tracking glitch (instant on + 2-frame y-shake + 1-frame band-slice shift) and exiting as REWIND streaks with flat-white echoes + scrub lines; the deck flips PLAY→REW in dead air. The apex is REC FREEZE: a 1-frame white tear band + head-switching noise bar, then the word slams in as a huge OSD readout behind the subject — three tracking-sliced bands shear in and SNAP into register, heavy red/cyan misregistration cools and keeps breathing through the hold under tape-weave jitter and an auto-iris pump, then the whole readout REWINDS off left.",
+   "when": "retro / nostalgia / found-footage / home-video registers, music and lifestyle edits, '90s tech content, '录像带/VHS/复古/DV' asks — anything that should read as a tape being played back. Mid-loud register; the backlight-comp scrim makes its own contrast on bright skies.",
+   "delivery_qualification": null,
+   "conditional": false
+  }
+ ]
+}

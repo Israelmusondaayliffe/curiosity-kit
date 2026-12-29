@@ -94,3 +94,6 @@ Match the ceremony to the request.
   An observation you could not make stays unknown. No total stands in for a named case.
 - **Changed media.** Check the intended change and the regions meant to stay as they were, each against the original. For anything that plays in time, include the sequence and timing, both ends of the changed interval, every join, every track and channel kept, and sound in sync with picture. After any rebuild, pin the final artifacts together by their bytes as the one set actually delivered, and judge that set. [inspect](playbooks/inspect.md) gives the probes.
 - **Resuming.** Rebuild state from the ledger and from each destination, never from memory. Resolve pending jobs by identity. Terminated work needs a separately authorized successor.
+
+## Existing work
+After direct launch, use [a recorded panel](playbooks/panel.md) for a panel ledger. Only an explicit request for ProofLoop work opens [criterion and lesson checks](playbooks/proofloop.md). A verdict never authorizes lesson promotion, transfer or delivery.

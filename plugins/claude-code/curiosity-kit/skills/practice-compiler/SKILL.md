@@ -35,3 +35,5 @@ Reader: `python3 -I -B scripts/pc_read.py --form codex|claude|neutral1 --input F
 - An empty, broken or partial source never counts as complete.
 - Keep source text private. For unsafe input, report only the generated position, the fixed reason, the prior-row and ignored-row counts, and the call pairing status (matched or pending). Then hand off: the owner keeps the original and supplies a corrected copy or a new source.
 - Proposed, approved, applied and checked describe evidence, not a file format. Create no rule, memory, schedule, publication, installation or transfer, and decline persistence nobody asked for.
+
+For casebook operations, use [local records](playbooks/local-records.md).

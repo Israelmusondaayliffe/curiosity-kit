@@ -67,3 +67,5 @@ For fresh or mixed work, or a request explicitly about chronology or clock categ
 - [references/sources.md](references/sources.md): the source classes for live research, with tactics and access boundaries.
 - [references/local.md](references/local.md): the helper's commands, inputs, outputs and format-specific limits.
 - [scripts/last30days.py](scripts/last30days.py): the offline helper for clocks, attempt ledgers, deduplication, saved research and topics, deltas and exports. Read local.md before running it. Without it, use the manual checks in this file. Factual answers still work, but nothing is saved and no file is produced.
+
+For saved research library, use [local records](playbooks/local-records.md).

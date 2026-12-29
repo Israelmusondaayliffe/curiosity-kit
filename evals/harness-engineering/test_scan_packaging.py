@@ -268,10 +268,10 @@ class SelfcheckTests(TempCase):
         self.assertEqual(code, 0, out)
         copy = self.tmp / "harness-engineering"
         shutil.copytree(SKILL, copy, ignore=shutil.ignore_patterns("__pycache__"))
-        (copy / "references" / "proof.md").unlink()
+        (copy / "playbooks" / "verify.md").unlink()
         code, out, _ = hectl_at(copy, "selfcheck")
         self.assertEqual(code, 1)
-        self.assertIn("references/proof.md", out["missing_resources"])
+        self.assertIn("playbooks/verify.md", out["missing_resources"])
 
 
 def hectl_at(skill_copy, *args):
@@ -290,7 +290,7 @@ class SafeInspectionContractTests(unittest.TestCase):
 
     def test_entry_and_interview_forbid_raw_config_reads(self):
         entry = (SKILL / "SKILL.md").read_text()
-        interview = (SKILL / "playbooks" / "interview.md").read_text()
+        interview = (SKILL / "playbooks" / "grill.md").read_text()
         self.assertIn("never `cat`, print or quote raw configuration values", entry)
         self.assertIn("--home <config home>", interview)
         self.assertIn("do not open or print raw settings, config, env or credential files", interview)

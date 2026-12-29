@@ -84,3 +84,6 @@ Help a person apply one named method while they make the decisions. Find the job
 - [scripts/settings_wizard.py](scripts/settings_wizard.py) is the setup program the person runs in their own terminal. Follow the wizard playbook for it. The agent never runs it.
 - [assets/settings-plan.txt](assets/settings-plan.txt) is an example plan the person copies and edits.
 - [references/sources.md](references/sources.md) holds credit, history and the reasons behind local choices.
+
+## Optional local helpers
+Inspect the [environment template](scripts/wizard.template.sh), [Git guard](scripts/block-dangerous-git.sh) or [TypeScript boundary configuration](scripts/dependency-cruiser.config.cjs) only for the selected method. They are examples to inspect before use. Never run, install or configure them from a mention or without permission.

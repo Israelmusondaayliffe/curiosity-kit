@@ -128,3 +128,5 @@ These are intent words only. None of them is a command or an install. Keep the u
 | acceptance-flow, visual-fidelity-gate, playwright | prove |
 | sites-artifact-director, source-grounded Sites requests | the source-led site route above, and release only for a host the owner names and authorizes |
 | gstack | the specific job named: review, prove or release |
+
+For web evidence records, use [local records](playbooks/local-records.md).

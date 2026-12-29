@@ -1,24 +1,28 @@
 {
-  "agent-ops": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -I -B \"${CLAUDE_PLUGIN_ROOT}/skills/agent-ops/scripts/agentops.py\" hook session-start --host claude"
-          }
-        ]
-      }
-    ],
-    "PreCompact": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -I -B \"${CLAUDE_PLUGIN_ROOT}/skills/agent-ops/scripts/agentops.py\" hook pre-compact --host claude"
-          }
-        ]
-      }
+ "agent-ops": {
+  "PreCompact": [
+   {
+    "matcher": "^(manual|auto)$",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 -IB \"${CLAUDE_PLUGIN_ROOT}/skills/agent-ops/scripts/loopkit_hook.py\" pre-compact --host claude-code",
+      "timeout": 10
+     }
     ]
-  }
+   }
+  ],
+  "SessionStart": [
+   {
+    "matcher": "^(startup|resume|compact|fork)$",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 -IB \"${CLAUDE_PLUGIN_ROOT}/skills/agent-ops/scripts/loopkit_hook.py\" session-start --host claude-code",
+      "timeout": 10
+     }
+    ]
+   }
+  ]
+ }
 }

@@ -57,3 +57,5 @@ Weak: "Batch cap is 400." The exception is gone, and nobody can tell who decided
 - [Record format](references/record-format.md): plain notes, time and zone arithmetic, and the batch format for the checker.
 - [Precedence](references/precedence.md): settling disputes, corrections, circular sources, and copied versus concerned dates.
 - [Optional checker](scripts/check_records.py): an offline structure check for a batch of record metadata. Everything it does can also be done by hand.
+
+For older records, snapshots and memory readiness, use [local records](playbooks/local-records.md).

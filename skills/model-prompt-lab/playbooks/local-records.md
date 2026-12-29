@@ -1,0 +1,2 @@
+## Frozen trials and prompt checks
+For a trial plan, run lab.py check-plan first. Then run freeze and prepare, each with --out, before any run. Once evidence exists, run normalize, then decide, then verify against the same input and evidence. Never edit a frozen input. Start a new one instead. New trials use trials.py. promptcheck.py checks a prompt file in one of four modes: prompt-package, audit, text or xml. Check independently by rereading the prompt in the seat that will run it. Confirm that the pick, tie or no-decision follows from recorded evidence, not prepared work.

@@ -45,17 +45,18 @@ class StandaloneRoutes(unittest.TestCase):
 
     def test_router_reaches_each_local_fallback(self):
         router = (SKILL / 'SKILL.md').read_text()
-        self.assertRegex(router, r'recording analysis, product metrics or release narrative \| \[Explore\]\(playbooks/explore\.md\)')
-        self.assertRegex(router, r'Capture a lesson, .*retune a corpus \| \[Learn\]\(playbooks/learn\.md\)')
+        self.assertIn('recording analysis, product metrics, capture consent or release narrative',router)
+        self.assertIn('playbooks/exploration.md#recorded-product-feedback',router)
+        self.assertIn('[playbooks/learning.md](playbooks/learning.md)',router)
 
     def test_fallback_methods_stay_complete(self):
-        explore, learn = SKILL / 'playbooks/explore.md', SKILL / 'playbooks/learn.md'
+        explore, learn = SKILL / 'playbooks/exploration.md', SKILL / 'playbooks/learning.md'
         required = {
-            (explore, '## Draft release and promotion copy'): ('do not announce that users can use it now', '5. Check links', 'This method is complete on its own', '[deliver](deliver.md)'),
-            (explore, '## Analyze recorded product feedback'): ('use an existing authorized transcript or deliver a recording script', 'Do not execute bundled scripts', '### Multi-issue evidence and requirements'),
-            (explore, '### Optional recording, transcript, analytics or sharing'): ('Recording needs permission', 'A request for a write-up alone does not permit uploading it', '#analyze-recorded-product-feedback'),
-            (learn, '## Capture one durable lesson'): ('completes a project-local lesson on its own', '6. Confirm the write succeeded', 'Never turn a plausible explanation into a solved-problem record'),
-            (learn, '## Retune an instruction corpus through controlled experiments'): ('Use only for an explicitly requested', 'This method is complete on its own', 'Run A/A', 'does not authorize deleting security guards', 'a candidate result is not an installed-host qualification'),
+            (explore, '## Release copy'): ('never say users have it now','Verify links', 'stand alone', '[delivery.md](delivery.md)'),
+            (explore, '## Recorded product feedback'): ('authorized existing transcript or return a recording script','never run its bundled scripts', 'stable ID', 'timestamp', 'acceptance examples'),
+            (explore, '## Capture and sharing'): ('Recording needs consent','A request for a write-up permits no upload','#recorded-product-feedback'),
+            (learn, '## Record'): ('only with consent','Read the written file back','never a solved record'),
+            (learn, '## Tune a recurring instruction'): ('only on explicit request','run A/A','never permits deleting security guards','does not qualify an installed host'),
         }
         for (path, heading), phrases in required.items():
             body = section(path, heading)
