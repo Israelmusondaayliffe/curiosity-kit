@@ -1,6 +1,6 @@
 # Implementation
 
-Use this playbook when the request grants an edit. It covers what to learn before editing, building behavior in vertical slices with tests, refactoring or migrating from observed callers, measured optimization and who writes shared files.
+Use section 4 alone for performance diagnosis without an edit. The other steps require an edit request. It covers what to learn before editing, building behavior in vertical slices with tests, refactoring or migrating from observed callers, measured optimization and who writes shared files.
 
 ## 1. Before the first edit
 
@@ -50,6 +50,14 @@ Example: `loadConfig(path)` becomes `loadConfig({ path, env })`. The search find
 Done when the pinned tests passed before and after with no edits to them, and every observed caller is either moved or still served.
 
 ## 4. Measured optimization
+
+For diagnosis, inspect existing measurements or time and profile the base within the approved scope. Name the limiting resource or the missing evidence, then stop. Edits need an edit grant.
+
+Before runs that cost money or change state, write down the metric, workload, run and time limits, and the stop condition. Baseline runs count against them. When they run out, report the best confirmed result and the unmet target, never a relaxed target.
+
+Find the bottleneck before patching. Profile apart from the timed runs. A long wait with low CPU points to I/O or contention, not the algorithm. A gain larger than the share of time the change touched points to a measurement or workload error. State one falsifiable hypothesis, such as "query count grows with row count", change one mechanism per experiment and keep disproved hypotheses.
+
+For a multi-step run with permission to save, write the limits, base results, hypothesis and raw result locations to the task notes and read each back. On restart, compare the tree and settings with the notes. Never rerun a measured step only because its last note is missing.
 
 A speedup counts only when both versions did the same work on the same workload. Faster output that skipped rows is a bug.
 

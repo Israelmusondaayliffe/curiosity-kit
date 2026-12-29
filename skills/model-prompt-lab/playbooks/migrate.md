@@ -2,6 +2,8 @@
 
 ## Port
 
+Before porting, look up the target family in [provider checks](../references/targets.md#provider-checks) and select a check within the authorized scope.
+
 Use this when a prompt that works on one target has to work on another.
 
 **Decide the consumer first, then the check scope.** The source's whole contract carries over unchanged, and every record is prepared locally before transfer. Choose one scope. Steps 6 and 7, the deliverables and Done follow it:

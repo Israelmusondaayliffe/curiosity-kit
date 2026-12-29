@@ -44,6 +44,8 @@ Before the first edit to any file, take its baseline as [playbooks/recovery.md](
 |---|---|
 | a question, learning a codebase, a recorded demonstration, a scratch prototype, choosing between alternatives | [playbooks/exploration.md](playbooks/exploration.md) |
 | a plan, slices, product evidence turned into a change, check-ins with the user, resuming an approved plan | [playbooks/planning.md](playbooks/planning.md) |
+| finding, recording or refreshing a lesson, project vocabulary, a handoff or resuming from one, a retro, retuning a reused instruction | [playbooks/learning.md](playbooks/learning.md) |
+| why something is slow, profiling, judging a speedup claim. Inspect only unless changes are approved | [playbooks/implementation.md#4-measured-optimization](playbooks/implementation.md#4-measured-optimization) |
 | a ticket, tests, a refactor, an optimization | [playbooks/implementation.md](playbooks/implementation.md) |
 | a bug, a failing check, suspect data | [playbooks/debugging.md](playbooks/debugging.md) |
 | judging an existing change | [playbooks/review.md](playbooks/review.md) |
