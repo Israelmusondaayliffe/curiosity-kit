@@ -21,7 +21,7 @@ Some requests name earlier methods. Route each one by what the request is trying
 | LoopKit | Build-and-critique iterations, or bounded serial iterations that survive interruption | Agent Ops |
 | Loop Observatory | Progress, status or an audit of a run | Agent Ops, as read-only tracking that changes nothing |
 | Operating Graph | Dependencies, write ownership and the order of work | Agent Ops, only when the owner explicitly asks for the graph |
-| ProofLoop | A pass, fail or blocked verdict on actual artifacts, or checks specific to a medium | Gauntlet, only when the owner selects and launches it. Recording lessons needs separate permission |
+| ProofLoop | A pass, fail or blocked [verdict](../playbooks/verdict.md) on actual artifacts, or [inspection](../playbooks/inspect.md) specific to a medium | Gauntlet, only when the owner selects and launches it. Recording lessons needs separate permission |
 | memory | Context carried across sessions | Continuity Vault |
 | matt-pocock-knowledge-work | A named knowledge-work method | Guided Methods, only when the owner launches it |
 | data-storytelling-studio | Charts, dashboards or data reports | Charts and Reports |

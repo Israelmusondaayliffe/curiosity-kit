@@ -135,7 +135,7 @@ studio photograph of a hand-thrown stoneware teapot with a crawling ash glaze, m
 **Two profiles and a style URL, strings preserved** (synthetic codes and URL)
 
 ```text
-a cartographer sketches a coastline at a candlelit desk, ink still wet --ar 16:9 --sref https://example.com/refs/inkwash-07.png --sw 150 --profile [approved profile codes] --stylize 400
+a cartographer sketches a coastline at a candlelit desk, ink still wet --ar 16:9 --sref https://example.com/refs/inkwash-07.png --sw 150 --profile p8k2xq m41tzr --stylize 400
 ```
 
 **Exact palette shape** (synthetic ID 117. Replace each bracket with a value from the matching record the person supplied or authorized. Submit nothing while a bracket remains. Drop the first bracket and `--iw 1` unless the person approved an image URL.)

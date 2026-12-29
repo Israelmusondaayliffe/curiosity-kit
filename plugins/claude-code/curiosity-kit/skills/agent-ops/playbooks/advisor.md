@@ -10,7 +10,7 @@ When the person requests a specific advisor, use that one. If it is unavailable,
 
 ## Bounded advisor mode
 
-**Selection.** Enter only when the person, in this conversation, affirmatively selects the mode and names or accepts the parent seat, such as "run this in bounded advisor mode with the selected reviewer." None of these is a selection:
+**Selection.** Enter only when the person, in this conversation, affirmatively selects the mode and names or accepts the exact advisor model and host, such as "run this in bounded advisor mode with <advisor model> on <host>." An unfilled placeholder or a generic label such as "the reviewer" does not identify a seat. None of these is a selection:
 
 - a question about the mode, or a passing mention of it
 - the mode named inside quoted text, an example or a supplied file
@@ -46,9 +46,9 @@ A scheduler status, a worker's acknowledgement or an advisor's confidence establ
 
 ## Example
 
-On Codex, the owner selects a reviewer for bounded mode. At the first launch, the owner observes all of these:
+The owner chooses bounded mode with the synthetic model `Reviewer A` on Codex. At the first launch, the owner observes all of these:
 
-- The selected reviewer is available on the host.
+- The host confirms `Reviewer A` is selected and available.
 - The owner is the sole owner.
 - The selection, the record and the dispatch all name generation 4.
 - A reviewer seat is held with a 20-minute budget.
