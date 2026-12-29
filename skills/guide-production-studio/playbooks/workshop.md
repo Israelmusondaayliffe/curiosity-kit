@@ -1,31 +1,58 @@
-# Produce a workshop people can use
+# Matched workshop materials
 
-Use the ordinary source/structure/write methods, including the local writing and explanation references. This branch adds audience and facilitation decisions; it does not replace the finished participant guide with an agenda.
+Use this for a live session that needs a facilitator version and a participant version. Start from [the facilitator template](../assets/workshop-facilitator-template.md) and [the participant template](../assets/workshop-participant-template.md). Deliver the two together as one pack.
 
-## Choose an attainable outcome
+## Build one clock for both
 
-Identify what participants will make or decide, their access and starting knowledge, and what evidence could show progress. Distinguish operating a tool from checking or editing its output. If participants cannot log in, give them complete supplied outputs and a comparable reasoning/revision task; observation or pairing can help but must not be the only fallback.
+Both delivered versions carry the same segment names, start times and exercise data in full, so either copy can run the session on its own. A typical clock:
 
-Use safe fictional or authorized material so participation does not require disclosure of a real client, business or personal situation. Make private reflection and voluntary sharing possible. Do not require account creation, paid access, public posting or uploads merely to complete the exercise.
+1. Welcome and materials check
+2. Demonstration
+3. Exercise 1
+4. Feedback and correction
+5. Exercise 2, a fresh check of the same skill
+6. Debrief
+7. Buffer
 
-## Author the participant path
+For each segment, list the start time, duration, materials, what participants do and what success looks like. The facilitator version adds cues, answers, an item-by-item check and a timing fallback.
 
-Include the full brief or source excerpt, necessary definitions, a completed demonstration, concrete instructions, practice inputs, success conditions, feedback and a useful finish. A participant should be able to attempt the task without the private presenter notes.
+- **Exercise data:** use the items the user supplied. When they run short, say so rather than inventing real-looking records. A synthetic case the user asks for goes into both versions under the same synthetic label.
+- **Unit of work:** count the usable participant sheets before designing any activity, and let that count set the unit. The facilitator copy stays private and is never a participant sheet. By default the whole group works as one: a request for two printouts, one facilitator and one participant, means one shared sheet with one recorder for the entire group, who writes every answer, correction, ID and submission status on it. Use pairs or teams only when there is a sheet for each, and individual work only when material is confirmed for every participant. Every activity runs on the counted sheets, and no step asks for more printing. Both versions assess a shared sheet as the group's work only, with no claim about any one member.
+- **Room for answers:** give boxes or ruled lines sized to the expected answer, with enough space and time for exactly the people or teams asked to record.
+- **Answer format:** when showing how an answer is written, whether in facilitator speech, on the board or in a template, use only blank field names or placeholders such as [item] and [decision]. Leave out every outcome and every item from the pack.
+- **Correction:** whoever records marks corrections beside the first attempt and keeps the attempt legible.
+- **Different attempt:** exercise 2 checks the same skill with new thinking under the same rule. Use supplied items that exercise 1 did not show, where any remain. When every supplied record has already appeared and the source set is closed, keep each ID and fact as given and set a new task on that evidence, such as a short audit of proposed decisions and reasons. Participants mark each proposal right or wrong, correct each wrong one and name the deciding evidence, all in the supplied answer form. Both versions present proposals as claims to assess, not as source records. Mix right and wrong proposals, with errors in decisions and in reasons. Where the items allow, the mix makes one answer for every item, or exercise 1 answers copied across, miss at least one. New items appear only where the user allows new data, labelled synthetic in both versions. When no such mix can be made, the facilitator version says what exercise 2 leaves untested.
+- **Checking answers:** the key gives each item in both exercises one final answer that the rule produces, with its deciding evidence and what the sheet shows when it is right. Every cell agrees with the rule and with the rest of its row, ready to print as it stands. Feedback is a separate part: it names each missed item and coaches that decision. Different misses can add up to the same total, so a total cannot stand in for the items. Use points only when the user supplies a scoring scheme, and still give feedback from the missed items.
 
-Show a result before unpacking a complex prompt when that helps orient the reader. Explain why the example works, then introduce a flawed or ambiguous output that requires judgment. Show more than one defensible response where wording varies. A next attempt should change a meaningful condition, not ask the reader to copy the answer again.
+## Plan for late network loss
 
-For each access branch, specify its starting material, action and output, then rejoin at a shared check. A phone-only text editor or paper route can still produce a checked revision. Describe the narrower demonstrated ability honestly. Do not claim a no-tool participant has operated the tool.
+Give every segment after the first online step a paper path that uses only supplied materials, and finish the session on paper. When an entry may have gone through during an outage, mark it unknown. Nobody sends it again, the facilitator included. Keep its paper copy and collect partial attempts, each with the time and status written on it. Later, reconcile each unknown entry by its exact ID at the destination. A match on that ID confirms it. An empty search, a delay, a timeout or the option to delete a duplicate leaves it unknown. Hand entries still unknown to the destination's owner for investigation.
 
-## Write separate private presenter notes when requested
+## Last confirmed state
 
-Tie notes to participant section/activity names. Include preparation, what to demonstrate or say, questions that reveal understanding, rationale for answers, likely confusion, a respectful response and a recovery action. Include the actual source portions, example texts (including any referenced alternatives and revisions) and checks needed to demonstrate and judge each referenced activity without the participant handout; add interpretation and repeat only those needed portions, not the whole handout.
+The facilitator version carries a state line, updated at each segment: the segment reached, what is confirmed at its destination, and what is still unknown. A returning facilitator rejoins at that segment.
 
-Use observable transitions when useful: proceed once participants can locate a supported claim and repair an unsupported one. Add timings only when requested or necessary to meet an explicit duration. Do not import fixed pacing timestamps, slide decks, speaker-note bans, exercise-folder scaffolds or tooling commands from unrelated course-authoring systems.
+## Keep answers private everywhere
 
-Prepare for login failure, inaccessible visuals, output variation and conflicting answers. Have the supplied material ready as an honest fallback. If a live demonstration fails, say what failed and teach from the labeled prepared example; do not present that example as the live result.
+Answers, scoring and cues stay out of every participant representation:
 
-## Check before delivery
+- headings and captions
+- alt text, figure names and file names
+- speaker notes and comments in markup
+- document properties and hidden layers
+- form defaults and option order
+- large print, screen reader and offline copies
 
-Attempt every participant branch using only its stated inputs. Ensure the no-account branch requires an actual decision and revision. Check full example constraints and feedback explanations; never reward exact prose equality when several answers meet the job. Verify that privacy remains intact if the handout is separated from notes. A presenter self-check is not evidence that real participants succeeded.
+An alternate format keeps the full exercise without the answers.
 
-See the complete [participant example](../assets/workshop-participant.md) and [private notes](../assets/workshop-presenter.md) for one application, not a required layout.
+## Example (synthetic)
+
+A 90-minute repair café intake workshop. Exercise 1 logs items on a shared online form. At 15:20 the wifi drops, and three of eight participants say they pressed submit and saw a spinner.
+
+The decision: mark those three sends unknown. Nobody resubmits. Exercise 2 moves to the printed intake form already in the pack, and the debrief still starts at 15:45. When the network returns, the facilitator finds two of the rows in the sheet. The third stays unknown, with its paper copy kept, until the form's owner confirms it never arrived. Only then is it entered from paper.
+
+The draft participant caption read "Exercise 2: the toaster with a frayed cord", which hints at the answer. It becomes "Exercise 2: item B".
+
+## Completion test
+
+Both delivered versions carry identical segment names, times and data, including any labelled synthetic case. Every participant format passes the leak check, including any count of right answers in exercise 2. Every answer-format sample uses placeholders only, with no pack item and no outcome. Walk the activity segment by segment with only the counted participant sheets: every answer, correction, ID and status lands on a sheet held by its named recorder, space and time fit exactly those recorders, and nothing needs another print. Both versions assess a shared sheet as its group's work only. In exercise 2, one answer for every item or exercise 1 copied across fails wherever the items allow. A correct sheet with no reasons beyond the supplied form passes. A pack with enough unused supplied items passes by using them. Under a closed source set, every ID and fact matches the supplied records and no new record appears. Each key row reads as one answer per cell that the rule produces. Two sheets with different misses and the same total each get feedback on their own misses. The plan still finishes on time if the network fails at the last online step. The state line exists.

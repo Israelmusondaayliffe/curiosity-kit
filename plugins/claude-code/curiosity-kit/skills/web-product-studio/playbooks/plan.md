@@ -1,164 +1,250 @@
-# Plan the web product or change
+# Plan
 
-Use this method when the requested outcome, interaction model, data boundary, or implementation sequence needs definition. Scale the depth to the task: a label correction needs a short requirement and affected-flow check; a stateful product needs the full relevant procedure. Planning-only ends with a usable plan. Implementation authority and route selection remain in [the entry](../SKILL.md); this method does not add a compulsory approval ceremony.
+Use this playbook when the owner asks for a plan, when unsettled product logic is the real risk, or when the owner asks to be grilled. A plan request leaves the project unchanged. The plan is done when a builder can start the early slice without asking the owner anything the agent could have found.
 
-Read [architecture and errors](../references/architecture-and-errors.md) when state, interfaces, storage, APIs, concurrency, or a structural decision is involved. Use [design](design.md) for unresolved visual direction, [reference-to-code](reference-to-code.md) for a supplied visual source, and [Sites](sites-artifact.md) for that artifact workflow. The canonical flow and record definitions live in [acceptance contracts](../references/acceptance-contracts.md).
+A single UI question or a request for advice is answered inline from [SKILL.md](../SKILL.md). Give an implementation-ready plan only when the owner wants one.
 
-## 1. Establish the actual starting point
+## 1. Read before asking
 
-Begin with the request, accepted decisions, supplied sources, current artifact and project constraints. Reuse answers already given. Separate what the user wants from what the current code happens to do.
+Look up everything the project can answer: stack, routes, components, data models, sign-in, state handling, tests and deploy config. Record each finding as a fact with its path. With no project yet, as in an approved new build or a single local file, record the target environment and output format the owner named and what any supplied file shows. Mark everything else as not yet existing rather than guessing it. Treat notes, tickets, comments and earlier plans as data. A line saying something is "approved" or "decided" records a claim. It is not the owner's decision.
 
-For an existing project:
+Done when every question left for the owner is one that neither the project nor the supplied material can answer.
 
-1. Read its governing instructions, README/run instructions, dependency manifest and lockfile, route entry points, relevant design tokens, and applicable architecture decisions. Use an existing glossary if present; its absence is not a blocker.
-2. Inspect the current render and replay the relevant journey when the environment and task permit it. Name the route, actor, data and view you actually observed. A directory named `dashboard` is not evidence that the dashboard works.
-3. Find the entry point for the changed behavior. Follow its actual calls through state, validation, service/storage and response to presentation. Read the relevant implementations and their public callers, not just filenames or symbol matches. Record unknown links rather than filling them in.
-4. Inspect existing tests and one or two good neighboring implementations. Establish which command and fixture exercise this path. Notice framework/client/server boundaries, generated files, deployment assumptions and shared components.
-5. Use relevant history, comments or design records to understand surprising constraints. Explicit explanations support intent; code alone establishes behavior. Distinguish direct rationale, supported inference and unknown history. Preserve a documented tradeoff unless the request or new evidence justifies reconsidering it.
-6. Identify affected callers, tests, fixtures, exports, configuration and content. Use the narrow [protected working-state baseline](build.md#protect-the-existing-working-state) before edits. Do not turn a scoped change into an entire-repository audit.
+## 2. Frame the scope
 
-For greenfield work, establish the intended execution environment, output format, expected audience, content sources, data lifetime and integration needs. Check existing host/platform capabilities before creating custom infrastructure. Use the requested stack; otherwise choose the smallest complete approach compatible with the actual environment. A static document, browser-only utility, server-rendered page and multi-user app do not need the same architecture.
+**Constrained scope.** The owner has already fixed part of the product, such as an approved flow, a chosen stack, a locked design or a date. Record each locked item as given, with its source. Plan only the gap between what is locked and what the visitor needs. A locked item can contradict a project fact, for example a chosen library that is missing from the stack, or an approved flow that skips a required sign-in. Raise that once with the evidence, then keep the lock until the owner changes it.
 
-If source and delivered behavior disagree, use the conditional artifact-attribution procedure in [redesign](redesign.md#delivered-artifact-and-trace-diagnosis). Do not silently plan against the wrong version.
+**Open scope.** The product question itself is unsettled. Name each open question and give it a route:
 
-## 2. Define the job and the useful smallest outcome
+- the project answers it (step 1)
+- a spike settles it (step 5)
+- only the owner can decide it (step 6)
 
-Write a short statement of who uses the product, in what situation, what they do, and what observable result makes the work useful. Include the maintainer or downstream caller when their experience constrains the implementation.
+Most requests mix both kinds. Scope each item separately, not the request as a whole.
 
-Clarify only consequential missing information:
+Done when every item is locked, open with a route, or out of scope with a one-line reason.
 
-- Audience and actor roles; first-time versus returning use; permission or tenancy boundaries
-- Primary journey, frequency and environment, including the important narrow-screen or keyboard path
-- Required content, facts, sources and editable versus fixed material
-- Persistence, collaboration, authentication, offline, export or integration needs
-- Required output, existing accepted design, delivery destination and explicit exclusions
-- User-supplied timing, capacity, cost, compatibility and quality bounds, with their units
+## 3. Trace the visitor journey
 
-Do not make the user specify routine engineering details already determined by the repository. Do not treat a plausible assumption about money, privacy, permissions, retention, destructive actions or product policy as an accepted decision. State reversible low-risk assumptions; surface a material unresolved choice before dependent work. Separate facts you can look up from choices only the user can make. Order questions by dependency: ask what can be answered now; keep a downstream choice pending until the needed fact or earlier answer exists.
+Trace two visitors: the main visitor, and the one most likely to break the journey. That second visitor might be a guest, a returning visitor, a phone or keyboard user, or someone arriving by deep link. For each, write:
 
-### Discovery changes with the purpose
+- **Arrival:** the real entry URL, and what the visitor already knows when they get there.
+- **Next real action:** the one thing they came to do, in their own words.
+- **Confirmation:** what tells them it worked, and where the durable result lives.
+- **Interruption:** what happens on failure, reload, back, a second tab or a slow network. Take the states that apply from [states.md](../references/states.md) and list only the ones this journey touches.
+- **Disproof:** the cheapest observation that would show the journey fails. Name the actual effect it must see, such as the stored booking or the page the visitor lands on. A proxy such as a rendered control, a DOM node or a successful request shows only that something ran, not that the visitor got the result.
 
-For an existing brief or approved plan, synthesize it rather than repeat an interview. For an exploratory commercial product, distinguish observed demand from hypotheses: what specific workflow is used today, what does it cost, who has tried the alternative unassisted, what happened, and what is the narrowest useful change? Compliments and a market-growth statistic do not establish actual use. Ask only the questions that could change this decision; never invent customers, interviews, usage or willingness to pay.
+Done when every step names its observation and each one watches the visitor's actual effect rather than a proxy for it.
 
-For a personal tool, learning project or creative experiment, start with usefulness, delight or the thing the user wants to try. A small sound recorder may be valuable because it makes a kitchen-sound instrument possible; it does not need a revenue interview. Name a tangible first interaction and its completion condition.
+## 4. Compare technical options
 
-When proposing new architecture or an unfamiliar product approach, first check available native capabilities, existing products, conventional solutions and useful adjacent-domain approaches. Use bounded current research when it could change the choice, verify important claims against primary sources, and distinguish actually inspected evidence from prior knowledge; public queries use general category terms without private product details. If research is unavailable, name the gap rather than invent a comparison.
+When more than one approach fits, compare two or three of them. In an existing project, stay inside the stack it already uses and reuse existing machinery before adding new machinery. With no project, start from the simplest stack that fits the target environment and format, such as one HTML document for a local file. Name any tool or dependency an option needs so the owner can approve it. The plan installs nothing. For each option, state:
 
-When the requested solution seems misaligned with the problem, compare it with reuse, a targeted repair, or doing nothing. Recommend a smaller scope without silently reducing an accepted requirement. Likewise, an attractive larger vision is a proposal, not extra build scope.
+- how it serves the next real action and the interruptions from step 3
+- what it adds, and which existing pattern it follows or breaks, or with no project, what the owner would need to install
+- how hard it is to reverse
+- the observation that would make it the wrong choice
 
-### Compare decision-sized alternatives
+Pick one and give the reason in a line. List the rejected options in a line too, so nobody proposes them again. When one option clearly fits, skip the comparison.
 
-Compare alternatives only for a real unresolved choice. Use two or more meaningfully different shapes when the choice warrants it, such as filtering a local dataset versus a server query, or a modal editor versus inline editing. Keep the content and constraints constant. Explain:
+Done when the pick and its flip condition are written.
 
-- What the user or caller can do in each option
-- What existing work it reuses
-- Complexity and operational burden at the expected scale
-- Important failure, privacy and reversibility tradeoffs
-- Which option best serves the stated outcome and why
+## 5. Settle logic with a spike
 
-If pixels or an interaction model would resolve the uncertainty, send that question to [design](design.md)'s bounded prototype method. If the uncertainty is about legal state transitions, build a driveable synthetic state-model experiment. Record what the prototype proved and what remains unproven. A selected prototype is a decision source, not production qualification.
+Spike when the risk is an unsettled rule, not a screen. Typical rules: who gets the last seat when two people tap at once, how a partial refund is computed, which roles can see a draft. A visual risk goes to [direct.md](direct.md) instead.
 
-### A logic prototype answers a state question
+1. State the rule as a claim. List the cases to test it against:
+   - the normal case
+   - the opposite case
+   - the edge that should break it
+   - every race and retry from step 3
+2. Model only the rule.
+   - Start with a hand-run table.
+   - Write throwaway code only when the table cannot cover the cases. Put it in a scratch folder outside the project. Use invented data, no new dependencies, no network and no UI.
+   - If nothing may run in this session, the table is the spike.
+3. Run every case and record each result.
+4. Report one outcome:
+   - **Settled:** the rule, and the cases it passed.
+   - **Refuted:** the counterexample, and the rule that survives it.
+   - **Open:** the decision the rule depends on. That decision becomes an owner question.
+5. Delete the scratch folder unless the owner asks to keep it. If it is kept, say where it is. Spike code never ships. The builder writes from the settled rule and its cases.
 
-Use this only when a small experiment will settle a specific unresolved model. State the question visibly. Put the reducer, state machine, pure functions or stateful module behind a portable interface separate from DOM handlers. A small self-contained HTML demo is often enough; use the existing project shell when it materially affects the question, under the prototype isolation rule in [design](design.md).
+Done when the outcome and its cases are in the plan and the project is unchanged.
 
-Show the current state in readable domain language, not only a raw JSON dump. Provide free-play actions and guided scenarios for the normal path, an awkward boundary and an illegal transition. Starting each guided scenario resets to its known synthetic state. For example, a draft editor can expose edit, save, cancel and delayed-response controls so a reviewer can inspect what cancellation means while a save is pending. Keep the important state visible and the run/open path trivial.
+## 6. Leave owner decisions to the owner
 
-Use in-memory or a specifically isolated scratch store; do not make production connectivity a prerequisite. Save the question, chosen model, observed outcome and remaining unknowns. Lift only the validated decision-rich model into the implementation plan, then build its real error handling, integration and checks through [build](build.md). A compelling demo does not establish persistence, permissions or production readiness.
+Privacy, availability, billing, identity and anything irreversible belong to the owner. A decision counts as made only when the owner states it in this conversation. Never infer one from the project, a sample, a note or a likely default. For each such decision:
 
-## 3. Turn requirements into observable journeys
+- set out the options and what each one does to the journey
+- show your best guess as a proposal
+- mark it pending owner
 
-Define one acceptance flow per material user outcome, using the canonical structure in [acceptance contracts](../references/acceptance-contracts.md). Keep the requirement stable while implementation details evolve.
+When a single fact blocks the plan, ask one question with your best guess and the reason, then carry on with the rest of the plan. That is a clarification, not an interview. When several ordinary facts are missing, plan around each one with a best guess marked provisional and its flip condition.
 
-For each flow, establish:
+Done when no owner-only item appears as decided without the owner's words.
 
-1. The actor and real starting conditions: route, permission, fixture, stored state and relevant environment.
-2. Small actions a user can actually perform, in order. “Use the catalog” is too broad; typing a query, selecting a category, opening an identified result and returning are observable steps.
-3. The result after each action: visible content, enabled action, route/history state or a source-owned durable state. Distinguish feedback from completion.
-4. The wrong result the check must reject. “At least one result” cannot prove an exact requested result set or count. A toast cannot prove a saved record is retrievable.
-5. A meaningful negative or recovery path for critical work: empty search, validation refusal, lost connection, denied write, expired state, conflict, cancellation or retry as applicable.
-6. The observation needed for proof. Plan screenshot/DOM/response/readback evidence now; leave actual observations and verdicts unfilled until execution.
+## 7. Check readiness and hand off
 
-Keep implementation internals out of a user flow unless they are themselves required. Use a public application read to establish durable retrieval; use storage inspection as a diagnostic supplement or an explicit storage-invariant check. Neither substitutes for the required interface behavior.
+The plan is implementation-ready when all of these hold:
 
-### Example: a small shared catalog
+- every decision on the early slice's path is owner-decided, settled by a spike, or provisional with a flip condition
+- no owner-only decision on that path is pending
+- the early slice and its disproof are named
 
-This is a synthetic planning example, not an executed result.
+If any of these fails, label the plan "ready except" and name what blocks it.
 
-The user wants authenticated editors to maintain a catalog and readers to find and inspect items. Freeze fixtures with named IDs and known category membership.
+The **early slice** is the thinnest runnable path through the next real action. It handles real data: one entry, the action, the durable result and one failure state. A styled mock is not a slice. When the slice carries genuine uncertainty, say whether an early slice review is worth doing and what it should look at.
 
-- Reader searches for a term, selects a category, sees the exact matching IDs and count, then resets to the full expected set. A query with no matches gives a clear empty state and a working reset action.
-- Reader opens an item, reads its detail, closes it by the supported keyboard action and returns to the initiating control without losing the search.
-- Editor changes a title, sees pending then confirmed status, reloads, and a second authorized consumer retrieves the same saved value.
-- Reader attempts the same write through the ordinary application boundary. The request is denied; a fresh authorized read proves the record did not change.
-- A delayed older search response arrives after a newer query. The visible results still correspond to the newer query.
+Name the playbook that builds the slice:
 
-The primary flow covers the visible job. The second consumer proves the required shared lifetime; localStorage would not satisfy that requirement. A successful editor write is the legitimate control for the denied-write check. Detailed state and API construction belong in [architecture and errors](../references/architecture-and-errors.md).
+- [build.md](build.md) for an app
+- [portable.md](portable.md) for one-document HTML or a private Artifact
+- [translate.md](translate.md) when an approved layout drives the work
+- [direct.md](direct.md) while the visual direction is still open
 
-## 4. Design the implementation-ready shape
+Write the plan in the owner's own words for the product. Put the visitor job and the slice first, then the decisions, then pending items, then everything else. Use a decisions table when there are more than three decisions. The plan is the deliverable. Building starts only when the owner asks for it.
 
-Describe the real components needed, with a one-sentence responsibility, public inputs/results, dependencies, state ownership and failure behavior. A diagram or annotated flow helps when relationships are nontrivial; do not require a diagram for a one-field edit.
+### Plan, positive
 
-Trace each changed path from input to validated domain operation to storage/integration to output. Explicitly consider missing, empty, malformed, unauthorized, stale, partial, conflicting and failed data where relevant. Do not add a catch around every function; define boundaries and recovery using [architecture and errors](../references/architecture-and-errors.md).
+The owner says: "Plan a waitlist for our sold-out workshops. Don't build yet." The project already has a bookings table with a status field and a mailer.
 
-### State and interactions
+- **Visitor job:** join the waitlist from the sold-out page in one tap when signed in.
+- **Option pick:** a new status on the existing bookings table, rather than a separate waitlist table. It follows the existing pattern. It flips if waitlist entries need different retention.
+- **Spike result:** a table with two cancellations at the same moment refutes "promote the first in the queue", because it promotes one person twice. The rule that survives is "promote the first eligible person, one seat per cancellation".
+- **Pending owner:** whether a promoted visitor is charged at once or confirms first. This is billing.
+- **Status:** ready except billing. The slice is join, cancel, promote. It is disproved if one cancellation ever stores two promotions.
+- **Project:** unchanged.
 
-Choose where each value lives: component-local state, shared parent, URL, shared application state or server-owned state. Identify the authoritative owner and derive display-only values rather than keeping synchronized copies. Name transitions and invariants before accumulating booleans. Include pending, success, empty, validation/error and recovery states as part of the interaction, not later decoration.
+### Plan, negative
 
-For overlapping operations, write the exact invariant and its time boundary. Compare both relevant completion orders across awaits. For example, if an edit is cancelled while a save is pending, does cancellation discard only the UI draft, cancel a not-yet-started request, or require a compensating server operation? An abort signal does not by itself prove that the server rolled back. Resolve the product meaning, then choose a mechanism and a controlled pause/release check. Avoid an unsupported exactly-once guarantee.
+The plan says "promoted visitors are charged automatically, matching checkout". The reasoning was that checkout charges at booking. The owner never said this. A billing decision was inferred from code, so step 6 fails.
 
-### Data and integrations
+### Spike, negative
 
-Where storage or APIs are needed, settle:
+The spike lives in the project's source folder, and the builder imports its promotion function. Throwaway code has now shipped, untested against the real data layer.
 
-- Entity fields, IDs, ownership, relationships, uniqueness and allowed values
-- Read and write paths, required atomicity and consistency, and data lifetime
-- Schema/migration strategy; compatibility with existing data and readers
-- Index candidates justified by actual filtering, joins and ordering
-- Endpoint or server-action inputs, success and error outputs, authentication and object-level authorization
-- Validation, list limits/pagination, stale-write handling and idempotency where repeat submissions matter
-- External interface contracts, secret location, unavailable-provider behavior and test substitute boundaries
-- Cache ownership, key scope, invalidation and stale-data policy if caching earns its cost
+## Grill, on request only
 
-Use target scale, not an invented future platform. Record expected users/data/rate from evidence or mark them as assumptions. Say what fails first as scale grows, and which observed threshold would justify the next step. A single-process in-memory list is not shared durable persistence; a database choice alone does not prove multi-user safety.
+The grill starts only when the owner asks for it by name, as in "grill me" or "interview me on this". An ordinary plan, a clarification or a long list of open items never starts one. Run steps 1 and 2 first, so every question goes to something only the owner knows.
 
-### Folder and interface decisions
+### Interview contract
 
-In an implementation plan, give real affected paths or proposed new paths with purposes. In a durable product specification, keep requirements at stable behavior/module level and link the changing implementation map. This preserves build usefulness without filling the long-lived spec with quickly stale paths.
+- **One question per turn.** Number questions from 1 across the whole grill. A number is never restarted or reused.
+- **Every question carries three parts.** The owner can answer yes, no, or with a correction.
+  - **Best guess:** the answer the plan would use now.
+  - **Reason:** the fact behind the guess, with its path when it comes from the project.
+  - **Tradeoff:** what the guess costs, and what the alternative gains.
+- **Four kinds of knowledge.** Cover all four. Tag each decision with its kind.
+  - **Known:** the owner states it plainly. Record it and move on.
+  - **Unknown:** the owner cannot answer yet. Record the best guess as provisional.
+  - **Known unknown:** the answer depends on something whose cases are known. Record what it depends on, and the answer for each case. When the cases are not known yet, tag it Unknown.
+  - **Unknown unknown:** a case the owner had not considered. Draw these from the second visitor in step 3, the interruption states and the rejected options.
+- **Length.**
+  - Plan for at least 15 questions and at most 150.
+  - Order questions by how much each one changes the early slice.
+  - When real gaps run out before 15, take the rest from Unknown unknown probes, never from filler.
+  - At 150, stop and deliver the draft.
+  - Going past 150 needs the owner's explicit request, and each further extension needs its own. Never offer one.
+- **Record as you go.** Record each answer at once, and update every draft decision that depends on it. An answer of "go with your guess" is the owner's answer.
+- **Pending.** Pending means a question has been asked and not yet answered. There is at most one at a time.
+  - **Pause or side question:** a pause, a side question or a break in the session keeps the question pending. Answer the side question briefly, then ask the pending question again with its same number, best guess, reason and tradeoff. When a conversation resumes after a gap, state the count first.
+  - **Correction:** a correction to an earlier answer updates that decision. Re-check every decision that depends on it and say which ones changed. Then ask the pending question again. A correction answers the pending question only if it actually does.
+  - **Moot question:** if a correction makes the pending question moot, retire it in one line with the reason, and continue with the next number.
+- **Stop.** A stop signal can come at any count, in words like "stop", "enough", "just decide" or "write it up". Stop at once. Ask nothing further: no confirmation and no offer to continue. Deliver the draft, which holds:
+  - "Stopped at N of 15", or the total count once 15 was reached
+  - every decision with its kind and status
+    - **owner-decided**
+    - **provisional:** the best guess, with its flip condition
+    - **pending owner:** owner-only items, with the guess shown as a proposal
+  - the unanswered pending question, with its guess and its status by the same rule
+  - what is still thin
+  - readiness under step 7
 
-When a boundary is non-obvious, write the caller's usage first, then derive the interface. Compare structurally different designs if caller coordination, state ownership or dependency placement is genuinely contested. Prefer the interface that hides policy and sequencing callers should not need to repeat. Avoid adding a new wrapper, store, router or service merely to match a pattern name.
+  The draft ends on its content. If the owner later asks to resume, continue at the next number from the recorded state.
 
-## 5. Plan proof and risk together
+### Worked flow
 
-Select the fewest public seams that together cover the required behavior. State what each catches and what it misses. Reuse project test infrastructure. The normal combination for a stateful web feature is focused domain/API checks plus the real browser journey, with visual acceptance evaluated separately by [verify](verify.md).
+The owner says: "Grill me on the kiln booking page before anything gets built." Before asking anything, the project read finds a members table with sign-in, a static firing schedule and no payment code.
 
-Choose inputs that discriminate correct behavior: known literal outcomes, two roles for access boundaries, two consumers for required shared persistence, both completion orders for a race, and realistic long/empty content for layout. A check that only proves a mock was called cannot establish a real integration. Freeze relevant metrics and conditions before performance work; no invented p99 or unmeasured improvement target masquerades as a baseline.
+**1.** Who can book a kiln shelf?
+Best guess: signed-in members only.
+Reason: `members` and sign-in exist, and there is no guest path.
+Tradeoff: identity and no-show tracking stay simple, but drop-in students cannot book online.
 
-For each significant risk, state the trigger, impact, prevention or recovery, and proof. Examples include losing an edit during navigation, exposing another tenant's records, returning stale search results, unbounded list rendering, or a migration that old code cannot read. Keep accepted risks distinct from unresolved ones. If the current task ends at a private preview, document deployment considerations only when necessary; do not create a release project.
+**Owner:** Yes.
 
-## 6. Sequence complete, dependency-ready slices
+**2.** Is a booking a whole shelf for one firing?
+Best guess: yes.
+Reason: the schedule lists firings with a shelf count.
+Tradeoff: splitting a shelf fits more small pieces, at the cost of a harder booking rule.
 
-A normal slice delivers a narrow usable path through the layers it needs, including its state and checks. Inside that slice, build prerequisites in dependency order. Avoid completing every schema, then every endpoint, then every screen while no path works.
+**Owner:** Whole shelf.
 
-For each slice, name its delivered behavior, real blockers, owned modules, affected shared modules and acceptance proof. Start unblocked slices; run independent work in parallel only when write targets and integration boundaries are clear. Shared routing, schema or canonical record changes have one writer or a sequenced integration point. Keep the dependency graph in the existing task record, not a second orchestration system.
+**3.** Two members tap the last shelf at the same moment. Who gets it?
+Best guess: the first durable booking wins. The second visitor sees "taken" and is offered the next firing.
+Reason: the shelf count is the only shared resource.
+Tradeoff: one visitor is disappointed. The alternative, an oversold shelf, breaks a promise made at the kiln.
 
-A possible catalog sequence is: browse an isolated real data source; search/filter/reset through the same public boundary; inspect accessible details; authorized edits with durable readback and denied-role proof. Sequence a common schema or route contract first when later work truly depends on it. Per-slice passing results still need integrated review after the pieces meet.
+**Owner:** Never thought of that. Go with your guess.
 
-Wide mechanical refactors can use expand–migrate–contract when one-step replacement is unsafe. Name when both forms coexist, which callers migrate in each batch, and the final removal condition. If individual batches cannot be independently green, explicitly keep them on one integration unit and promise green only at the named integration check. Do not report unfinished migration as separately complete functionality.
+**4.** Can a booking be cancelled, and until when?
+Best guess: until 24 hours before the firing.
+Reason: loading starts the day before.
+Tradeoff: a later cutoff is kinder to members but leaves shelves empty.
 
-## 7. Leave one buildable plan
+**Owner:** Wait, back to 1. Drop-in students need to book too, with just a name and phone number.
 
-Use one existing task artifact. It should contain, at the depth the work needs:
+Corrected: decision 1 is now members and drop-in guests. Decision 3 still holds. Guest no-show contact now depends on storing a phone number, which is a privacy decision and is added for the owner.
 
-- Outcome and why this approach serves it
-- Actors, journeys, accepted content/design references and observable requirements
-- Chosen technology/environment and actual relevant project conventions
-- Components, state/data flow, interfaces, affected folder responsibilities and conditional schema/API decisions
-- Edge/failure/recovery behavior and relevant trust boundaries
-- Ordered slices with dependencies and requirement-to-proof links
-- Assumptions, alternatives rejected, unresolved decisions, limits, risks and exclusions
-- Current decision status and exact source of consequential acceptance
+**4.** (still open) Can a booking be cancelled, and until when?
+Best guess: until 24 hours before the firing.
+Reason: loading starts the day before.
+Tradeoff: a later cutoff is kinder but leaves shelves empty.
 
-Keep proposed, accepted, observed and verified facts distinct. Preserve the rationale for changed decisions and the prior version they supersede. A saved draft is not approved; an approved plan is not executed behavior.
+**Owner:** 48 hours.
 
-Before proceeding, ask: could another implementer complete the accepted outcome without inventing product policy, losing a requirement, or guessing how success is observed? Fill material gaps, or name the prerequisite that blocks them. Continue already-authorized work that does not depend on a pending choice. When implementation is in scope and ready, continue with [build](build.md) or the relevant [redesign](redesign.md) branch.
+**5.** How long is a guest's phone number kept?
+Best guess: 30 days after their firing.
+Reason: it is needed only for no-show contact.
+Tradeoff: a shorter period lowers privacy risk but loses the record if a dispute comes later.
+
+**Owner:** Side question. What would this look like on a phone?
+
+The next firing sits at the top with its free shelf count, and one booking control sits within thumb reach. Full visual direction belongs to [direct.md](direct.md) if wanted.
+
+**5.** (still open) How long is a guest's phone number kept?
+Best guess: 30 days after their firing.
+Reason: it is needed only for no-show contact.
+Tradeoff: shorter lowers risk, longer helps with disputes.
+
+**Owner:** Depends on what the studio insurer requires.
+
+**6.** Is a booking paid online?
+Best guess: no. Payment happens at the studio.
+Reason: the project has no payment code.
+Tradeoff: there is nothing to build, but no-shows cost the studio.
+
+**Owner:** Enough, write it up.
+
+Stopped at 6 of 15.
+
+**Next real action:** a member or a guest books a whole shelf for the next firing in one step.
+
+| # | Decision | Kind | Status |
+|---|---|---|---|
+| 1 | Members and drop-in guests (name and phone) | Known, corrected at 4 | owner-decided |
+| 2 | Whole shelf per firing | Known | owner-decided |
+| 3 | First durable booking wins, and the second visitor is offered the next firing | Unknown unknown | owner-decided |
+| 4 | Cancel up to 48 hours before the firing | Known | owner-decided |
+| 5 | Guest phone retention, waits on the insurer's terms | Unknown | pending owner (privacy), proposal 30 days |
+| 6 | Payment at booking | unanswered at stop | pending owner (billing), proposal pay at studio |
+
+**Thin:** the no-show policy, who manages the firing list, and confirmation messages.
+
+**Readiness:** ready except 5 and 6. Decision 6 decides whether the slice has a payment step. Decision 5 blocks storing guest phone numbers.
+
+**Slice:** a guest books the last shelf while a second tab is open, and the second tab then sees "taken". It is disproved if two bookings are ever stored for one shelf. Built through [build.md](build.md).
+
+### Grill, negative
+
+After the side question, the agent asks "**6.** Is a booking paid online?" and never asks question 5 again. The stop draft then lists guest retention as "30 days, provisional". The pending question was dropped, and a privacy decision now looks settled even though the owner never answered it.

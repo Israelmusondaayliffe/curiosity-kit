@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a kitchen timer counts down</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #101b33;
+  --blue: #153a8a;
+  --soft: #eaf0f8;
+  --line: #b4c3dc;
+  --error: #9c1c1c;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--soft);
+  color: var(--ink);
+  font: 1.0625rem/1.55 "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+main {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+}
+.label { margin: 0 0 1rem; font-size: .95rem; font-weight: 600; color: var(--blue); }
+h1 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.025em;
+}
+.lead { max-width: 36rem; margin: 1.5rem 0 2.5rem; font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.45; }
+h2 { margin: 0 0 .5rem; font-size: clamp(1.4rem, 3.5vw, 1.9rem); line-height: 1.15; letter-spacing: -.01em; }
+.panel {
+  padding: clamp(1rem, 4vw, 2.75rem);
+  background: #fff;
+  border: 4px solid var(--blue);
+  border-radius: 1.5rem;
+}
+.panel > p { max-width: 40rem; margin: 0 0 1.5rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: flex-start; margin-bottom: 2rem; }
+.field { flex: 0 1 16rem; }
+label { display: block; font-weight: 700; }
+input {
+  width: 100%;
+  min-height: 3rem;
+  margin: .35rem 0;
+  padding: .35rem .75rem;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: .5rem;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+input[aria-invalid="true"] { border: 4px double var(--error); }
+.hint, .error { margin: 0; font-size: .95rem; }
+.error { color: var(--error); font-weight: 700; }
+.steps { flex: 1 1 18rem; }
+.steps p { margin: 0 0 .35rem; font-weight: 700; }
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+button {
+  min-height: 3rem;
+  padding: .5rem 1.1rem;
+  color: #fff;
+  background: var(--blue);
+  border: 2px solid var(--blue);
+  border-radius: .5rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.quiet { color: var(--blue); background: #fff; }
+button:disabled { color: #4b566c; background: #fff; border: 2px dashed #68748c; cursor: not-allowed; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+figure { margin: 0; }
+.sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.25fr);
+  gap: clamp(.3rem, 2vw, 1.25rem);
+  align-items: center;
+  text-align: center;
+}
+.sum p { margin: 0; font-size: clamp(.85rem, 2.4vw, 1.1rem); line-height: 1.2; }
+.sum b {
+  display: block;
+  margin-bottom: .3rem;
+  font-size: clamp(1.7rem, 8.5vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.sum .sign { font-size: clamp(1.2rem, 5vw, 2.75rem); }
+.sum .display { padding: clamp(.6rem, 2.5vw, 1.4rem) .2rem; color: #fff; background: var(--blue); border-radius: .75rem; }
+.tape { margin-top: 2.25rem; }
+.tape > svg { display: block; overflow: visible; }
+.ends { display: flex; justify-content: space-between; margin: .25rem 0 0; font-weight: 700; }
+figcaption { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin-top: .75rem; font-size: .95rem; }
+figcaption span { display: inline-flex; gap: .5rem; align-items: center; }
+.panel > .words {
+  max-width: 44rem;
+  min-height: 3em;
+  margin: 1.75rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--line);
+  font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.below { display: grid; gap: 2.5rem; margin-top: 3rem; }
+table { width: 100%; border-collapse: collapse; }
+caption { padding-bottom: .75rem; text-align: left; }
+th, td { padding: .65rem .75rem .65rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { border-bottom: 3px solid var(--blue); font-size: .95rem; line-height: 1.25; vertical-align: bottom; }
+tbody th, td:nth-child(2) { font-size: 1.25rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.reading p { margin: 0 0 1rem; }
+@media (min-width: 52rem) {
+  .below { grid-template-columns: 1.35fr 1fr; gap: 4rem; }
+}
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  main { max-width: none; padding: 0; }
+  h1 { max-width: none; font-size: 28pt; }
+  .lead { margin: 10pt 0 14pt; font-size: 13pt; }
+  .controls, .live-only { display: none; }
+  .panel { padding: 14pt; border-width: 2pt; }
+  .panel, tr, .reading { break-inside: avoid; }
+  .sum b { font-size: 34pt; }
+  .sum .display { color: #000; background: #fff; border: 2pt solid #000; }
+  .below { display: block; margin-top: 16pt; }
+  .reading { margin-top: 16pt; }
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="label">Synthetic example</p>
+  <h1>How a kitchen timer counts down</h1>
+  <p class="lead">The number on the display is the time you have left, not the time you have waited. Each second that passes takes one away. When the display reaches 0, time is up.</p>
+
+  <section class="panel" aria-labelledby="step-heading">
+    <h2 id="step-heading">Step through a countdown</h2>
+    <p class="live-only">Nothing here follows a real clock. Time passes only when you press a button.</p>
+    <noscript><p>The buttons need scripting, which is off here. The picture shows the timer at its start, and the table below works through the whole countdown.</p></noscript>
+
+    <div class="controls" id="controls" hidden>
+      <div class="field">
+        <label for="duration">Set the timer, in seconds</label>
+        <input id="duration" type="text" inputmode="numeric" autocomplete="off" value="45" aria-describedby="hint error">
+        <p class="hint" id="hint">Whole seconds, from 1 to 600. A new time starts a new countdown.</p>
+        <p class="error" id="error" hidden>Cannot use this time. Enter a whole number from 1 to 600.</p>
+      </div>
+      <div class="steps">
+        <p>Let time pass</p>
+        <div class="buttons">
+          <button type="button" id="pass-1">1 second passes</button>
+          <button type="button" id="pass-10">10 seconds pass</button>
+          <button type="button" id="reset" class="quiet">Reset to 45 seconds</button>
+        </div>
+      </div>
+    </div>
+
+    <figure id="result">
+      <div class="sum">
+        <p><b id="n-set">45</b> set</p>
+        <span class="sign">−</span>
+        <p><b id="n-counted">0</b> counted down</p>
+        <span class="sign">=</span>
+        <p class="display"><b id="n-left">45</b> left on display</p>
+      </div>
+      <div class="tape">
+        <svg id="tape" width="100%" height="76" role="img" aria-label="A bar for a 45-second timer. Counted down: 0 seconds. Left: 45 seconds.">
+          <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="8" fill="#ffffff"/>
+              <rect width="2" height="8" fill="#153a8a"/>
+            </pattern>
+          </defs>
+          <rect id="bar-counted" x="0%" y="12" width="0%" height="44" fill="url(#hatch)"/>
+          <rect id="bar-left" x="0%" y="12" width="100%" height="44" fill="#153a8a"/>
+          <rect x="0%" y="12" width="100%" height="44" fill="none" stroke="#101b33" stroke-width="2"/>
+          <g id="marks" stroke="#101b33" stroke-width="1.5"></g>
+          <svg id="now" x="0%" overflow="visible">
+            <path d="M-8 0h16l-8 11z" fill="#101b33"/>
+            <path d="M0 8v50" stroke="#101b33" stroke-width="3"/>
+          </svg>
+        </svg>
+        <p class="ends"><span>Start</span><span>Zero</span></p>
+      </div>
+      <figcaption>
+        <span><svg width="26" height="16" aria-hidden="true"><rect x="1" y="1" width="24" height="14" fill="url(#hatch)" stroke="#101b33" stroke-width="2"/></svg>Striped: counted down</span>
+        <span><svg width="26" height="16" aria-hidden="true"><rect x="1" y="1" width="24" height="14" fill="#153a8a" stroke="#101b33" stroke-width="2"/></svg>Solid: left</span>
+        <span id="scale">The pointer shows now.</span>
+      </figcaption>
+    </figure>
+
+    <p class="words" id="words" role="status">The timer is set to 45. Nothing has been counted down yet, so the display shows 45.</p>
+  </section>
+
+  <div class="below">
+    <section aria-labelledby="worked-heading">
+      <h2 id="worked-heading">One countdown, start to finish</h2>
+      <table>
+        <caption>You take a pan off the heat and set 45 seconds for it to rest.</caption>
+        <thead>
+          <tr><th scope="col">Seconds since start</th><th scope="col">Display</th><th scope="col">What it means</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>45</td><td>Nothing is counted down yet. The full time is left.</td></tr>
+          <tr><th scope="row">10</th><td>35</td><td>45 minus 10 leaves 35.</td></tr>
+          <tr><th scope="row">44</th><td>1</td><td>45 minus 44 leaves 1. The pan needs one more second.</td></tr>
+          <tr><th scope="row">45</th><td>0</td><td>All 45 seconds are used. Time is up.</td></tr>
+          <tr><th scope="row">50</th><td>0</td><td>The display stays at 0. It does not show the 5 extra seconds.</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="reading" aria-labelledby="reading-heading">
+      <h2 id="reading-heading">Reading the display</h2>
+      <p><strong>To find how long you have waited,</strong> take the display away from the time you set. If you set 45 and the display shows 12, then 33 seconds have passed.</p>
+      <p><strong>At 0, that stops working.</strong> The display looks the same one second after the end and ten minutes after it. You know time is up, but not for how long.</p>
+      <p><strong>Your own timer may differ.</strong> The one here stays at 0. Some timers beep, switch off or start counting up.</p>
+    </section>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var START = 45;
+  var LONGEST = 600;
+  var setTime = START;
+  var passed = 0;
+
+  function el(id) { return document.getElementById(id); }
+  function seconds(n) { return n + (n === 1 ? " second" : " seconds"); }
+
+  function readTime() {
+    var text = el("duration").value.trim();
+    if (!/^\d+$/.test(text)) { return null; }
+    var n = Number(text);
+    return n >= 1 && n <= LONGEST ? n : null;
+  }
+
+  function setUsable(usable) {
+    el("result").hidden = !usable;
+    el("error").hidden = usable;
+    el("pass-1").disabled = !usable;
+    el("pass-10").disabled = !usable;
+    el("duration").setAttribute("aria-invalid", String(!usable));
+  }
+
+  function drawMarks() {
+    var step = setTime > 20 ? 10 : 1;
+    var marks = el("marks");
+    marks.replaceChildren();
+    for (var at = 0; at <= setTime; at += step) {
+      var line = document.createElementNS(marks.namespaceURI, "line");
+      var x = (100 * at / setTime) + "%";
+      line.setAttribute("x1", x);
+      line.setAttribute("x2", x);
+      line.setAttribute("y1", "62");
+      line.setAttribute("y2", "74");
+      marks.appendChild(line);
+    }
+    el("scale").textContent = "The pointer shows now. Marks below the bar are " + seconds(step) + " apart.";
+  }
+
+  function show(message) {
+    // Seconds after zero are not counted down, so the sum on screen stays true.
+    var counted = Math.min(passed, setTime);
+    var left = setTime - counted;
+    var share = (100 * counted / setTime) + "%";
+    el("n-set").textContent = setTime;
+    el("n-counted").textContent = counted;
+    el("n-left").textContent = left;
+    el("bar-counted").setAttribute("width", share);
+    el("bar-left").setAttribute("x", share);
+    el("bar-left").setAttribute("width", (100 * left / setTime) + "%");
+    el("now").setAttribute("x", share);
+    el("tape").setAttribute("aria-label", "A bar for a " + setTime + "-second timer. Counted down: " + seconds(counted) + ". Left: " + seconds(left) + ".");
+    el("words").textContent = message;
+  }
+
+  function startTimer(n) {
+    setTime = n;
+    passed = 0;
+    setUsable(true);
+    drawMarks();
+    show("The timer is set to " + n + ". Nothing has been counted down yet, so the display shows " + n + ".");
+  }
+
+  function showInvalid() {
+    passed = 0;
+    setUsable(false);
+    ["n-set", "n-counted", "n-left"].forEach(function (id) { el(id).textContent = ""; });
+    el("tape").removeAttribute("aria-label");
+    el("words").textContent = "No countdown to show. Enter a whole number from 1 to 600, or reset to 45 seconds.";
+  }
+
+  function pass(n) {
+    var before = Math.max(0, setTime - passed);
+    passed += n;
+    var after = Math.max(0, setTime - passed);
+    var past = "Time since zero: " + seconds(passed - setTime) + ".";
+    var event = n === 1 ? "1 second passes" : n + " seconds pass";
+    if (before === 0) {
+      show(event + " and the display stays at 0. " + past);
+    } else if (n > before) {
+      show(event + ", but the display had only " + seconds(before) + " to count. It stops at 0. " + past);
+    } else {
+      show(event + ". " + setTime + " set, " + (setTime - after) + " counted down, " + after + " left." + (after === 0 ? " Time is up." : ""));
+    }
+  }
+
+  function reset() {
+    el("duration").value = String(START);
+    startTimer(START);
+  }
+
+  el("duration").addEventListener("input", function () {
+    var n = readTime();
+    if (n === null) { showInvalid(); } else { startTimer(n); }
+  });
+  el("pass-1").addEventListener("click", function () { pass(1); });
+  el("pass-10").addEventListener("click", function () { pass(10); });
+  el("reset").addEventListener("click", reset);
+
+  el("controls").hidden = false;
+  reset();
+}());
+</script>
+</body>
+</html>

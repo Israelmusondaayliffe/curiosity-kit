@@ -1,17 +1,31 @@
 {
   "name": "curiosity-kit",
-  "version": "0.1.5",
+  "version": "2.0.0-alpha.1",
   "description": "Curiosity Kit, the ever-curious: independent domain skills, each with its own playbooks, references and tools.",
-  "author": {"name": "Original author"},
-  "keywords": ["skills", "research", "writing", "coding", "workflows"],
+  "author": {
+    "name": "Original author"
+  },
+  "keywords": [
+    "skills",
+    "research",
+    "writing",
+    "coding",
+    "workflows"
+  ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Curiosity Kit",
     "shortDescription": "the ever-curious",
-    "longDescription": "Curiosity Kit provides 26 independent skills for research, writing, decisions, software, creative work and multi-step projects. Start with Chief of Staff to choose an approach, or select a specialist directly. Available tools, permissions and host support determine which workflows can run.",
+    "longDescription": "Curiosity Kit provides 22 skills for research, writing, decisions, software, creative work and multi-step projects. Start with Chief of Staff to choose an approach, or select a specialist directly. Available tools, permissions and host support determine which workflows can run.",
     "developerName": "Original author",
     "category": "Productivity",
-    "capabilities": ["Interactive", "Write"],
-    "defaultPrompt": ["Use Chief of Staff to turn these notes into a one-page update.", "Use Harness Engineering to check this skill folder for problems."]
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use Chief of Staff to turn these notes into a one-page update.",
+      "Use Harness Engineering to check this skill folder for problems."
+    ]
   }
 }

@@ -1,0 +1,18 @@
+{
+  "schema": "gauntlet-agreement/1",
+  "scope": "full",
+  "excluded": [""],
+  "files": {"candidate.md": ""},
+  "criteria": {
+    "meets-acceptance": {"group": "quality", "material": true},
+    "no-integrity-breach": {"group": "integrity", "material": true}
+  },
+  "roster": [
+    {"ballot": "q1.json", "group": "quality", "duty": "acceptance", "reviewer": "", "session": ""},
+    {"ballot": "q2.json", "group": "quality", "duty": "correctness", "reviewer": "", "session": ""},
+    {"ballot": "q3.json", "group": "quality", "duty": "acceptance", "reviewer": "", "session": ""},
+    {"ballot": "i1.json", "group": "integrity", "duty": "adversarial-integration", "reviewer": "", "session": ""},
+    {"ballot": "i2.json", "group": "integrity", "duty": "correctness", "reviewer": "", "session": ""},
+    {"ballot": "i3.json", "group": "integrity", "duty": "adversarial-integration", "reviewer": "", "session": ""}
+  ]
+}

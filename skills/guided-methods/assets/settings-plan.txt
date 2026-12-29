@@ -1,0 +1,9 @@
+# Reviewed setup plan. Review it before every run.
+# One row per setting, five fields separated by spaces:
+# NAME required|optional secret|plain local|ci|local+ci URL_OR_DASH
+# The plan holds names and public pages only. Values are typed at the terminal.
+# The wizard never opens these pages. Open them yourself in a browser.
+
+API_BASE_URL required plain local -
+PAYMENT_API_KEY required secret local+ci https://dashboard.example.com/developers/keys
+DEPLOY_REGION optional plain ci -

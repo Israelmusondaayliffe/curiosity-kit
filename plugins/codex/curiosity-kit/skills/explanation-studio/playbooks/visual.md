@@ -1,62 +1,43 @@
-# Make the relationship visible
+# Visual and interactive explanations
 
-Use for diagrams, visual ELI5, an algorithm walkthrough, causal explanation, standalone HTML or an educational simulation. A visual must answer a question. Decoration is not a teaching mechanism.
+Draw only when a relationship is easier to see than to read, such as an order of steps, parts of a whole, a comparison, change over time or a flow between parts.
 
-## Prepare the meaning
+1. Write the relationships as plain sentences first.
+2. Pick the form that shows them: a timeline, a flow, side-by-side bars, labelled parts or a small table.
+3. Check that the visual shows each relationship and adds none. Keep the same labels, order, numbers and units.
+4. Write a text version that carries the same relationships in the same order, for screen readers, print and anyone who cannot see the image. Offer a table or a spoken version when the reader is offline or prefers not to use visuals.
 
-Ground the explanation with [explain](explain.md). Choose the relevant [pattern](../references/patterns.md). State the central relationship in one sentence for yourself. Identify what would become false if removed: a condition, direction, distinction, scale, uncertainty or boundary.
+Done when the text version and the visual say the same things. If a flow chart says A leads to B only when C, the text says "only when C" too.
 
-Use the requested medium directly. A small diagram can be enough. Do not build a website because the topic has several parts. Conversely, a requested HTML artifact needs an actual accessible file, not a description of what one could show.
+## Interactive pages
 
-Choose the visual grammar that carries the relationship:
+Build one only when acting on the idea teaches more than reading about it: change one input, see one result.
 
-- Arrows show an explicitly labeled flow, cause or handoff. Do not use the same arrow style for causation and mere association without a legend.
-- Position/grouping shows containment, order or ownership. Keep a consistent direction.
-- Before/after uses comparable scale and orientation, or labels the change.
-- A sequence shows who acts, the condition and the returned result.
-- An algorithm runs a concrete input through visible transformations.
-- A tradeoff compares real alternatives against the same priorities, including the accepted cost.
+- One self-contained file. No network, outside scripts, fonts, images or frames. Embedded data images are fine.
+- Visible labels on every control, keyboard use, a visible focus outline, and results in words, not only colour.
+- A reset that returns to the start state, and a clear message for an invalid input.
+- Motion only when it explains something, and a reduced-motion version.
 
-For an analogy, use [bridge](bridge.md) first. The visual must show or explain where the mapping stops.
+[assets/try.html](../assets/try.html) is a working local example: a kitchen timer in seconds that the reader can change, reset and push into an invalid state. Adapt its pattern to the reader's idea. For a practice page, also follow the rules in [teach.md](teach.md).
 
-## Build only the necessary layers
+## Static check
 
-Begin with the smallest complete relationship. For a complicated system, redraw known elements and add one meaningful relationship or part per stage. Keep labels and positions stable so the reader sees what changed. Stop adding frames when they stop teaching; a two-part fact does not need three staged pictures.
+[scripts/check_html.py](../scripts/check_html.py) reads one local HTML file without running, rendering or fetching it. It looks at page structure, the visual element, image descriptions, and anything that would load from elsewhere or send data. Find it from this skill's own folder, the one holding SKILL.md, not from the current working folder.
 
-The first view should communicate the main point without a click. Deeper panels can add actual identifiers, implementation, metrics, assumptions or a failure branch. Map those details back to the visible concept. Do not hide a warning or essential qualification behind an optional disclosure.
+```
+python3 "<skill folder>/scripts/check_html.py" "<page.html>" --json
+```
 
-Use large legible labels, sufficient spacing and direct connections. A central visual is usually better than a wall of equal-weight cards. Avoid tiny node maps, arbitrary animations and decorative statistics. When a picture cannot carry a condition, put a short sentence beside the relevant element.
+From Python, `inspect_file(Path("<page.html>"))` returns the same dictionary without printing.
 
-Mark observed, inferred and unknown relations with words or line patterns, not color alone. Include a useful text equivalent of the visual for readers who cannot see it. That equivalent need not repeat every decorative mark.
+Read the result:
 
-## Construct a standalone artifact
+- `status` is "static checks passed" or "static checks failed".
+- `errors` must be fixed before handing the page over.
+- `warnings` need a look and a reason to keep each one.
+- `limitation` says the check is not exhaustive and does not prove a useful diagram.
+- The exit code is 0 with no errors, even when there are warnings, 1 for failed checks or a file it could not read, and 2 for a wrong command.
 
-[assets/standalone.html](../assets/standalone.html) is a working self-contained example and adaptable starting point. Inspect and replace its topic, labels, explanation, technical depth and limitation. It is not a template whose sample content can be left behind. You may write simpler HTML directly when that better fits the task.
+Report the result as static. Opening the page, using it by keyboard, a screen reader or a print view is delivery evidence. Claim one only if someone actually did it, and say which.
 
-Use semantic headings and a main landmark, an appropriate language, viewport metadata and a real title. Prefer inline CSS/SVG, system fonts and native controls. A promised standalone file must carry its required assets; a neighboring stylesheet or a CDN is a dependency even if it works on your machine. A normal source citation is navigation, not an automatically fetched display asset. Clearly label external source links and never follow or fetch them automatically from the artifact.
-
-A native `details` disclosure often supplies all the interaction needed. Use JavaScript only when changing a variable or stepping a process genuinely teaches the idea. A live API or remote model call is unnecessary for a small deterministic illustration and may introduce costs or private-data exposure.
-
-## Make controls explain something
-
-For each control, define the input, allowed range, expected result and reset state before implementing it. Label units and assumptions. A slider that changes color but not the claimed mechanism is decoration.
-
-Use a simple explicit model. If the model assumes constant arrival rate, unlimited storage or equal task duration, say so. Keep approximation distinct from measured system behavior. Compare at least two hand-computed cases with the displayed result. Test the minimum, maximum and reset. For step controls, check first, intermediate and terminal states and repeated clicks.
-
-Use actual buttons and labels, visible focus, keyboard access and readable feedback. Respect reduced-motion preferences. The explanation should remain understandable when animation is paused or reduced. Never equate a control response with correct logic or learner understanding.
-
-## Inspect what the reader receives
-
-Read [review and tools](../references/review-and-tools.md). For HTML, run the local checker through its documented absolute path. Address structural findings and review warnings. Then open the actual saved file through an available browser, not a different draft.
-
-Inspect a narrow phone-sized viewport and a wide one. Check labels, clipping, line crossings, reading order, scrolling and essential qualifications. Intermediate widths are useful if the layout changes. Do not claim a numeric viewport check unless that viewport was actually set or measured. Keyboard-test controls; inspect their results. Check relevant network behavior if claiming operation without external resources. Static detection is not exhaustive offline proof.
-
-For a rendered image, inspect the pixels. Verify text, arrow direction, legends and cropping against the source. An image tool's completion status is not visual review. For editable formats, test that the promised elements are actually editable; an image embedded in a scene is not an editable diagram. Deliver source alongside rendering when requested and supported.
-
-If the browser or renderer is unavailable, keep the useful authored artifact and perform available structural/content checks. State that rendering or interaction remains unverified. If the requested output cannot be produced, provide an honest partial explanation or plan, not a fake artifact link.
-
-## Repair and finish
-
-Repair a wrong relation before adjusting decoration. If the first view is crowded, remove secondary elements or separate them into another useful stage. If a label needs a paragraph, improve the underlying concept order rather than shrink the font. If a model result is wrong, fix its rule and rerun the affected cases.
-
-Return the actual visual with a brief orientation and material limitation. Do not automatically publish, open external services, generate paid media or create a course. A complete artifact is not proof that the reader learned it; use actual learner evidence only when the task includes that check.
+When the person already has their own HTML audit, use theirs and keep its interface and output. Add this check only if they want it.

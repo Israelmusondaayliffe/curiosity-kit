@@ -1,0 +1,15 @@
+{
+  "schema": "gauntlet-ballot/1",
+  "agreement_sha256": "",
+  "group": "",
+  "duty": "",
+  "reviewer": "",
+  "session": "",
+  "verdict": "unknown",
+  "observations": {
+    "meets-acceptance": {
+      "result": "unknown",
+      "anchors": [{"file": "candidate.md", "sha256": "", "at": ""}]
+    }
+  }
+}

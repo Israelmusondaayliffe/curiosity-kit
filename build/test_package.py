@@ -98,13 +98,12 @@ class PackageGateTests(unittest.TestCase):
                      visual / "video" / "builder" / "assets" / "seedance-25-templates.md"):
             with self.subTest(path=str(path.relative_to(package.REPO))):
                 self.assertFalse(path.exists())
-        catalog = visual / "image" / "references" / "shared" / "patterns" / "brand-design-catalog.md"
-        self.assertNotIn("[VERBATIM]", catalog.read_text(encoding="utf-8"))
         # The excluded nine-template collection must not return under another name.
         excluded = {"34dc9401ca83c14664a0f2744330261344e3c70b6a1217302e5b8914635eedf9"}
         for path in skills.rglob("*.md"):
             with self.subTest(path=str(path.relative_to(package.REPO))):
                 self.assertNotIn(hashlib.sha256(path.read_bytes()).hexdigest(), excluded)
+                self.assertNotIn("[VERBATIM]", path.read_text(encoding="utf-8"))
         for pattern in ("*.mp3", "Virgil*", "LXGW*"):
             with self.subTest(pattern=pattern):
                 self.assertEqual([str(p.relative_to(skills)) for p in skills.rglob(pattern)], [])

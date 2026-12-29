@@ -1,37 +1,135 @@
-# Audit
+# Audit a setup, read-only
 
-Read the current harness and report what is true, what is risky and what needs a decision. Change nothing.
+Use this playbook when the user wants to know which instruction and settings files exist for Claude Code, Codex or an app surface, and how much of each was covered. Secrets are never shown. An audit proves that a file is present. It does not prove that a host loads the file or obeys it.
 
-## Steps
+## 1. Scope every read first
 
-1. Resolve the platform and read its section of [platforms](../references/platforms.md). On Cowork the harness lives in the connected folder, not the sandbox home.
-2. If the harness has its own trusted, already-authorized deterministic check script (a smoke or validation script the workspace contract names), inspect its scope and side effects, then run it when permitted. A source README does not authorize unfamiliar code execution. Each failure is a verified finding with the script output as evidence; do not re-derive by hand what it already proves.
-3. Run the inventory:
+1. List the layers separately for each host:
+   - personal preference (user-said)
+   - persistent global guidance
+   - project instructions
+   - subtree instructions
+   - active session and host settings
+   - enforcement, such as hooks, permissions or policy
+   - prompt wording
+2. Take candidate locations from [../references/hosts.md](../references/hosts.md) for Codex, Claude Code and Antigravity, or from [../references/apps.md](../references/apps.md) for account clients such as ChatGPT, Claude Chat, Cowork, Dot and Duet. A layer with no row in the matching file is **unknown**. Check current official sources only if the user authorizes it. Never guess precedence or cross-account sync.
+3. Pick one root folder per layer, as narrow as possible. A narrow root keeps each file id meaningful.
 
-```text
-python3 scripts/hectl.py audit --platform claude-code|cowork|codex [--home PATH] [--workspace PATH] --output AUDIT.json
+Done when every root has a host, a layer and the user's yes to read it.
+
+## 2. Run the helper
+
+Verify the setup first. Replace the `SKILL_DIR` value with the real folder that holds SKILL.md.
+
+```bash
+SKILL_DIR="/absolute/path/to/harness-engineering"
+H="$SKILL_DIR/scripts/harness.py"
+test -f "$SKILL_DIR/SKILL.md" && test -f "$H" && echo found
+python3 -I -c 'import sys; print(sys.version_info >= (3, 9))'
+python3 -I "$H"
+echo "$?"
 ```
 
-It records the instruction files in load order, each marked `effective` or not (Codex uses one file per directory, `AGENTS.override.md` first; Claude Code loads every `CLAUDE.md` from the filesystem root down to the workspace), with imports; settings and config key names (secret-like names redacted, values never read into the report); hooks and MCP servers, each with the sources it inspected and the ones it did not; skills, plugins with enabled state, agents, commands, scheduled tasks and memory presence. An empty `found` list means nothing was found in the inspected sources, not that the surface is absent; read `not_inspected` before saying so. Its `verified_findings` cover dead imports, dead path references, placeholders, duplicate skill names, a missing folder contract and an empty chain. Date or named path templates (`YYYY-MM-DD`, `{name}`) are not reported as missing files. A single-segment reference such as `/contract-check` is resolved against the host's commands and skills; an unknown one is an `unverified-command-reference`, not a dead path. With `--platform auto`, the command refuses to guess when both Claude Code and Codex are installed and nothing says which one is running.
+The expected output is `found`, then `True`, then the usage line, then `2`. Any other output means the helper is absent or unsupported here. In that case, say so and offer the manual path below.
 
-   Static audit reports configuration, not runtime. Add `--readiness` for opt-in runtime checks, each reported as pass, fail or unknown:
-   - **Native hooks.** With `--native-hooks` on Codex, it reads `codex app-server` hooks/list for the selected home only. An enabled, unmanaged hook that is not trusted fails. Enabled hooks that are byte-identical, or that come from the same plugin installed from two sources, fail. Hooks from different sources sharing an event are unknown, because overlapping purpose cannot be ruled out. A malformed or unavailable listing is unknown. Claude Code has no supported trust reader, so its hook status is always unknown.
-   - **Registry.** `--registry FILE` checks for repeated section headings. On Claude Code it also lists scheduled-task folders the registry does not name. That listing is inventory only (unknown), because a folder may be paused history. Native enabled, paused and permission-mode state stays unknown.
-   - **Routine.** `--routine-state FILE` passes only when the last run completed with zero failures and its receipt matches this host and home: dry-run mode, complete status, no stop reason, no unverified checks, and an empty `deleted` list. A success without that receipt fails.
+```bash
+python3 -I "$H" audit --root "$ROOT"
+```
 
-   Output is allowlisted and the native listing is time-bounded (`--readiness-timeout`). A readiness pass is evidence about the selected home at that moment, not proof of native event delivery; that needs the acceptance sequence in [verification](verification.md).
-4. Read instruction files and prose directly, but take settings, config, env and credential files only from the report: never print their raw contents. Then read what the script cannot judge: conflicting instructions between layers, duplicated ownership of one job, stale paths described in prose, hooks or permissions nobody reviewed, assumptions ported from another platform, and claims with no evidence behind them.
-5. Run the over-constraint pass from [context subtraction](context-subtraction.md) on the chain. Prioritize findings by source-backed impact and risk, not scanner category or model-generation claims.
-6. Classify each finding by layer (information, execution, feedback; see [architecture](../references/architecture.md)) and by kind: verified fact, inferred risk, or decision for the user.
+`--max-files N` is optional. N runs from 1 to 5000, and the default is 200. The root must be a real folder, with no symlink and no `..` anywhere in its path. On macOS, use `/private/tmp`, not `/tmp`.
 
-Stay read-only for the whole audit. Do not run `hectl cleanup`, `apply` or `run` here, even as a dry run: a cleanup dry run writes its receipt inside the home. Record stale data as a finding and leave the dry run to [maintenance](maintenance.md).
+Exit codes:
+- 0: results printed.
+- 2: usage error. This includes an N outside 1 to 5000.
+- 3: unsupported root. The path has a symlink or `..`, or the root is not a plain, readable directory. Ask the user for the real folder. Never audit through a link.
+- 4: operating-system error. Nothing further ran. Report the audit as **blocked**.
 
-Before a new build, use [research](research.md) to resolve design-changing uncertainty and [interview](interview.md) to confirm the remaining user decisions. A settled narrow change can reuse those answers; a broad build cannot skip its substantive discovery.
+**Throwaway example.** Run it only with the user's go-ahead to run commands. If the first line does not print `ready`, stop.
 
-## Output
+```bash
+W="$(mktemp -d)" && W="$(cd "$W" && pwd -P)" && echo ready
+mkdir "$W/demo"
+printf '# rules\nuse tabs\n' > "$W/demo/AGENTS.md"
+printf 'model = "x"\n' > "$W/demo/config.toml"
+python3 -I "$H" audit --root "$W/demo"
+rm -r "$W"
+```
 
-`AUDIT.json` plus a short gap summary: verified facts first, then risks, then decisions needed. Never include credential values or private connector content.
+Expected output after `ready`:
 
-## Promote repeats
+```
+{"class": "instructions", "id": "f1", "keys": 0, "lines": 2, "secret_like": 0}
+{"class": "settings", "id": "f2", "keys": 1, "lines": 1, "secret_like": 0}
+{"coverage": {"capped": false, "files": 2, "links": 0, "not_observed": 0, "read": 2, "special": 0, "unlisted_dirs": 0}}
+```
 
-A finding class seen in two or more audits belongs in the harness's own check script, not in a longer checklist. When the fix is deterministically checkable (registry parity, scope drift, version drift, dead references, output hygiene), propose the script addition as the fix. A harness with no check script gets one as its first proposed fix.
+The last line deletes only the throwaway folder.
+
+## 3. Read the result
+
+Read the output in this order.
+
+1. **Coverage line.** The audit is complete only when the exit code is 0, `capped` is false, and `not_observed`, `links`, `special` and `unlisted_dirs` are all 0. Otherwise the audit is **partial**. Name each non-zero count.
+   - `capped: true` means files past the first N, in walk order, were never listed.
+   - To fix a capped audit, narrow the root or raise `--max-files`.
+2. **`not_observed` rows.** Each row gives one reason: `unreadable`, `not-regular`, `oversize`, `binary` or `not-utf8`. Such a file is unseen. It is not empty.
+3. **Secret flags.** A file with `secret_like` above 0 stays out of the chat. The test is a pattern match:
+   - It flags harmless words such as "author" or "key", and any run of 32 or more characters, such as a hash.
+   - It misses short secrets that carry no keyword.
+   - So a count of 0 is not proof that the file holds no secret.
+4. **Class and keys.** Class comes from the file name only:
+   - `.md` and `.mdc` files are "instructions".
+   - `.json`, `.jsonc`, `.toml`, `.yaml`, `.yml`, `.ini`, `.cfg`, `.conf` and `.env` names are "settings".
+   - Anything else is "other".
+
+   `keys` counts lines shaped like `name:` or `name =`. Prose lines such as "Note:" count too. These counts describe shape. They never reveal a setting's value.
+5. **File ids.** No names are printed, and ids follow walk order:
+   - Within a folder, names are sorted by character code, so uppercase comes before lowercase.
+   - A folder's files come before its subfolders.
+   - Links and special files get no id.
+
+   If the user needs names, they list the root in their own terminal and keep that list out of the chat. Leave unattributed any id you cannot match to a file.
+
+## 4. Check effect separately
+
+- Use a host's own status view only when you have observed it in this client, or a current official page documents it for this client. Say which of the two applies.
+- Otherwise use a harmless probe:
+  1. Open a fresh session.
+  2. Ask one question whose answer depends on the rule.
+  3. Compare the reply with what the rule requires.
+- Label the result **seen-in-host**. A probe that was not run leaves the effect **unknown**.
+- **Mirror or owner.** Two copies are identical when their content hashes match. Compare them in the user's terminal with `shasum -a 256 < FILE` on macOS, or `sha256sum < FILE` on Linux, which print only the hash. Which copy is the owner is decided by what the host loads (seen-in-host) or by what the user says (user-said), never by the hash.
+
+## 5. Report
+
+Give one table per host with these columns:
+- layer
+- file id with lines and keys (file-read)
+- coverage
+- effect (seen-in-host, or unknown)
+
+End with **verified**, **partial** or **blocked**, and name every unknown. **Verified** covers presence and full coverage only. It never covers effect.
+
+## Manual path (no helper)
+
+Use this path only when the helper is absent or the setup check fails, and only after the user approves the manual route. The user runs it in their own terminal, once for each file, and counts every file in each root. Only counts come back to the chat. A link or a non-regular file is reported as `skipped` and never read.
+
+```bash
+if test -L "$F" || ! test -f "$F"
+then echo skipped
+else wc -l < "$F"; grep -cE '^[[:space:]]*[A-Za-z0-9_.-]+[[:space:]]*[:=]' < "$F"; grep -ciE 'secret|token|passw|api.?key|private|credential|bearer|auth|cookie' < "$F"
+fi
+```
+
+Any skipped file, or any file that was not counted, makes the audit **partial**.
+
+## Limits
+
+The helper cannot see any of these:
+- host settings outside the root
+- environment variables, launch flags or managed policy
+- files over 1 MiB, binary files or files that are not UTF-8
+- files past the `--max-files` cap
+- the content behind a link
+
+Each of these stays **unknown** until it is observed.

@@ -1,6 +1,24 @@
 {
-  "loopkit": {
-    "PreCompact": [{"matcher": "^(manual|auto)$", "hooks": [{"type": "command", "command": "python3 \"${PLUGIN_ROOT}/skills/loopkit/scripts/loopkit_hook.py\" pre-compact --host codex", "timeout": 10}]}],
-    "SessionStart": [{"matcher": "^(startup|resume|compact)$", "hooks": [{"type": "command", "command": "python3 \"${PLUGIN_ROOT}/skills/loopkit/scripts/loopkit_hook.py\" session-start --host codex", "timeout": 10}]}]
+  "agent-ops": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/skills/agent-ops/scripts/agentops.py\" hook session-start --host codex"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/skills/agent-ops/scripts/agentops.py\" hook pre-compact --host codex"
+          }
+        ]
+      }
+    ]
   }
 }

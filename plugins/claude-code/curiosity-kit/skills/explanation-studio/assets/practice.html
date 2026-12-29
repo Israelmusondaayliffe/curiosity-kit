@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A library print card</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #12211b;
+  --green: #0b4f3c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f1f6f3;
+  color: var(--ink);
+  font: 1.125rem/1.55 "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem);
+}
+.label { margin: 0 0 1rem; color: var(--green); font-size: .95rem; font-weight: 600; }
+h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+}
+.scene { display: grid; gap: 1.75rem; margin: 2.5rem 0; }
+figure { margin: 0; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { margin-top: .75rem; font-size: 1rem; }
+.situation p { max-width: 32rem; margin: 0 0 1rem; font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.45; }
+.question {
+  max-width: 22ch;
+  margin: 0;
+  padding-top: 1.5rem;
+  font-size: clamp(1.7rem, 6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.015em;
+}
+.ask { border-top: 4px solid var(--green); }
+@media (min-width: 48rem) {
+  .scene { grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: center; }
+}
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  main { max-width: none; padding: 0; }
+  h1 { max-width: none; font-size: 28pt; }
+  .scene { display: block; margin: 16pt 0; }
+  figure { max-width: 11cm; margin-bottom: 14pt; }
+  .question { max-width: none; font-size: 20pt; }
+  figure, .ask { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="label">Synthetic example</p>
+  <h1>A library print card</h1>
+  <div class="scene">
+    <figure>
+      <svg viewBox="0 0 320 190" role="img" aria-label="A print card showing 40 pages left, beside a document of 13 pages that has not been printed yet." font-family="Avenir Next, Avenir, Segoe UI, Helvetica Neue, Arial, sans-serif">
+        <rect x="2" y="34" width="190" height="122" rx="12" fill="#0b4f3c"/>
+        <text x="18" y="60" font-size="16" fill="#ffffff">Print card</text>
+        <text x="18" y="118" font-size="60" font-weight="700" fill="#ffffff">40</text>
+        <text x="18" y="142" font-size="16" fill="#ffffff">pages left</text>
+        <path d="M214 14h76l24 24v138h-100z" fill="#ffffff" stroke="#12211b" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M290 14v24h24" fill="none" stroke="#12211b" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M228 52h70M228 64h70M228 76h44" fill="none" stroke="#12211b" stroke-width="2"/>
+        <text x="228" y="126" font-size="40" font-weight="700" fill="#12211b">13</text>
+        <text x="228" y="148" font-size="16" fill="#12211b">pages</text>
+      </svg>
+      <figcaption>Before printing: the card shows 40 pages left, and the document has 13 pages.</figcaption>
+    </figure>
+    <div class="situation">
+      <p>Your library print card shows 40 pages left. Each page you print uses one.</p>
+      <p>You print one 13-page document, and every page comes out.</p>
+    </div>
+  </div>
+  <div class="ask">
+    <p class="question">What number does the card show now?</p>
+  </div>
+</main>
+</body>
+</html>
