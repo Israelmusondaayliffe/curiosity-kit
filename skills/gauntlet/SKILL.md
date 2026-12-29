@@ -1,6 +1,6 @@
 ---
 name: gauntlet
-description: Rescues an important outcome that still fails after capable people have stopped seeing why. It improves the outcome through fresh blind critics and, on request, reaches an independent verdict on the actual artifacts. Runs only when called by name or through an authorized handoff.
+description: Rescues an important outcome that still fails after capable people have stopped seeing why. It improves the outcome through fresh blind critics and, on request, reaches an independent verdict on the actual artifacts. Runs only when the user launches it with the host's Gauntlet command.
 disable-model-invocation: true
 ---
 
@@ -14,7 +14,7 @@ Every report answers three questions, each with an anchor the owner can open:
 
 ## Selection
 
-Run only when the owner names Gauntlet, in plain words or by either command, or when an authorized handoff names it. Talking about Gauntlet selects nothing. Ordinary coordination goes to Agent Ops. Host setup goes to Harness Engineering.
+Run only when the user launches Gauntlet with `$gauntlet` in Codex or `/curiosity-kit:gauntlet` in Claude Code. Saying the name, talking about Gauntlet or receiving a handoff starts nothing. After launch, use any authorized handoff information as context for the job. Ordinary coordination and general run tracking go to Agent Ops, which builds an operating graph only when the user explicitly asks for one. Host setup goes to Harness Engineering.
 
 ## Modes
 
@@ -67,7 +67,7 @@ Send any outcome goal, even a one-sentence goal, to the loop. Until work is auth
 | A critic sent and its return validated | [dispatch](playbooks/dispatch.md) |
 | A check on prose, research, software, stills, film, audio, slides, strategy, brand, prompts or mixed work | [inspect](playbooks/inspect.md) |
 | A formal pass, fail or blocked call | [verdict](playbooks/verdict.md) |
-| To continue, schedule, see status or audit a run | [resume](playbooks/resume.md) |
+| Read-only status or an audit of the current Gauntlet run, or, as authorized, continuing, scheduling or changing that run. Other runs go to Agent Ops | [resume](playbooks/resume.md) |
 | A named read-only advisor the user selects | [advise](playbooks/advise.md) |
 | An earlier method by name: LoopKit, ProofLoop, Operating Graph or Loop Observatory | [lineage](references/lineage.md) |
 
