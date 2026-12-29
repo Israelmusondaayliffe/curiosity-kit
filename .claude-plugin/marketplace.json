@@ -9,5 +9,6 @@
       "source": "./plugins/claude-code/curiosity-kit",
       "description": "Curiosity Kit, the ever-curious: 22 skills for Codex and Claude Code."
     }
-  ]
+  ],
+  "description": "Curiosity Kit offers 22 skills for research, writing, software, creative work and project coordination."
 }
