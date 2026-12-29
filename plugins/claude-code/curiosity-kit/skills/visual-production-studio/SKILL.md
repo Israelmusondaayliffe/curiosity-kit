@@ -119,4 +119,6 @@ A helper's pass is structural evidence. It approves and authorizes nothing.
 - **Gauntlet.** Independent review runs only when the user asks for it. Report its verdict as returned. When it is unavailable, say so and offer a local review marked not independent.
 
 ## Production tools
+The route that owns the final artifact stays the single owner of the brief, and these production playbooks are local execution aids opened only for runs the user authorized.
+
 Use [timed captions](playbooks/produce-captions.md), [motion and overlays](playbooks/produce-motion.md), [story and capture](playbooks/produce-story.md) or [assets and delivery checks](playbooks/produce-delivery.md) for that job. Confirm source rights, an empty output area, the runtime and the exact permissions first. Running a check grants no upload, subscription, registration or publish rights. Resolve the executable from the [tool index](references/tools.md) before acting. Look up an earlier engine or operation in [model and method routing](references/models.md).

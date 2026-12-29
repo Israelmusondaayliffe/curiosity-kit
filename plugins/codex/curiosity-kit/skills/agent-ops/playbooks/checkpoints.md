@@ -9,11 +9,12 @@ python3 -I -B scripts/loopkit.py validate <contract>
 python3 -I -B scripts/loopkit.py init <contract> --run <run> --workspace <workspace>
 python3 -I -B scripts/loopkit.py status <run>
 python3 -I -B scripts/loopkit.py run-unit <run> --expected-generation <N> --execute
-python3 -I -B scripts/loopkit.py check <run> --expected-generation <N> --unit <unit> --execute
 python3 -I -B scripts/loopkit.py finish <run> --expected-generation <N>
 ```
 
-For a new contract start with [the example](../assets/contract-example.json). Review all commands and write boundaries first. For judgment evidence use a filled [review note](../assets/review-note.json). For an existing run, skip `validate` and `init`. Take `<N>` from the latest `status`. Run a unit inline or through one worker at most. The owner reads that worker's return before `check`.
+For a new contract start with [the example](../assets/contract-example.json). Review all commands and write boundaries first. For judgment evidence use a filled [review note](../assets/review-note.json). For an existing run, skip `validate` and `init`. Before each mutating command, take a fresh `<N>` from the latest `status`. `run-unit` runs the unit's action and its checks, so do not follow it with `check`. Inspect the captured outputs, satisfy the judgments, then `finish` the current unit. Run a unit inline or through one worker at most. The owner reads that worker's return before `finish`.
+
+To check current work without running actions, use `check <run> --expected-generation <N> --execute` without `--unit`. Pass `--unit <unit>` only to recheck a committed unit while the run is still active. Do not resume or execute a terminal run. If an effect is uncertain, follow Interrupted effect before attempting more work.
 
 ## Schedule
 
