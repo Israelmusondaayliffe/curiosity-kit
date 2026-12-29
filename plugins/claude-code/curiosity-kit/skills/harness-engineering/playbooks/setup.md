@@ -2,6 +2,16 @@
 
 Use this guide when someone wants a working AI setup built around their real work, starting from little or nothing. It ends with a proposal the person can accept or reject item by item. Writing and checking happen afterwards, through the routes in Hand over.
 
+## Optional routing
+
+Use this section alone when the person asks to route Curiosity Kit work through Chief of Staff. Skip the setup interview for this request. For other jobs skip this section. Chief needs no rule, so manual use always remains through `$chief-of-staff` in Codex or `/curiosity-kit:chief-of-staff` in Claude Code, in the form the local namespace shows.
+
+```text
+Optional Curiosity Kit routing. Answer simple questions directly, without Chief. A mention, quote or denial selects nothing. For a direct request to use one available skill, open its SKILL.md and follow it. For substantial mixed, open-ended or recurring work, open the installed Curiosity Kit Chief of Staff SKILL.md, then each relevant specialist's SKILL.md and needed procedures, and apply them to the real work. Naming a skill is not applying it. For every route, only the user's own host command unlocks a user-only skill. Never open one by path to get around that limit. This rule grants no permission.
+```
+
+Codex reads a project AGENTS.md and Claude Code reads a project CLAUDE.md. Never presume which file wins when both exist. Setup needs only the one client in use. Within the authorized scope only, read the instructions in effect, including anything that shadows the chosen home, and check for duplicates or conflicting owners. If an equivalent rule applies, say so and stop, adding no duplicate or global default. Show any conflict and let the person choose. Confirm the backup or proof of absence against the original before writing. Show the exact text, the one scope and its undo, then write only after approval. A refusal ends setup with zero file changes. Follow Writes in [../SKILL.md](../SKILL.md). In a fresh session inside that scope, confirm through actual reads that the rule persists, that Chief and then a real specialist open, that a named skill opens its own entry, that a simple question bypasses both, and that this rule stays out of a separate session outside the chosen scope. On undo, confirm in a fresh session that the rule no longer loads.
+
 ## Pick the starting point
 
 Take the first case that fits.

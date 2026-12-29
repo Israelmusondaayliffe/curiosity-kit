@@ -13,6 +13,7 @@ Answer a quick question directly, in plain words, with no playbook. Open a file 
 
 | The person says something like | Read |
 |---|---|
+| "route my mixed or recurring work through Chief of Staff", "add the Curiosity Kit routing rule" | [playbooks/setup.md](playbooks/setup.md#optional-routing) |
 | "set me up", "design my setup", "give me a first working profile" | [playbooks/setup.md](playbooks/setup.md) |
 | "grill me", "interview me about this" | [playbooks/grill.md](playbooks/grill.md) |
 | "why is my rule ignored", "which instruction wins", "it works in one app but not the other" | [playbooks/locate.md](playbooks/locate.md) |

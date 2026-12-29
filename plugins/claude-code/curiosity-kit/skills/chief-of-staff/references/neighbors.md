@@ -76,6 +76,8 @@ For the bakery that chose a second shift, `outcome-engine` carries the change th
 
 First check whether the owner is absent, switched off, refused or only hidden, and report the one you observed. If you observed none of these, the state is unknown. Say so, and for a user-only owner give its command instead of a fallback. A refusal is final for that route.
 
+Shape the fallback from that owner's row above. Its handoff cell becomes your own check, and its near miss marks where you stop.
+
 Then tell the user which slice is affected, what you can still do with ordinary skills, and what that leaves unproved. Label the fallback as your own work. Do not recreate the owner's procedure from memory, use its name on the result or claim its checks. Finish the slices that do not depend on it.
 
 > "Charts and Reports isn't installed here. I recalculated the rate and rewrote the alt text myself. I haven't run that skill's checks, and I couldn't view the finished graph."
