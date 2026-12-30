@@ -1,0 +1,193 @@
+{
+  "ledger": "Gauntlet operator ledger",
+  "read_me": [
+    "One ledger per job, kept as a working copy at the exact path in paths.ledger_path inside the job's authorized workspace. The blank template in the skill's assets is never filled or edited.",
+    "Only the writer named below edits the working copy; helpers send requests to that writer. Opinion, plan, verify-only and status never write here; they return would-be rows in the reply. A verify-only session may instead write a fresh review ledger at its own expressly granted exact path, never this copy.",
+    "This is an operator record. It is not a ballot or an agreement: keep it outside every ballot folder and agreement folder. The verdict check does not read it.",
+    "Nothing written here grants permission, approval, consent or identity. Those come from the host conversation and are only recorded here, with an anchor. One authority row can grant several actions under one owner_words_anchor.",
+    "Every array holds rows. Append rows; never edit or delete one. A new state or a correction is a new row with the same id (decisions name supersedes_seq); the latest row for an id is current.",
+    "The job, writer, seat, allowance, paths and questions blocks hold current values, updated only by the writer.",
+    "Write amounts as plain decimals in the allowance unit. Each cost and each span of time enters the allowance once. Write unknown where a value cannot be established and add it to unknowns.",
+    "paths.writable lists the product write grants that Writes in SKILL.md governs. paths.ledger_path is the exact ledger file, alone in its folder and outside every paths.operator_scratch_dirs entry. paths.operator_scratch_dirs takes new operator files only; panel agreement, ballot, reply and export files go only to their own frozen-bar locations. Nothing under paths.protected is written, deleted or replaced, and protection grants no read; reads need explicit read scope.",
+    "bar_path and bar_sha256 pin the human-readable bar file. A loop with no panel leaves agreement_path and agreement_sha256 empty and uses the bar alone.",
+    "The ledger never records its own digest. Its sha256 goes in the reply and in the handoff prompt.",
+    "Procedures: playbooks/resume.md and playbooks/diagnose.md."
+  ],
+  "job": {
+    "job_id": "",
+    "predecessor_job_id": "",
+    "predecessor_spent": "",
+    "outcome": "",
+    "acceptance_owner": "",
+    "lead": "",
+    "state": "",
+    "agreement_path": "",
+    "agreement_sha256": "",
+    "bar_path": "",
+    "bar_sha256": ""
+  },
+  "writer": {
+    "identity": "",
+    "host_session": "",
+    "since": "",
+    "set_by_decision_seq": ""
+  },
+  "seat": {
+    "host": "",
+    "host_version": "",
+    "model_confirmed": "",
+    "effort_confirmed": "",
+    "observed_on": "",
+    "observed_where": ""
+  },
+  "authority": [],
+  "allowance": {
+    "unit": "",
+    "limit": "",
+    "spent": "",
+    "reserved": "",
+    "unknown_cost": [],
+    "remaining": "",
+    "time_limit": "",
+    "time_spent": "",
+    "attempt_limit": "",
+    "attempts_used": ""
+  },
+  "paths": {
+    "workspace_root": "",
+    "ledger_path": "",
+    "writable": [],
+    "protected": [],
+    "operator_scratch_dirs": [],
+    "read_only_inputs": [],
+    "ballot_dirs": [],
+    "exports_dir": ""
+  },
+  "questions": {
+    "asked": "",
+    "invited_limit": "",
+    "state": ""
+  },
+  "schedules": [],
+  "reservations": [],
+  "effects": [],
+  "iterations": [],
+  "generations": [],
+  "decisions": [],
+  "unknowns": [],
+  "stops": [],
+  "row_templates": {
+    "authority": {
+      "at": "",
+      "mode": "plan | opinion | verify-only | approved work | resume | status",
+      "granted": [],
+      "excluded": [],
+      "owner_words_anchor": "",
+      "recorded_by": ""
+    },
+    "reservation": {
+      "reservation_id": "",
+      "for": "",
+      "requested_by": "",
+      "amount": "",
+      "requested_at": "",
+      "recorded_at": "",
+      "state": "open | committed | released | unknown",
+      "committed_cost": "",
+      "settled_by_effect": ""
+    },
+    "effect": {
+      "effect_id": "",
+      "kind": "dispatch | write | send | publish | charge | scheduled run",
+      "identity_key": "",
+      "destination": "",
+      "reservation_id": "",
+      "started_at": "",
+      "label": "pending | confirmed | absent | unknown",
+      "evidence_anchor": "",
+      "checked_at": "",
+      "checked_in_fresh_process": "yes | no"
+    },
+    "iteration": {
+      "n": "",
+      "generation": "",
+      "piece": "",
+      "change": "",
+      "check": "",
+      "result": "",
+      "cost": "",
+      "reservation_id": "",
+      "at": ""
+    },
+    "generation": {
+      "generation": "",
+      "target": "",
+      "agreement_sha256": "",
+      "bar_sha256": "",
+      "inputs": [
+        {
+          "path": "",
+          "sha256": ""
+        }
+      ],
+      "state": "current | stale",
+      "pieces": [
+        {
+          "piece": "",
+          "state": "current | stale | unaffected | lineage unknown",
+          "evidence": ""
+        }
+      ],
+      "criticism_anchors": [],
+      "resolution_anchors": [],
+      "diagnosis_anchor": "",
+      "export_path": "",
+      "export_verdict": "",
+      "recheck_result": "",
+      "proof_level": ""
+    },
+    "decision": {
+      "seq": "",
+      "at": "",
+      "by": "",
+      "decision": "",
+      "owner_words_anchor": "",
+      "supersedes_seq": ""
+    },
+    "unknown": {
+      "id": "",
+      "what": "",
+      "mandatory": "yes | no",
+      "blocks": "",
+      "resolve_by": ""
+    },
+    "schedule": {
+      "schedule_id": "",
+      "at": "",
+      "state": "active | revoked | expired | shut down | shutdown not possible",
+      "consent_anchor": "",
+      "consented_by": "",
+      "host_scheduler": "",
+      "host_entry_id": "",
+      "cadence": "",
+      "scheduled_mode": "status | resume",
+      "allowance_per_run": "",
+      "expires": "",
+      "evidence_anchor": "",
+      "recorded_by": ""
+    },
+    "stop": {
+      "stop_id": "",
+      "at": "",
+      "state": "stopped | exhausted | terminated",
+      "reason": "",
+      "owner_words_anchor": "",
+      "last_reviewer": "",
+      "last_reviewer_cost": "",
+      "last_reviewer_cost_state": "committed | reserved",
+      "unsettled_reservations": [],
+      "unsettled_effects": [],
+      "recorded_by": ""
+    }
+  }
+}

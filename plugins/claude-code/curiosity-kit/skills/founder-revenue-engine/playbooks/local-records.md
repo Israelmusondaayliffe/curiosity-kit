@@ -1,0 +1,2 @@
+## Existing revenue reports
+Use revenue_report.py when you have a revenue input file from earlier work. Run revenue_report.py check on the input first. Fix what it reports in the input, not in a rendered copy. Run revenue_report.py render with the input and a new output path only after check is clean. New reports use report.py. Check the rendered report by tracing each count, price and cash figure back to the dated evidence in the input. A meeting, draft or commitment in the report is not revenue unless the input records payment.

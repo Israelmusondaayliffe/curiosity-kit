@@ -1,426 +1,170 @@
 {
-  "title": "The Last Key",
-  "brief": "At the last ferry departure, a booth keeper must choose whether to surrender the key that ends her shift.",
+  "title": "Under the Comb",
+  "brief": "A woman brings a silent music box to a repairer. He finds a note inside and hands the box back unrepaired.",
   "formula": {
-    "blocks": [
-      "scene_context",
-      "references",
-      "location_map",
-      "first_frame",
-      "format",
-      "optics",
-      "camera",
-      "action",
-      "physics",
-      "lighting",
-      "audio",
-      "acting",
-      "style",
-      "quality",
-      "constraints",
-      "technical"
-    ],
     "descriptor_policy": "verbatim",
-    "style_constant": "Muted rust and green, tactile canvas and worn brass; restrained contrast and patient framing."
+    "style_constant": "Muted 16 mm colour film, soft halation on window highlights, natural skin texture.",
+    "silence_rule": "A character without a line keeps lips closed; the room carries only its own sounds.",
+    "blocks": ["scene_context", "references", "location_map", "first_frame", "format", "optics", "camera", "action", "physics", "lighting", "audio", "acting", "style", "quality", "constraints", "technical"]
   },
   "assets": [
-    {
-      "id": "mara-dry",
-      "identity": "mara",
-      "state": "dry",
-      "parent": null,
-      "kind": "character",
-      "tag": "@mara-dry",
-      "descriptor": "Mara wears a rust canvas jacket with a square brass clasp.",
-      "version": 1,
-      "voice": "A low, dry voice; deliberate consonants and a short breath before each line.",
-      "behavior": "She steadies loose objects before answering."
-    },
-    {
-      "id": "iven",
-      "identity": "iven",
-      "state": "waiting",
-      "parent": null,
-      "kind": "character",
-      "tag": "@iven",
-      "descriptor": "Iven wears a charcoal apron with a stitched white corner.",
-      "version": 1,
-      "voice": "A light, close voice with an even pace and soft final consonants.",
-      "behavior": "He keeps his hands open whenever he asks for something."
-    },
-    {
-      "id": "key-held",
-      "identity": "key",
-      "state": "held",
-      "parent": null,
-      "kind": "prop",
-      "tag": "@key-held",
-      "descriptor": "A flat brass key with one triangular notch.",
-      "version": 1
-    },
-    {
-      "id": "key-table",
-      "identity": "key",
-      "state": "on-table",
-      "parent": "key-held",
-      "kind": "prop",
-      "tag": "@key-table",
-      "descriptor": "A flat brass key with one triangular notch, resting flat on the table.",
-      "version": 1
-    },
-    {
-      "id": "booth",
-      "identity": "booth",
-      "state": "night",
-      "parent": null,
-      "kind": "location",
-      "tag": "@booth",
-      "descriptor": "A narrow ferry ticket booth with a green counter and a round clock.",
-      "version": 1
-    }
+    {"id": "nadia", "identity": "nadia", "state": "coat_on", "parent": null, "kind": "character", "tag": "@nadia", "descriptor": "woman in her forties, cropped grey hair, mustard wool coat buttoned to the collar, silver ring on her left thumb", "version": 1, "voice": "low unhurried alto with a slight rasp", "behavior": "holds her own elbows while she waits"},
+    {"id": "bram", "identity": "bram", "state": "at_bench", "parent": null, "kind": "character", "tag": "@bram", "descriptor": "man in his sixties, round wire spectacles pushed up on his forehead, rolled navy shirtsleeves, pale burn scar across the back of his right hand", "version": 1, "voice": "soft baritone with clipped consonants", "behavior": "taps the bench twice before he decides"},
+    {"id": "box_closed", "identity": "music_box", "state": "closed", "parent": null, "kind": "prop", "tag": "@box-closed", "descriptor": "walnut music box the size of a paperback, brass winding key at one end, lid shut, scuffed front left corner", "version": 1},
+    {"id": "box_open", "identity": "music_box", "state": "open", "parent": "box_closed", "kind": "prop", "tag": "@box-open", "descriptor": "walnut music box the size of a paperback, brass winding key at one end, lid raised on its hinge, brass comb showing, folded yellow slip wedged under the comb, scuffed front left corner", "version": 1},
+    {"id": "workshop", "identity": "workshop", "state": "late_sun", "parent": null, "kind": "location", "tag": "@workshop", "descriptor": "narrow clock-repair workshop, long oak workbench dividing customer side from work side, pegboard of hand tools on the work-side wall, one west window", "version": 1}
   ],
   "scenes": [
     {
-      "id": "booth-night",
-      "title": "The counter at closing",
-      "dramatic_question": "Will Mara give up the key when leaving means abandoning her post?",
-      "prose": "The clock ticks past closing. Iven holds out his hand. Mara braces the key in her palm.\n\nIVEN: The last boat is waiting.\n\nMara covers the notch with her thumb. She lays the key on the counter.\n\nMARA: Then let it wait.\n\nIven pulls his hand back. The key stays between them.",
-      "location": "booth",
+      "id": "s1",
+      "title": "The Slip",
+      "dramatic_question": "Will Bram fix the box, or give Nadia what it was hiding?",
+      "prose": "Nadia sets the silent music box on Bram's bench and tells him when it stopped. Bram lifts the lid and finds a folded slip under the comb. He holds still, then turns the box to face her instead of repairing it.",
+      "location": "workshop",
       "geography": {
-        "text": "The green counter is frame-left. The round clock is frame-right, 2 metres from the counter. The doorway is 1 metre behind the counter.",
-        "landmarks": [
-          "green counter",
-          "round clock",
-          "doorway"
-        ],
-        "camera_side": "Camera remains on the doorway side of the counter\u2013clock axis.",
-        "reverse_rule": "Reverse from the same doorway side; keep counter frame-left and clock frame-right."
+        "text": "The long oak workbench runs away from camera, with the customer side on its left and the work side on its right; the pegboard is on the work-side wall and the window is at the near end, behind camera.",
+        "landmarks": ["workbench", "pegboard", "window"],
+        "camera_side": "window end of the workbench",
+        "reverse_rule": "Every reverse stays at the window end: the customer side holds frame left and the work side holds frame right."
       },
       "shots": [
         {
-          "id": "s1",
-          "purpose": "Establish the distance before the last crossing closes.",
-          "duration": 1,
+          "id": "sh01",
+          "purpose": "Establish the bench, both people and the closed box before the lid opens.",
+          "duration": 6,
           "active": [
-            {
-              "asset": "mara-dry",
-              "version": 1,
-              "role": "identity"
-            },
-            {
-              "asset": "iven",
-              "version": 1,
-              "role": "identity"
-            },
-            {
-              "asset": "key-held",
-              "version": 1,
-              "role": "prop-state"
-            },
-            {
-              "asset": "booth",
-              "version": 1,
-              "role": "geography"
-            }
+            {"asset": "workshop", "version": 1, "role": "geography"},
+            {"asset": "nadia", "version": 1, "role": "identity"},
+            {"asset": "bram", "version": 1, "role": "identity"},
+            {"asset": "box_closed", "version": 1, "role": "prop-state"}
           ],
           "first_frame": [
-            {
-              "asset": "mara-dry",
-              "landmark": "green counter",
-              "distance_m": 0.2,
-              "frame_side": "left",
-              "gaze": "toward Iven"
-            },
-            {
-              "asset": "iven",
-              "landmark": "round clock",
-              "distance_m": 0.5,
-              "frame_side": "right",
-              "gaze": "toward Mara"
-            },
-            {
-              "asset": "key-held",
-              "landmark": "green counter",
-              "distance_m": 0.2,
-              "frame_side": "left",
-              "gaze": "flat orientation toward the counter edge"
-            }
+            {"asset": "nadia", "landmark": "workbench", "distance_m": 0.4, "frame_side": "left", "gaze": "down at the box in her hands"},
+            {"asset": "bram", "landmark": "workbench", "distance_m": 0.3, "frame_side": "right", "gaze": "down at the bench in front of him"},
+            {"asset": "box_closed", "landmark": "workbench", "distance_m": 0.2, "frame_side": "left", "gaze": "key end pointing frame right"}
           ],
-          "format": "Single continuous shot; widescreen.",
-          "optics": "35 mm equivalent, eye-level perspective.",
-          "camera": "Locked wide.",
+          "format": "16:9, 24 fps, 6 s",
+          "optics": "35 mm spherical at f/4, both faces sharp",
+          "camera": "locked off at 1.4 m at the window end, looking along the bench",
           "beats": [
-            {
-              "start": 0,
-              "end": 1,
-              "action": "The camera holds wide as Mara braces the key against her palm and Iven holds out one hand."
-            }
+            {"start": 0, "end": 1.5, "action": "Nadia lowers the closed box onto the bench between them. Bram looks up from the bench to Nadia."},
+            {"start": 1.5, "end": 4.75, "action": "Nadia speaks with both palms resting on the lid. Bram listens with his hands still."},
+            {"start": 4.75, "end": 6, "action": "Bram draws the closed box to his side of the bench. He hooks both thumbs under the front edge of the lid."}
           ],
-          "physics": "Hands retain five fingers. The key keeps its rigid shape and falls only when unsupported.",
-          "light": {
-            "source": "the practical counter lamp",
-            "motivation": "The shaded lamp casts a single soft-edged shadow across the counter."
-          },
-          "dialogue": [],
-          "acting": {
-            "mara-dry": "Her thumb presses the notch; her jaw stays still.",
-            "iven": "His open hand stops at the counter edge; his eyes follow her fingers."
-          },
-          "quality": "Coherent hands, key geometry and stable facial identity.",
-          "constraints": [
-            "Eyes follow the scene partner.",
-            "The key retains its triangular notch."
-          ],
-          "technical": "16:9; 1 seconds.",
-          "sfx": "A quiet clock tick and canvas brushing the counter."
-        },
-        {
-          "id": "s2",
-          "purpose": "Make the request cost Mara something.",
-          "duration": 4,
-          "active": [
-            {
-              "asset": "mara-dry",
-              "version": 1,
-              "role": "identity"
-            },
-            {
-              "asset": "iven",
-              "version": 1,
-              "role": "identity"
-            },
-            {
-              "asset": "key-held",
-              "version": 1,
-              "role": "prop-state"
-            },
-            {
-              "asset": "booth",
-              "version": 1,
-              "role": "geography"
-            }
-          ],
-          "first_frame": [
-            {
-              "asset": "mara-dry",
-              "landmark": "green counter",
-              "distance_m": 0.2,
-              "frame_side": "left",
-              "gaze": "toward Iven"
-            },
-            {
-              "asset": "iven",
-              "landmark": "round clock",
-              "distance_m": 0.5,
-              "frame_side": "right",
-              "gaze": "toward Mara"
-            },
-            {
-              "asset": "key-held",
-              "landmark": "green counter",
-              "distance_m": 0.2,
-              "frame_side": "left",
-              "gaze": "flat orientation toward the counter edge"
-            }
-          ],
-          "format": "Single continuous shot; widescreen.",
-          "optics": "50 mm equivalent, focus on the hands and face.",
-          "camera": "Slow 20 cm push toward Mara.",
-          "beats": [
-            {
-              "start": 0,
-              "end": 4,
-              "action": "The camera eases toward Mara as her thumb covers the key notch."
-            }
-          ],
-          "physics": "Hands retain five fingers. The key keeps its rigid shape and falls only when unsupported.",
-          "light": {
-            "source": "the practical counter lamp",
-            "motivation": "The shaded lamp casts a single soft-edged shadow across the counter."
-          },
+          "physics": "The box has weight; it settles with a small tap, and the lid stays shut on its rear hinge.",
+          "light": {"source": "west window", "motivation": "low late sun through the single window behind camera, raking along the bench"},
           "dialogue": [
-            {
-              "speaker": "iven",
-              "line": "The last boat is waiting.",
-              "action": "He leaves his palm open.",
-              "reaction": "Mara presses her thumb against the notch."
-            }
+            {"speaker": "nadia", "line": "It went quiet the week my sister moved away.", "action": "keeps both palms on the lid", "reaction": "Bram glances from her face to the box"}
           ],
+          "sfx": "wooden base taps the oak at 1.25 s; felt feet whisper across the oak at 5.25 s",
           "acting": {
-            "mara-dry": "Her thumb presses the notch; her jaw stays still.",
-            "iven": "His open hand stops at the counter edge; his eyes follow her fingers."
+            "nadia": "steady voice, eyes kept on the box rather than on Bram",
+            "bram": "listens first, then reaches only after she finishes"
           },
-          "quality": "Coherent hands, key geometry and stable facial identity.",
-          "constraints": [
-            "Eyes follow the scene partner.",
-            "The key retains its triangular notch."
-          ],
-          "technical": "16:9; 4 seconds.",
-          "sfx": "A quiet clock tick and canvas brushing the counter."
+          "quality": "natural faces, steady hands with five fingers each, crisp brass detail",
+          "constraints": ["Nadia holds frame left and Bram holds frame right.", "The key end of the box points frame right.", "Bram's burn scar stays on the back of his right hand."],
+          "technical": "1920x1080, 24 fps, synchronized dialogue audio"
         },
         {
-          "id": "s3",
-          "purpose": "Turn surrender into a visible decision.",
-          "duration": 4,
-          "active": [
-            {
-              "asset": "mara-dry",
-              "version": 1,
-              "role": "identity"
-            },
-            {
-              "asset": "iven",
-              "version": 1,
-              "role": "identity"
-            },
-            {
-              "asset": "key-held",
-              "version": 1,
-              "role": "prop-state"
-            },
-            {
-              "asset": "booth",
-              "version": 1,
-              "role": "geography"
-            }
-          ],
-          "first_frame": [
-            {
-              "asset": "mara-dry",
-              "landmark": "green counter",
-              "distance_m": 0.2,
-              "frame_side": "left",
-              "gaze": "toward Iven"
-            },
-            {
-              "asset": "iven",
-              "landmark": "round clock",
-              "distance_m": 0.5,
-              "frame_side": "right",
-              "gaze": "toward Mara"
-            },
-            {
-              "asset": "key-held",
-              "landmark": "green counter",
-              "distance_m": 0.2,
-              "frame_side": "left",
-              "gaze": "flat orientation toward the counter edge"
-            }
-          ],
-          "format": "Single continuous shot; widescreen.",
-          "optics": "50 mm equivalent, focus on the hands and face.",
-          "camera": "Locked close framing.",
-          "beats": [
-            {
-              "start": 0,
-              "end": 4,
-              "action": "The camera holds at counter height as Mara slides the key onto the counter and opens her hand."
-            }
-          ],
-          "physics": "Hands retain five fingers. The key keeps its rigid shape and falls only when unsupported.",
-          "light": {
-            "source": "the practical counter lamp",
-            "motivation": "The shaded lamp casts a single soft-edged shadow across the counter."
-          },
-          "dialogue": [
-            {
-              "speaker": "mara-dry",
-              "line": "Then let it wait.",
-              "action": "She releases the key.",
-              "reaction": "Iven draws one breath and holds it."
-            }
-          ],
-          "acting": {
-            "mara-dry": "Her thumb lifts clear of the notch as her fingers open; she leaves the key on the counter and holds Iven's gaze.",
-            "iven": "His offered hand stays at the counter edge while he watches her release; he draws one breath and holds it."
-          },
-          "quality": "Coherent hands, key geometry and stable facial identity.",
-          "constraints": [
-            "Eyes follow the scene partner.",
-            "The key retains its triangular notch."
-          ],
-          "technical": "16:9; 4 seconds.",
-          "sfx": "A quiet clock tick and canvas brushing the counter."
-        },
-        {
-          "id": "s4",
-          "purpose": "Hold the consequence before cutting away.",
+          "id": "sh02",
+          "purpose": "Show the slip under the comb with no one in frame.",
           "duration": 3,
           "active": [
-            {
-              "asset": "mara-dry",
-              "version": 1,
-              "role": "identity"
-            },
-            {
-              "asset": "iven",
-              "version": 1,
-              "role": "identity"
-            },
-            {
-              "asset": "key-table",
-              "version": 1,
-              "role": "prop-state"
-            },
-            {
-              "asset": "booth",
-              "version": 1,
-              "role": "geography"
-            }
+            {"asset": "workshop", "version": 1, "role": "geography"},
+            {"asset": "box_open", "version": 1, "role": "prop-state"}
           ],
           "first_frame": [
-            {
-              "asset": "mara-dry",
-              "landmark": "green counter",
-              "distance_m": 0.2,
-              "frame_side": "left",
-              "gaze": "toward Iven"
-            },
-            {
-              "asset": "iven",
-              "landmark": "round clock",
-              "distance_m": 0.5,
-              "frame_side": "right",
-              "gaze": "toward Mara"
-            },
-            {
-              "asset": "key-table",
-              "landmark": "green counter",
-              "distance_m": 0.2,
-              "frame_side": "left",
-              "gaze": "flat orientation toward the counter edge"
-            }
+            {"asset": "box_open", "landmark": "workbench", "distance_m": 0, "frame_side": "right", "gaze": "comb and slip facing lens, key end frame right"}
           ],
-          "format": "Single continuous shot; widescreen.",
-          "optics": "50 mm equivalent, focus on the hands and face.",
-          "camera": "Locked close framing.",
+          "format": "16:9, 24 fps, 3 s",
+          "optics": "100 mm macro at f/5.6, focus on the slip's folded edge",
+          "camera": "locked off at bench height at the window end, tilted down 20 degrees",
           "beats": [
-            {
-              "start": 0,
-              "end": 3,
-              "action": "The camera holds close as Iven draws his hand back and leaves the key on the counter."
-            }
+            {"start": 0, "end": 3, "action": "Window light lies across the open lid and the brass comb. The folded yellow slip sits wedged under the comb. Dust drifts through the light."}
           ],
-          "physics": "Hands retain five fingers. The key keeps its rigid shape and falls only when unsupported.",
-          "light": {
-            "source": "the practical counter lamp",
-            "motivation": "The shaded lamp casts a single soft-edged shadow across the counter."
-          },
+          "physics": "Only the dust moves; the slip stays wedged in place.",
+          "light": {"source": "west window", "motivation": "low late sun through the single window behind camera, raking along the bench"},
           "dialogue": [],
-          "acting": {
-            "mara-dry": "Her empty hand rests open beside the key; her shoulders settle as she watches Iven withdraw.",
-            "iven": "He draws his offered hand back toward his apron, leaving the key on the counter; his eyes return to Mara."
-          },
-          "quality": "Coherent hands, key geometry and stable facial identity.",
-          "constraints": [
-            "Eyes follow the scene partner.",
-            "The key retains its triangular notch."
+          "sfx": "faint street traffic through the window glass",
+          "acting": {},
+          "quality": "sharp paper fibres and brass teeth, gentle grain",
+          "constraints": ["Only the box and the bench surface fill the frame."],
+          "technical": "1920x1080, 24 fps, ambience only",
+          "state_changes": {"music_box": "box_open"}
+        },
+        {
+          "id": "sh03",
+          "purpose": "Carry the turn: Bram sees the slip, holds, and stops repairing.",
+          "duration": 5,
+          "active": [
+            {"asset": "workshop", "version": 1, "role": "geography"},
+            {"asset": "nadia", "version": 1, "role": "identity"},
+            {"asset": "bram", "version": 1, "role": "identity"},
+            {"asset": "box_open", "version": 1, "role": "prop-state"}
           ],
-          "technical": "16:9; 3 seconds.",
-          "sfx": "A quiet clock tick and canvas brushing the counter.",
-          "state_changes": {
-            "key": "key-table"
-          }
+          "first_frame": [
+            {"asset": "nadia", "landmark": "workbench", "distance_m": 0.4, "frame_side": "left", "gaze": "frame right, at the box"},
+            {"asset": "bram", "landmark": "workbench", "distance_m": 0.3, "frame_side": "right", "gaze": "down at the open box in his hands"},
+            {"asset": "box_open", "landmark": "workbench", "distance_m": 0.1, "frame_side": "right", "gaze": "lid open toward Bram, key end frame right"}
+          ],
+          "format": "16:9, 24 fps, 5 s",
+          "optics": "50 mm at f/2.8, focus on Bram, Nadia's shoulder soft in the left foreground",
+          "camera": "over Nadia's shoulder from the window end, slow 10 cm push from 2.25 s",
+          "beats": [
+            {"start": 0, "end": 1.5, "action": "Bram tilts the open box toward the window light. His eyes find the yellow slip."},
+            {"start": 1.5, "end": 2.25, "action": "Bram holds completely still. His left thumb rests on the slip."},
+            {"start": 2.25, "end": 5, "action": "Bram lowers the box to the bench and lifts both hands clear of it. He speaks to Nadia."}
+          ],
+          "physics": "The box rests level once set down, and the slip stays under the comb.",
+          "light": {"source": "west window", "motivation": "low late sun through the single window behind camera, raking along the bench"},
+          "dialogue": [
+            {"speaker": "bram", "line": "This was never broken.", "action": "lifts both hands clear of the box", "reaction": "Nadia's shoulder rises with a held breath"}
+          ],
+          "acting": {
+            "nadia": "waits in the foreground, one held breath as he speaks",
+            "bram": "the hold reads as recognition, then his voice drops near a whisper"
+          },
+          "quality": "readable eyes, steady hands, crisp brass detail",
+          "constraints": ["Nadia holds frame left and Bram holds frame right.", "The key end of the box points frame right.", "Bram's spectacles stay pushed up on his forehead."],
+          "technical": "1920x1080, 24 fps, synchronized dialogue audio"
+        },
+        {
+          "id": "sh04",
+          "purpose": "Land the turn as Nadia recognizes the handwriting, played in her hands and voice from the angle where the last shot ended.",
+          "duration": 5,
+          "from_shot": "s1/sh03",
+          "active": [
+            {"asset": "workshop", "version": 1, "role": "geography"},
+            {"asset": "nadia", "version": 1, "role": "identity"},
+            {"asset": "bram", "version": 1, "role": "identity"},
+            {"asset": "box_open", "version": 1, "role": "prop-state"}
+          ],
+          "first_frame": [
+            {"asset": "nadia", "landmark": "workbench", "distance_m": 0.4, "frame_side": "left", "gaze": "frame right, at Bram's face"},
+            {"asset": "bram", "landmark": "workbench", "distance_m": 0.3, "frame_side": "right", "gaze": "frame left, at Nadia"},
+            {"asset": "box_open", "landmark": "workbench", "distance_m": 0, "frame_side": "right", "gaze": "lid open toward Bram, key end frame right"}
+          ],
+          "format": "16:9, 24 fps, 5 s",
+          "optics": "50 mm at f/2.8, focus on Bram, Nadia's shoulder soft in the left foreground",
+          "camera": "over Nadia's shoulder from the window end, locked off at the position where the s1/sh03 push ends",
+          "beats": [
+            {"start": 0, "end": 1.5, "action": "Bram looks down, sets his fingertips on the box and turns it a half turn so the slip faces Nadia. The key end swings to frame left. He lifts both hands clear again."},
+            {"start": 1.5, "end": 2.5, "action": "Nadia sees the slip and holds still. Her right hand stops halfway to the box."},
+            {"start": 2.5, "end": 5, "action": "Nadia speaks softly and draws the box toward herself. Bram lowers his eyes and taps the bench twice."}
+          ],
+          "physics": "The box slides on felt feet with light friction; the slip stays under the comb.",
+          "light": {"source": "west window", "motivation": "low late sun through the single window behind camera, raking along the bench"},
+          "dialogue": [
+            {"speaker": "nadia", "line": "That's her handwriting.", "action": "draws the box toward herself", "reaction": "Bram lowers his eyes to the bench"}
+          ],
+          "sfx": "felt feet hiss across the oak at 0.75 s and again at 3.5 s; two fingertip taps on the oak at 4.25 s and 4.5 s",
+          "acting": {
+            "nadia": "holds the breath she took at the end of the last shot; recognition shows in her stopped hand and the set of her shoulder, then her voice comes barely above room tone",
+            "bram": "keeps the hush of his last line, turns the box toward her with care, then gives her the moment and moves only for the two taps"
+          },
+          "quality": "natural faces, steady hands with five fingers each, readable slip edge",
+          "constraints": ["The opening frame repeats the last frame of s1/sh03 in framing, focus, positions and performance.", "Nadia holds frame left and Bram holds frame right.", "The key end of the box ends pointing frame left.", "Nadia's silver ring stays on her left thumb."],
+          "technical": "1920x1080, 24 fps, synchronized dialogue audio"
         }
       ]
     }

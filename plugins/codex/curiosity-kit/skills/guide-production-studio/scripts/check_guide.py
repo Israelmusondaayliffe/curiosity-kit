@@ -1,259 +1,468 @@
 #!/usr/bin/env python3
-"""Read-only declared-record, review, link and advisory checks. Python 3.9+."""
+"""Check guide records, reviews, text patterns and local links. Reads only."""
+
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
-from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from pathlib import Path, PureWindowsPath
+from urllib.parse import unquote
+
+_AUDIENCES = ("author", "presenter", "participant", "public")
+_MODES = ("direct", "transform")
+_KINDS = ("claim", "example", "visual")
+_STATES = ("observed", "documented", "derived", "illustrative", "unresolved")
+
+_NEWLINE = re.compile(r"\r\n?")
+# Inline destination after "](", allowing one level of balanced parentheses.
+_LINK = re.compile(r"\]\(([^()\n]*(?:\([^()\n]*\)[^()\n]*)*)\)")
+_TITLE = re.compile(r"\s(?:\"[^\"]*\"|'[^']*')$")
+_SKIPPED_TARGETS = ("http://", "https://", "mailto:", "tel:", "#")
+
+_PRIVATE_PATH = re.compile(
+    r"(?<![\w.~-])[\\/](?:Users|home|workspaces?)[\\/]"
+    r"|\b(?i:[a-z]:[\\/]+users[\\/])"
+    r"|(?<!\w)\.(?:codex|claude)[\\/]"
+    r"|(?:CODEX|CLAUDE)-OUTPUTS[\\/]"
+)
+_PLACEHOLDER = re.compile(r"\b(?:TODO|TBD)\b|\[INSERT|(?i:\[insert\s)")
+_PRODUCTION_NOTE = re.compile(
+    r"\b(?:internal[\s-]+reviewer|author[\s-]+only|private[\s-]+presenter)",
+    re.IGNORECASE,
+)
+
+_LIMITS = {
+    "record": "Checks declared fields, references and file presence. "
+    "It does not verify that any declaration is true.",
+    "review": "Checks declared fields and file digests. "
+    "It does not verify who reviewed, observed or approved anything.",
+    "scan": "Matches a short list of text patterns and supplied literals. "
+    "No match does not mean the text is private-safe or finished.",
+    "links": "Checks simple inline Markdown links to local files. "
+    "It does not check web addresses, headings or other link forms.",
+}
 
 
-AUDIENCES = {"author", "presenter", "participant", "public"}
+def _has_text(value):
+    return isinstance(value, str) and bool(value.strip())
 
 
-def strings(value):
-    return isinstance(value, list) and all(isinstance(x, str) and x.strip() for x in value)
+def _is_text_list(value):
+    return isinstance(value, list) and all(_has_text(entry) for entry in value)
 
 
-def member(value, allowed):
-    return isinstance(value, str) and value in allowed
+_BOOLEAN = (lambda v: isinstance(v, bool), "must be true or false")
+_TEXT = (_has_text, "must be a nonblank string")
+_OPTIONAL_TEXT = (
+    lambda v: v is None or isinstance(v, str),
+    "must be a string when present",
+)
+_TEXT_LIST = (_is_text_list, "must be an array of nonblank strings")
+_AUDIENCE_LIST = (
+    lambda v: isinstance(v, list) and all(entry in _AUDIENCES for entry in v),
+    "must be an array of allowed audiences",
+)
+
+# Each field maps to its test and the reason reported when the test fails.
+_FIELDS = {
+    "sources": {
+        "may_inform": _BOOLEAN,
+        "attribution_required": _BOOLEAN,
+        "direct_audiences": _AUDIENCE_LIST,
+        "transform_audiences": _AUDIENCE_LIST,
+    },
+    "artifacts": {
+        "audience": (lambda v: v in _AUDIENCES, "must be an allowed audience"),
+        "path": _TEXT,
+    },
+    "items": {
+        "kind": (lambda v: v in _KINDS, "must be claim, example or visual"),
+        "state": (lambda v: v in _STATES, "must be an allowed state"),
+        "mode": (lambda v: v in _MODES, "must be direct or transform"),
+        "source_ids": _TEXT_LIST,
+        "evidence_ids": _TEXT_LIST,
+        "artifact_ids": (
+            lambda v: _is_text_list(v) and bool(v),
+            "must be a nonempty array of nonblank strings",
+        ),
+        "observation": _OPTIONAL_TEXT,
+        "attribution": _OPTIONAL_TEXT,
+    },
+    "review": {
+        "kind": (
+            lambda v: v in ("author", "independent", "human"),
+            "must be author, independent or human",
+        ),
+        "verdict": (
+            lambda v: v in ("draft", "ready", "blocked"),
+            "must be draft, ready or blocked",
+        ),
+        "evidence": _TEXT_LIST,
+        "unresolved_criticals": _TEXT_LIST,
+        "learner_observed": _BOOLEAN,
+        "human_approved": _BOOLEAN,
+        "artifacts": (
+            lambda v: isinstance(v, list) and bool(v),
+            "must be a nonempty array",
+        ),
+    },
+    "review_artifacts": {
+        "path": _TEXT,
+        "sha256": (
+            lambda v: isinstance(v, str) and bool(re.fullmatch(r"[0-9a-f]{64}", v)),
+            "must be 64 lowercase hexadecimal characters",
+        ),
+    },
+}
 
 
-def local_file(root, name):
-    if not isinstance(name, str) or not name.strip() or Path(name).is_absolute():
-        raise ValueError("Expected a nonempty relative file path")
+def _field_errors(row, shape, prefix=""):
+    return [
+        f"{prefix}{field}: {reason}"
+        for field, (test, reason) in _FIELDS[shape].items()
+        if not test(row.get(field))
+    ]
+
+
+def _find_file(root, base, value):
+    """Return (file, None) or (None, reason). The reason never names the path."""
     try:
-        root = Path(root).resolve()
-        path = (root / name).resolve()
-    except (OSError, RuntimeError):
-        raise ValueError("File path cannot be resolved safely") from None
-    try:
-        path.relative_to(root)
-    except ValueError:
-        raise ValueError("File path leaves the allowed root")
+        # The Windows anchor also catches a leading slash, on every platform.
+        if PureWindowsPath(value).anchor:
+            return None, "path is absolute and leaves root"
+        boundary = Path(root).resolve()
+        target = (Path(base) / value).resolve()
+        if target != boundary and boundary not in target.parents:
+            return None, "path leaves root"
+        # resolve() drops missing parents, trailing slashes and final dots.
+        if os.path.isfile(os.path.join(base, value)):
+            return target, None
+    except (OSError, RuntimeError, TypeError, ValueError):
+        pass  # Symlink loops, unreadable folders and impossible names land here.
+    return None, "path is not an existing regular file"
+
+
+def _read_text(path):
+    path = Path(path)
     if not path.is_file():
-        raise ValueError("Referenced file does not exist")
-    return path
-
-
-def index_rows(value, label, errors):
-    if not isinstance(value, list):
-        errors.append(label + " must be a list")
-        return {}
-    rows = {}
-    for n, row in enumerate(value):
-        if not isinstance(row, dict) or not isinstance(row.get("id"), str) or not row["id"].strip():
-            errors.append("{}[{}] needs a nonempty string id".format(label, n))
-            continue
-        if row["id"] in rows:
-            errors.append(label + " has duplicate id " + row["id"])
-        rows[row["id"]] = row
-    return rows
+        raise OSError("not a regular file")
+    return path.read_bytes().decode("utf-8-sig")
 
 
 def check_record(data, root):
-    errors = []
+    """Return findings for a source, artifact and item record."""
     if not isinstance(data, dict):
-        return ["Record must be an object"]
-    sources = index_rows(data.get("sources"), "sources", errors)
-    items = index_rows(data.get("items"), "items", errors)
-    artifacts = index_rows(data.get("artifacts"), "artifacts", errors)
-    for sid, source in sources.items():
-        if type(source.get("may_inform")) is not bool:
-            errors.append(sid + ": may_inform must be boolean")
-        for field in ("direct_audiences", "transform_audiences"):
-            val = source.get(field)
-            if not strings(val) or any(a not in AUDIENCES for a in val):
-                errors.append(sid + ": invalid " + field)
-        if type(source.get("attribution_required")) is not bool:
-            errors.append(sid + ": attribution_required must be boolean")
-    for aid, artifact in artifacts.items():
-        if not member(artifact.get("audience"), AUDIENCES):
-            errors.append(aid + ": invalid artifact audience")
-        try:
-            local_file(root, artifact.get("path"))
-        except ValueError as exc:
-            errors.append(aid + ": " + str(exc))
-
-    # Resolve indirect evidence too, so a public example cannot launder a private claim.
-    closure_cache = {}
-
-    def source_closure(iid, visiting):
-        if iid in closure_cache:
-            return closure_cache[iid]
-        if iid in visiting:
-            errors.append(iid + ": cyclic evidence reference")
-            return set()
-        item = items[iid]
-        result = set(item.get("source_ids", [])) if strings(item.get("source_ids")) else set()
-        refs = item.get("evidence_ids", [])
-        if strings(refs):
-            for ref in refs:
-                if ref not in items:
-                    errors.append(iid + ": unresolved evidence id " + ref)
-                else:
-                    result.update(source_closure(ref, visiting | {iid}))
-        closure_cache[iid] = result
-        return result
-
-    for iid, item in items.items():
-        if not member(item.get("kind"), {"claim", "example", "visual"}):
-            errors.append(iid + ": kind must be claim, example or visual")
-        for field in ("source_ids", "evidence_ids", "artifact_ids"):
-            if not strings(item.get(field)):
-                errors.append(iid + ": " + field + " must be a list of nonempty strings")
-        mode = item.get("mode")
-        if not member(mode, {"direct", "transform"}):
-            errors.append(iid + ": mode must be direct or transform")
-        state = item.get("state")
-        if not member(state, {"observed", "documented", "derived", "illustrative", "unresolved"}):
-            errors.append(iid + ": invalid evidence state")
-        if state == "observed" and not (isinstance(item.get("observation"), str) and item["observation"].strip()):
-            errors.append(iid + ": observed state needs an evidence description")
-        source_ids = source_closure(iid, set())
-        if not source_ids and state != "illustrative":
-            errors.append(iid + ": non-illustrative item needs source evidence")
-        aids = item.get("artifact_ids", [])
-        audiences = set()
-        if strings(aids):
-            for aid in aids:
-                if aid not in artifacts:
-                    errors.append(iid + ": unresolved artifact id " + aid)
-                else:
-                    audience = artifacts[aid].get("audience")
-                    if isinstance(audience, str):
-                        audiences.add(audience)
-        for sid in sorted(source_ids):
-            if sid not in sources:
-                errors.append(iid + ": unresolved source id " + sid)
+        return ["record: must be an object"]
+    errors = []
+    index = {"sources": {}, "artifacts": {}, "items": {}}
+    for name, positions in index.items():
+        rows = data.get(name)
+        if not isinstance(rows, list):
+            errors.append(f"{name}: must be an array")
+            continue
+        for position, row in enumerate(rows):
+            where = f"{name}[{position}]"
+            if not isinstance(row, dict):
+                errors.append(f"{where}: must be an object")
                 continue
-            source = sources[sid]
-            if source.get("may_inform") is not True:
-                errors.append(iid + ": source " + sid + " is not permitted to inform")
-            allowed = source.get(str(mode) + "_audiences", [])
-            if not strings(allowed) or not audiences.issubset(set(allowed)):
-                errors.append(iid + ": source " + sid + " disallows declared use/audience")
-            if audiences & {"participant", "public"} and source.get("attribution_required") is True:
-                if not (isinstance(item.get("attribution"), str) and item["attribution"].strip()):
-                    errors.append(iid + ": required attribution is missing")
-    return sorted(set(errors))
+            key = row.get("id")
+            if not _has_text(key):
+                errors.append(f"{where}.id: must be a nonblank string")
+            elif key in positions:
+                errors.append(f"{where}.id: duplicate id within {name}")
+            else:
+                positions[key] = position
+            errors.extend(_field_errors(row, name, f"{where}."))
+    if errors:
+        return errors  # References and permissions need a sound shape first.
+
+    sources, artifacts, items = data["sources"], data["artifacts"], data["items"]
+    for position, artifact in enumerate(artifacts):
+        _, reason = _find_file(root, root, artifact["path"])
+        if reason:
+            errors.append(f"artifacts[{position}].path: {reason}")
+
+    # Source sets are integers with one bit per source position, so shared
+    # evidence merges once per edge instead of being walked again per item.
+    blocked = credited = 0
+    allowed = {(mode, audience): 0 for mode in _MODES for audience in _AUDIENCES}
+    for position, source in enumerate(sources):
+        bit = 1 << position
+        if not source["may_inform"]:
+            blocked |= bit
+        if source["attribution_required"]:
+            credited |= bit
+        for mode in _MODES:
+            for audience in source[f"{mode}_audiences"]:
+                allowed[mode, audience] |= bit
+
+    reached = [0] * len(items)
+    waiting = [0] * len(items)
+    users = [[] for _ in items]
+    for position, item in enumerate(items):
+        for field, name in (
+            ("source_ids", "sources"),
+            ("evidence_ids", "items"),
+            ("artifact_ids", "artifacts"),
+        ):
+            for slot, key in enumerate(item[field]):
+                if key not in index[name]:
+                    errors.append(
+                        f"items[{position}].{field}[{slot}]: unresolved reference"
+                    )
+        for key in item["source_ids"]:
+            if key in index["sources"]:
+                reached[position] |= 1 << index["sources"][key]
+        needs = {
+            index["items"][key]
+            for key in item["evidence_ids"]
+            if key in index["items"]
+        }
+        waiting[position] = len(needs)
+        for need in needs:
+            users[need].append(position)
+
+    settled = [position for position, count in enumerate(waiting) if count == 0]
+    for position in settled:  # The list grows as evidence settles.
+        for user in users[position]:
+            reached[user] |= reached[position]
+            waiting[user] -= 1
+            if waiting[user] == 0:
+                settled.append(user)
+
+    for position, item in enumerate(items):
+        where = f"items[{position}]"
+        if item["state"] == "observed" and not _has_text(item.get("observation")):
+            errors.append(f"{where}.observation: observed state needs nonblank text")
+        if waiting[position]:
+            errors.append(
+                f"{where}.evidence_ids: cyclic evidence, or evidence behind a cycle"
+            )
+            continue
+        mask = reached[position]
+        if not mask and item["state"] != "illustrative":
+            errors.append(f"{where}.source_ids: this state needs a supporting source")
+
+        mode = item["mode"]
+        problems = [(mask & blocked, "is not permitted to inform any item")]
+        if not _has_text(item.get("attribution")):
+            problems.append((mask & credited, "requires nonblank attribution"))
+        audiences = {
+            artifacts[index["artifacts"][key]]["audience"]
+            for key in item["artifact_ids"]
+            if key in index["artifacts"]
+        }
+        for audience in sorted(audiences):
+            problems.append(
+                (
+                    mask & ~allowed[mode, audience],
+                    f"disallows {mode} use for {audience}",
+                )
+            )
+        # Only fixed kind words are printed. Any other id could be private.
+        label = item["id"] if item["id"] in _KINDS else item["kind"]
+        for bad, reason in problems:
+            if bad:
+                first = (bad & -bad).bit_length() - 1
+                more = bin(bad).count("1") - 1
+                suffix = f" (and {more} more reached sources)" if more else ""
+                errors.append(
+                    f"{label}: {where} reaches sources[{first}], "
+                    f"which {reason}{suffix}"
+                )
+    return errors
 
 
 def check_review(data, root):
-    errors = []
+    """Return findings for a review of exact file bytes."""
     if not isinstance(data, dict):
-        return ["Review must be an object"]
-    verdict = data.get("verdict")
-    if not member(verdict, {"draft", "ready", "blocked"}):
-        errors.append("Invalid verdict")
-    kind = data.get("kind")
-    if not member(kind, {"author", "independent", "human"}):
-        errors.append("Invalid review kind")
-    evidence = data.get("evidence")
-    if not strings(evidence):
-        errors.append("evidence must be a list of descriptions")
-    elif (member(kind, {"independent", "human"}) or verdict == "ready") and not evidence:
-        errors.append("Claimed review needs actual evidence descriptions")
-    criticals = data.get("unresolved_criticals")
-    if not strings(criticals):
-        errors.append("unresolved_criticals must be a list")
-    elif criticals and verdict == "ready":
-        errors.append("Ready verdict conflicts with unresolved critical failures")
-    for field in ("learner_observed", "human_approved"):
-        if type(data.get(field)) is not bool:
-            errors.append(field + " must be boolean")
-    if data.get("learner_observed") is True:
-        if not (isinstance(data.get("learner_evidence"), str) and data["learner_evidence"].strip()):
-            errors.append("Learner observation claim needs actual evidence")
-    if data.get("human_approved") is True:
+        return ["review: must be an object"]
+    errors = _field_errors(data, "review")
+    if errors:
+        return errors
+
+    ready = data["verdict"] == "ready"
+    if (ready or data["kind"] != "author") and not data["evidence"]:
+        errors.append("evidence: required for this kind or verdict")
+    if ready and data["unresolved_criticals"]:
+        errors.append("verdict: ready conflicts with unresolved_criticals")
+    if data["learner_observed"] and not _has_text(data.get("learner_evidence")):
+        errors.append("learner_evidence: Learner observation needs nonblank evidence")
+    if data["human_approved"]:
         decision = data.get("human_decision")
-        if not isinstance(decision, dict) or not all(isinstance(decision.get(k), str) and decision[k].strip() for k in ("by", "date", "evidence")) or decision.get("decision") != "approved":
-            errors.append("Human approval claim needs a recorded approved decision")
-    artifacts = data.get("artifacts")
-    if not isinstance(artifacts, list) or not artifacts:
-        errors.append("Review needs at least one exact artifact")
-    else:
-        for n, artifact in enumerate(artifacts):
-            if not isinstance(artifact, dict):
-                errors.append("Invalid artifact at index " + str(n))
-                continue
-            try:
-                path = local_file(root, artifact.get("path"))
-                expected = artifact.get("sha256")
-                if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
-                    errors.append("Artifact needs a lowercase SHA256")
-                elif hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-                    errors.append("Reviewed artifact bytes have changed at index " + str(n))
-            except ValueError as exc:
-                errors.append("Artifact {}: {}".format(n, exc))
+        if (
+            not isinstance(decision, dict)
+            or decision.get("decision") != "approved"
+            or not all(_has_text(decision.get(f)) for f in ("by", "date", "evidence"))
+        ):
+            errors.append(
+                "human_decision: Human approval needs decision approved "
+                "and nonblank by, date and evidence"
+            )
+
+    for position, artifact in enumerate(data["artifacts"]):
+        where = f"artifacts[{position}]"
+        if not isinstance(artifact, dict):
+            errors.append(f"{where}: must be an object")
+            continue
+        shape_errors = _field_errors(artifact, "review_artifacts", f"{where}.")
+        if shape_errors:
+            errors.extend(shape_errors)
+            continue
+        target, reason = _find_file(root, root, artifact["path"])
+        if reason:
+            errors.append(f"{where}.path: {reason}")
+            continue
+        try:
+            digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        except OSError:
+            errors.append(f"{where}.path: file cannot be read")
+            continue
+        if digest != artifact["sha256"]:
+            errors.append(
+                f"{where}.sha256: file changed since this digest was recorded, "
+                "or the digest is wrong"
+            )
     return errors
 
 
 def scan_text(text, audience="participant", excluded=()):
-    patterns = [("private-path", r"(?:/Users/|/home/|/workspace/|\.codex/|\.claude/|CODEX-OUTPUTS/|CLAUDE-OUTPUTS/)")]
-    patterns += [("unfinished-placeholder", r"(?:\bTODO\b|\bTBD\b|\[INSERT[^\]]*\])")]
-    if audience in {"participant", "public"}:
-        patterns += [("possible-production-note", r"(?:internal reviewer|author-only|private presenter notes)")]
-    findings = []
-    for number, line in enumerate(text.splitlines(), 1):
-        for category, pattern in patterns:
-            if re.search(pattern, line, re.I):
-                findings.append({"line": number, "category": category})
-        if any(value and value in line for value in excluded):
-            findings.append({"line": number, "category": "excluded-text"})
-    return findings
+    """Return one line and category entry per matching line and category."""
+    excluded = [excluded] if isinstance(excluded, str) else list(excluded)
+    if (
+        not isinstance(text, str)
+        or audience not in _AUDIENCES
+        or not all(isinstance(literal, str) for literal in excluded)
+    ):
+        raise ValueError("text, audience or excluded has an unsupported value")
+
+    patterns = [
+        ("private-path", _PRIVATE_PATH),
+        ("unfinished-placeholder", _PLACEHOLDER),
+    ]
+    if audience in ("participant", "public"):
+        patterns.append(("possible-production-note", _PRODUCTION_NOTE))
+
+    text = _NEWLINE.sub("\n", text)
+    found = {
+        (number, category)
+        for number, line in enumerate(text.split("\n"), 1)
+        for category, pattern in patterns
+        if pattern.search(line)
+    }
+    for literal in excluded:
+        literal = _NEWLINE.sub("\n", literal).strip()
+        if not literal:
+            continue
+        number, counted = 1, 0
+        start = text.find(literal)
+        while start >= 0:
+            number += text.count("\n", counted, start)
+            found.add((number, "excluded-text"))
+            counted = start
+            start = text.find(literal, start + 1)
+    return [{"line": line, "category": category} for line, category in sorted(found)]
 
 
 def check_links(path, root):
-    errors = []
-    root = Path(root).resolve()
-    path = Path(path).resolve()
+    """Return findings for simple inline links from one Markdown file."""
     try:
-        path.relative_to(root)
-    except ValueError:
-        return ["Input file leaves the allowed root"]
-    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        for target in re.findall(r"\]\(([^\s)]+)\)", line):
-            parsed = urlsplit(target)
-            if parsed.scheme or parsed.netloc or not parsed.path:
+        text = _read_text(path)
+    except (OSError, TypeError, ValueError):
+        return ["guide: must be a readable UTF-8 regular file"]
+    errors = []
+    for number, line in enumerate(_NEWLINE.sub("\n", text).split("\n"), 1):
+        for ordinal, match in enumerate(_LINK.finditer(line), 1):
+            target = match.group(1).strip()
+            if target.startswith("<") and ">" in target:
+                target = target[1:target.index(">")]
+            else:
+                target = _TITLE.sub("", target).strip()
+            if target.lower().startswith(_SKIPPED_TARGETS):
                 continue
-            candidate = path.parent / unquote(parsed.path)
-            try:
-                local_file(root, str(candidate.relative_to(root)))
-            except (ValueError, OSError):
-                errors.append("Line {}: missing or out-of-root local link".format(n))
+            # Split before decoding so an encoded # or ? stays in the file name.
+            local = unquote(re.split(r"[?#]", target, maxsplit=1)[0])
+            _, reason = _find_file(root, Path(path).parent, local)
+            if reason:
+                errors.append(f"line {number}, link {ordinal}: {reason}")
     return errors
 
 
+class _UsageError(Exception):
+    pass
+
+
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        # The standard message repeats the rejected argument, so drop it.
+        raise _UsageError
+
+
+def _unique_object(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("repeated key")
+    return result
+
+
+def _reject_constant(_):
+    raise ValueError("not a JSON number")
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("record", "review", "scan", "links"))
-    parser.add_argument("file")
-    parser.add_argument("--root", default=".")
-    parser.add_argument("--audience", choices=sorted(AUDIENCES), default="participant")
-    parser.add_argument("--exclude-file", help="UTF-8 file containing one sensitive literal per line; contents are never printed")
-    args = parser.parse_args(argv)
+    parser = _Parser(prog="check_guide.py", description=__doc__, allow_abbrev=False)
+    parser.add_argument("command", choices=tuple(_LIMITS))
+    parser.add_argument("file", metavar="FILE")
+    parser.add_argument("--root", default=".", metavar="DIR")
+    parser.add_argument("--audience", choices=_AUDIENCES, default="participant")
+    parser.add_argument("--exclude-file", metavar="FILE")
+    error_type = None
     try:
-        path = Path(args.file)
-        if args.mode == "scan":
-            excluded = Path(args.exclude_file).read_text(encoding="utf-8").splitlines() if args.exclude_file else []
-            findings = scan_text(path.read_text(encoding="utf-8"), args.audience, excluded)
-            print(json.dumps({"status": "warnings" if findings else "no-pattern-warnings", "findings": findings,
-                              "limit": "Advisory patterns only; no privacy, rights or completion certification."}, indent=2))
-            return 1 if findings else 0
-        if args.mode == "links":
-            errors = check_links(path, args.root)
+        args = parser.parse_args(argv)
+        if not Path(args.root).is_dir():
+            raise _UsageError
+        text = _read_text(args.file)
+        if args.command == "scan":
+            excluded = ()
+            if args.exclude_file is not None:
+                excluded = _read_text(args.exclude_file).splitlines()
+            findings = scan_text(text, args.audience, excluded)
+        elif args.command == "links":
+            findings = check_links(args.file, args.root)
         else:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            errors = check_record(data, args.root) if args.mode == "record" else check_review(data, args.root)
-        print(json.dumps({"status": "invalid" if errors else "consistent", "errors": errors,
-                          "limit": "Declared structure/bytes only; evidence truth, permission and quality need actual review."}, indent=2))
-        return 1 if errors else 0
-    except (OSError, UnicodeError, ValueError, RuntimeError) as exc:
-        # Do not echo input excerpts, sensitive paths or JSON parse snippets.
-        print(json.dumps({"status": "input-error", "error_type": type(exc).__name__}), file=sys.stderr)
+            data = json.loads(
+                text,
+                object_pairs_hook=_unique_object,
+                parse_constant=_reject_constant,
+            )
+            check = check_record if args.command == "record" else check_review
+            findings = check(data, args.root)
+    except _UsageError:
+        error_type = "usage"
+    except UnicodeError:
+        error_type = "encoding"
+    except (ValueError, RecursionError):
+        error_type = "invalid-json"
+    except OSError:
+        error_type = "unreadable"
+    except Exception:  # A traceback could expose input, so report a fixed word.
+        error_type = "unexpected"
+    if error_type:
+        report = {"status": "input-error", "error_type": error_type}
+        print(json.dumps(report), file=sys.stderr)
         return 2
+
+    if args.command == "scan":
+        status = "warnings" if findings else "no-pattern-warnings"
+        report = {"status": status, "findings": findings}
+    else:
+        status = "invalid" if findings else "consistent"
+        report = {"status": status, "errors": findings}
+    report["limit"] = _LIMITS[args.command]
+    print(json.dumps(report, indent=2))
+    return 1 if findings else 0
 
 
 if __name__ == "__main__":

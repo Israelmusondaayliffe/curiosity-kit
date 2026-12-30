@@ -3,7 +3,7 @@
 
 Outputs (default build/out/):
   claude-code/curiosity-kit/                    full plugin for Claude Code (--plugin-dir or a marketplace)
-  codex/curiosity-kit/                          full plugin for Codex, with per-skill agents/openai.yaml
+  codex/curiosity-kit/                          full plugin for Codex, with explicit invocation policies
   test/<host>/<skill>/                  one-skill plugin per skill and host, for isolation tests
   build-manifest.json                   sha256 of every emitted file and the validation results
 
@@ -21,14 +21,14 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "skills" / "harness-engineering" / "scripts"))
-from hecore.common import sha256_file, write_json  # noqa: E402
-from hecore.packaging import check_plugin  # noqa: E402
+if __package__:
+    from .validate_package import check_plugin, sha256_file, write_json
+else:
+    from validate_package import check_plugin, sha256_file, write_json
 
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", ".pytest_cache")
 HOSTS = {"claude-code": ".claude-plugin", "codex": ".codex-plugin"}
@@ -84,13 +84,19 @@ def emit(host: str, target: Path, skills: list[str], name: str | None = None) ->
             # carries that policy in agents/openai.yaml instead of frontmatter.
             entry = target / "skills" / skill / "SKILL.md"
             lines = entry.read_bytes().decode("utf-8").splitlines(keepends=True)
+            end = 0
             if lines and lines[0].strip() == "---":
                 end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), 0)
                 if end and any(line.startswith("disable-model-invocation:") for line in lines[1:end]):
                     header = [line for line in lines[1:end] if not line.startswith("disable-model-invocation:")]
                     entry.write_bytes("".join([lines[0], *header, *lines[end:]]).encode("utf-8"))
+            restricted = any(line.strip() == "disable-model-invocation: true" for line in lines[1:end])
+            if restricted != (metadata.get(skill, {}).get("allow_implicit_invocation", True) is False):
+                raise SystemExit(f"{skill}: invocation policies disagree")
             if skill not in metadata:
-                raise SystemExit(f"adapters/codex/skill-metadata.json has no entry for {skill}")
+                if (target / "skills" / skill / "agents/openai.yaml").exists():
+                    raise SystemExit(f"{skill}: unregistered Codex metadata")
+                continue
             out = target / "skills" / skill / "agents" / "openai.yaml"
             generated = openai_yaml(metadata[skill])
             # skill-metadata.json is the single source; a source copy that drifts would ship stale to Claude Code.
@@ -161,8 +167,9 @@ def main() -> int:
             emit(host, test, [skill], name=f"curiosity-kit-{skill}-test")
             targets.append((host, test))
     files = {}
+    explicit = {key for key, meta in json.loads((REPO / "adapters/codex/skill-metadata.json").read_text(encoding="utf-8")).items() if not meta["allow_implicit_invocation"]}
     for host, target in targets:
-        result = check_plugin(target, host)
+        result = check_plugin(target, host, explicit)
         results.append({"host": host, "path": str(target.relative_to(out)), "ok": result["ok"], "errors": result["errors"]})
         for path in sorted(target.rglob("*")):
             if path.is_file():

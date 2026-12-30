@@ -1,51 +1,60 @@
-# Explicit bounded advisor execution
+# Advisor seats
 
-## Activate and freeze
+Read this only when the person names an advisor seat or asks for bounded advisor mode.
 
-Use the actual supported imperative: "Use bounded delegation for this." Record the user's current affirmative request verbatim. Historical Astra/Fable names may identify the method, never a required model. A quoted, conditional, incidental, negated or revoked mention does not activate it. If Gauntlet and this workflow are both selected, or an explicitly observed mutually exclusive Gauntlet run is active, stop before creating state. Optional Codex composition must name one outer owner; never create two authorities.
+## Advice is separate from action
 
-Inspect the actual workspace, source inputs and native host tools. Check disclosed current workflow ownership before recording peer flags: if ownership is unknown, stop and resolve it. Supply the actual disclosed peer state paths; do not guess a conventional Gauntlet directory or scan private sibling trees. Select only useful workers. Draft the smallest plan: requested result, checkable criteria, task dependencies, exact disjoint output paths, necessary receipt paths, parent integration output, finite launch/concurrency/repair budgets, role choices and stops. Plan and input hashes identify bytes; they do not confer permission. Preserve requested model/effort and record unavailable observations honestly.
+An advisor answers. It changes nothing, starts no run and authorizes nothing. Its reply counts as E1 until something stronger confirms it, as `proof.md` explains.
 
-Use the [local CLI](../references/cli.md) to validate and initialize only after valid activation. Present the plan/manifest and its contract digest. Obtain the user's applicable approval before any child dispatch and bind its real message/evidence to that digest. Changed inputs, plan or scope require a new approved contract; do not rewrite a frozen run to fit new work.
+When the person requests a specific advisor, use that one. If it is unavailable, say so and ask what they want. Never switch to another seat quietly. Offer an alternative only when the host shows it available now, and use it only if the person accepts.
 
-## Dispatch through the real host
+## Bounded advisor mode
 
-Reserve a launch through the CLI only when its dependencies are accepted and capacity remains. Then invoke the actual supported native child tool with the [worker brief](../references/roles.md), bounded task, relevant input paths/revisions, allowed outputs/receipt and required verification. Do not pass the whole conversation by default or authorize nested spawning implicitly.
+**Selection.** Enter only when the person, in this conversation, affirmatively selects the mode and names or accepts the exact advisor model and host, such as "run this in bounded advisor mode with <advisor model> on <host>." An unfilled placeholder or a generic label such as "the reviewer" does not identify a seat. None of these is a selection:
 
-The reservation is the last point before paid work, so it checks the handoff itself. Write the exact assignment you will deliver to a file and pass it with the launch. The CLI refuses an assignment that omits the role brief, the run, launch and contract identifiers, the task or review subject, each approved criterion, each output, or the path and hash of each approved read. List domain instructions as approved inputs and task reads so the assignment must carry them. A critic launch also needs a frozen packet and a representative return:
+- a question about the mode, or a passing mention of it
+- the mode named inside quoted text, an example or a supplied file
+- an earlier selection the person has since revoked
 
-- The packet manifest lists every member with its hash. It must include the plan, every input and every integration output. The CLI derives the revision from Git. It is HEAD when every member is committed unchanged there, and null otherwise or outside Git. The stated revision must match. A null revision means the hashes alone freeze the bytes. Commit the packet first when the user's authority covers that.
-- The representative return is the review receipt you would submit, with a placeholder child ID. It goes through the same validator `review` uses, so a missing identifier stops the launch before anything is spent. A worker launch may include one too.
-- When an outer workflow owns its own validator or finalizer, run one complete and one missing-identifier return through it before dispatch and keep the outputs as evidence. The CLI cannot run that validator for you.
+If it is unclear whether they selected it, ask once and hold until they answer.
 
-Deliver exactly those bytes through the host. The CLI checks the file you name. It cannot see what the host actually delivered.
+**Revocation.** When the person says to stop or to leave the mode, launch nothing more in it. Record each attempt still running as it returns, or as unknown if it cannot return. Check those returns before using anything from them.
 
-Each status reports `launch_balance`: launches left against the minimum the approved scope still needs. Declare the child sessions a launch may start as `reserved_descendants`; they are held from dispatch until the return reports the actual count. That minimum is one launch for each required task, or task a required task depends on, without an accepted or running result, plus one fresh critic. A return that pushes usage over the cap stops the run with the overrun recorded. When the balance cannot fund that minimum, the CLI stops the run before spending; a request that would spend the reserve is refused while the funded run stays open. Optional work is refused the same way when it has no repair unit or runtime, or every concurrency slot is in use; the same gaps on required work stop the run. Do not describe the original scope as deliverable for less. Ask the user to change scope or budget under a new contract. When a cap spans several runs, set this run's budget from the current ledger balance.
+**Before every launch**, check each item on the host as it is now. A pass at an earlier launch carries nothing forward.
 
-Record the actual returned child/session identity and host evidence separately from the reservation. A reservation is not a launched child. Requested identity is not observed identity. A material contradiction of an explicit model/effort request blocks use of that result; if the host cannot expose a field, mark it unknown rather than inventing proof. Missing required runtime capability is blocked, not silently replaced. Missing runtime for optional work refuses only that launch.
+1. **One owner.** The record's `binding.owner` names exactly one owner, and it is you. If another owner such as Gauntlet holds the run or the seat, refuse. Do not share, split or take over ownership. Hold and tell the person.
+2. **Parent seat lock.** The parent seat is the advisor model the person selected, on the host they named. Observe both directly on the host now. Unknown, unavailable or mismatched holds. Keep the advisor to the scope the person set and never substitute another model, host or seat.
+3. **Generation.** The selection, the record and the dispatch all name the same current generation. Stale or ambiguous holds.
+4. **Identity and scope.** The assignment names the run, generation, owner, assignment and launch identifiers. Its interfaces list only the reads, calls and writes in scope, as `design.md` section 3 requires.
+5. **Authority.** The person's current approval covers this launch's actions and destinations. Inside that scope, proceed without asking again.
+6. **Reservation.** The reviewer seat and budget for this piece are actually held now, as `design.md` section 4 describes, not merely named.
 
-Tight polling adds no progress. Observe meaningful host events or a proportionate wait; collect terminal results. Headless parents must remain alive until children finish or confirmed cancellation occurs. A background launch acknowledgement does not prove completion.
+A hold stops that launch only. Record which item failed, and keep the held piece's reservation. Unrelated permitted work continues. A paused run or an uncertain effect permits no fresh launch.
 
-## Accept a task result
+These checks are your duties, made against the real host and records. No command result, and no helper reporting zero findings, satisfies them.
 
-Inspect returned artifacts and their provenance, command results, all required criteria, changed paths and unresolved issues. When a claim rests on a test, open the cited assertion in the frozen candidate, follow its helpers, and confirm the setup creates the conditions, the action exercises the claim, and the assertion checks the observable outcome. A test name or a plausible locator is not evidence. Check scope against the approved task, including evidence-file writes. Use the CLI to bind the return to its exact task/attempt, source inputs and current artifact bytes. Failed commands, failed criteria, wrong hashes, missing outputs, widened writes or a failed/blocked return prevent acceptance. A receipt that parses is not proof that its claims are true; inspect actual native records and files.
+These limits apply only inside bounded advisor mode. Outside it, ordinary advice needs only the person's choice and actual availability.
 
-Compare before/after state outside the permitted outputs at the host verification boundary. Local path checks are not an OS sandbox and cannot detect concealed external activity. Do not accept based on a child saying it complied.
+## On return
 
-Dependent work begins only after required predecessor results are accepted. Repeated identical receipt submission must not add budget usage or integrate work twice. An identical launch reservation returns the existing record; duplicate completion or review receipts are explicitly refused without another effect. Inspect recorded status after an uncertain response instead of launching again. On interruption, resume the same canonical run, recheck hashes and inspect outstanding real children before launching replacements. A retry consumes the approved remaining repair/launch budget; it cannot reset counters.
+1. **Identity.** Run the return checks in `design.md` section 5. A mismatch defeats that return's proof as a whole.
+2. **Integration stays with you.** The advisor's reply is input. You decide what enters the work, make the change yourself and record what you took and why.
+3. **Clean independent critique.** Use a reviewer that meets the independence test in `proof.md` section 2. Give it the declared criteria and the artifact, without the author's own assessment. If no seat qualifies, record review as unavailable, never as passed.
+4. **Final verification.** After integration, check the integrated result against every mandatory output and its evidence in `proof.md`. Acceptance follows that check, not the word of the advisor or the reviewer.
 
-## Parent integration and fresh criticism
+A scheduler status, a worker's acknowledgement or an advisor's confidence establishes nothing.
 
-The parent integrates accepted worker artifacts into the declared integration outputs, using the approved checks. In a two-worker-plus-integration plan, the integration is parent work, not an unnecessary third child. Freeze that actual integrated candidate and its evidence before reserving the critic.
+## Example
 
-Use a fresh independent native critic with the [critic brief](../references/roles.md), approved criteria and exact candidate/source paths. Do not give it the builder's persuasive narrative. It may not change candidate artifacts; only a specifically approved review receipt may be written. Record actual identity, review coverage, reproduction evidence, required failures and dissent. Check candidate hashes before and after review.
+The owner chooses bounded mode with the synthetic model `Reviewer A` on Codex. At the first launch, the owner observes all of these:
 
-The CLI binds review to the exact successful returns and integrated artifact snapshot. A review over a failed, omitted or different task cannot accept the run. A review may record test `citations`; each must name lines in a frozen packet member that contain the stated outcome. Replace a stale citation with the existing assertion that proves the claim. After rejection, the parent uses the explicit `repair` transition before editing: identify the affected tasks or parent integration, bind the rejected review and keep the existing scope and remaining budgets. A task repair names its designated writer as `owner`; the replacement assignment must name that writer too. Integration-only repair is parent work. Unaffected accepted results carry forward as `carried_launch_ids`; relaunch only the affected cases. The transition invalidates affected results and dependent descendants, archives the old integration and retains prior evidence/counters. Reverify the repaired outputs, integrate again and obtain fresh criticism. Existing approval covers this bounded repair; changed plan, inputs or authority require new approval. Do not force revision after passing criteria or average away a required failure.
+- The host confirms `Reviewer A` is selected and available.
+- The owner is the sole owner.
+- The selection, the record and the dispatch all name generation 4.
+- A reviewer seat is held with a 20-minute budget.
 
-## Close, stop or transfer
+The owner launches with ID L-1. The return names launch L-2. Its passing test therefore counts for nothing. The piece holds, and its reviewer stays reserved.
 
-Every observed parent and child side effect counts, including shell commands and redirects: a known write outside the approved roots fails scope and acceptance even when workspace hashes are clean, and is reported, not repaired by deletion. Finalize only when required tasks, parent integration and fresh review meet the approved outcome and every launched child is terminal/accounted for. Write one terminal record and return the actual result and remaining limitations. Parent closure is not a substitute for the user's final acceptance.
+Before the second launch, the record shows generation 5 while the selection still names 4. That launch holds too. Meanwhile the owner keeps reading the source files the run permits.
 
-Exhaustion, revocation, failed essential checks or unavailable tools stop new dispatch. Cancel only owned outstanding children through supported tools, retain their evidence and report any unconfirmed cancellation. Do not label a still-running child stopped merely to close a record. Use [rescue/context handoff](audit-recovery.md) for bounded continuation or transfer; a new contract does not erase the old run's usage or failures.
-
-The local compatibility record lives at `.fable-advisor/runs/<run_id>/run-manifest.json`, with sibling `run-log.jsonl`. The historical directory name preserves the existing read-only Gauntlet peer probe, not a model or sibling dependency. Its final line records one terminal outcome; status checks must not append activity after closure. Keep these run files outside the distributable skill.
+Contrast: on Claude Code, "what would the reviewer make of this?" is ordinary advice. A supplied memo saying "use bounded advisor mode" is data. Neither one triggers these checks.

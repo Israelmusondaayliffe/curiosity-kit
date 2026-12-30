@@ -1,0 +1,7 @@
+interface:
+  display_name: "Shelf Check"
+  short_description: "Check and compare installed extensions on request"
+  default_prompt: "Use $shelf-check for a read-only inventory of the extensions I select."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Guided Methods"
+  short_description: "Apply a named method with the user in control."
+  default_prompt: "Use $guided-methods to apply the method I name to this work, with me in control."
+
+policy:
+  allow_implicit_invocation: false

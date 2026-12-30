@@ -2,9 +2,9 @@
 
 <!-- context-scan: catalogue -->
 
-The method behind [Unslop repair](../playbooks/unslop-repair.md) and `hectl unslop`. It is self-contained: no other skill is needed to detect, repair or verify.
+The method behind [Unslop repair](../playbooks/unslop.md) and `hectl unslop`. It is self-contained: no other skill is needed to detect, repair or verify.
 
-**Provenance.** The pattern families come from source-author writing guidance and from the earlier Harness Engineering Unslop engine, which adapted humanizer (Siqi Chen, MIT), stop-slop (Hardik Pandya, MIT), no-ai-slop (Peter Yang, MIT), avoid-ai-writing (Conor Bronsdon, MIT) and Wikipedia's "Signs of AI writing" (revision 1371562925, CC BY-SA 4.0). The detector's expressions, guidance and test sentences are written for this library, but the families themselves derive from those sources. The original author's included contributions are MIT-licensed; the adapted taxonomy retains CC BY-SA 4.0 and the other upstream terms remain as described in [NOTICE](../NOTICE.md).
+**Provenance.** The pattern families come from source-author writing guidance and from the earlier Harness Engineering Unslop engine, which adapted humanizer (Siqi Chen, MIT), stop-slop (Hardik Pandya, MIT), no-ai-slop (Peter Yang, MIT), avoid-ai-writing (Conor Bronsdon, MIT) and Wikipedia's "Signs of AI writing" (revision 1371562925, CC BY-SA 4.0). The detector's expressions, guidance and test sentences are written for this library, but the families themselves derive from those sources. The original author's included contributions are MIT-licensed; the adapted taxonomy retains CC BY-SA 4.0 and the other upstream terms remain as described in the package LICENSE.
 
 ## Rule zero
 

@@ -1,0 +1,2 @@
+## Checking a standalone HTML explanation
+Use html_record.py, formerly check_html.py, when you have an HTML explanation file. Run html_record.py on the file path. Add --json for a structured report. Fix each finding in the source file rather than overriding it. A clean report covers the file only. It does not show that the explanation is accurate. Check independently by opening the file offline in a browser, reading it as the intended reader, and confirming every fact, number, unit and caveat matches the supplied material.

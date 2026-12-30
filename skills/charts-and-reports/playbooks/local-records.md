@@ -1,0 +1,2 @@
+## Charts from a checked CSV
+Use chart_record.py when you have a checked CSV and want one chart. Give the CSV, the --label and --value columns, --unit, --title, --caption, --source and --alt text. Set --out to a path that overwrites nothing you need. Use --lower and --upper for an uncertainty range. Pass --expect-sha256 with the CSV's known hash so a changed input is caught before drawing. Check the result by opening the chart and matching each value, the unit and the source line against the CSV rows. The script does not clean data or change denominators.

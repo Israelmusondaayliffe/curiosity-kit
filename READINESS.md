@@ -1,14 +1,16 @@
 # Curiosity Kit release readiness
 
-Public clean-history release, published with the repository owner's approval. Directory acceptance is a separate review.
+## Version 2.0.0
 
-## Scope
+This version has 22 skills. [Installation and migration](INSTALL.md) explains how to move existing callers. The supported distribution paths are a Git marketplace and the matching app archive, subject to host permissions. Public directory submission is a different process.
 
-All 26 skill identities, full methods, host metadata and explicit-selection boundaries are retained. Personal instructions and examples now address the current user. No personalization framework, onboarding requirement or new runtime dependency was added.
+Both host manifests and the full and single-skill builds passed local package checks. The two archives were extracted and matched against the generated files, including executable flags. Claude Code accepted the plugin manifest and the marketplace. An isolated Git mirror exercised the marketplace commands on Codex and Claude Code. Each upgraded from 0.1.5 to 2.0.0 and ran the selected callback commands and a bounded local example. Each could remove the installation and read the earlier record after restoring 0.1.5 in a separate profile.
 
-Original contributions are MIT-licensed under LICENSE. Third-party notices and terms remain scoped to their material. Every generated package carries the original-contribution license; each skill keeps its applicable third-party credits.
+Those checks cover local clients and files. They cannot certify account imports, automatic host event delivery, access to a private service or a completed media export. Check the active plugin in a new session. Do not use an earlier release’s results as evidence of current support.
 
-Private plans, qualification runs, conversation evidence, evaluation archives and historical development files are excluded from this public tree. The source edition keeps that evidence privately. The public repository began with a new clean root; the private review ancestry and unsanitized seed were not imported.
+## Earlier releases
+
+These notes describe older versions and their original names. For current requirements and data handling, use the [README](README.md#requirements-and-limits).
 
 ## Version 0.1.5
 

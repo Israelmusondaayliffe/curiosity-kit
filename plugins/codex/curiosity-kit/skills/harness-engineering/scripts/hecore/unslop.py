@@ -175,7 +175,7 @@ def method_digest() -> str:
     skill = Path(__file__).resolve().parents[2]
     parts = [skill / "scripts" / "hecore" / "unslop.py", skill / "scripts" / "hecore" / "unslop_patterns.py",
              skill / "references" / "unslop-method.md",
-             skill / "playbooks" / "unslop-repair.md"]
+             skill / "playbooks" / "unslop.md"]
     missing = [str(p) for p in parts if not p.is_file()]
     if missing:
         raise HectlError("unslop method incomplete: " + ", ".join(missing))

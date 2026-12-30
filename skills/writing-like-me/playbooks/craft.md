@@ -1,52 +1,118 @@
-# Focused craft: hook, thesis, promise, analogy, transition
+# Single writing moves
 
-Select only the requested operation and craft. Preserve diagnose/propose/revise scope, the writer's actual position and source evidence. A craft call never starts reviewers or a new writing lifecycle. Respect the requested number of options. When unspecified, give one strong hook/transition or a small genuinely useful choice set; do not force three because a template once showed three. Examples of moves are not permission to invent experience, data or events.
+Each section below is one move that works on its own. It advises on a move the writer selects, for a draft in progress or a passage the writer brings.
 
-## Hook
+**Rules for every move**
 
-Find what the piece actually delivers, what matters to the reader and which supplied material can open it honestly. A hook earns attention; it need not be the thesis, and a vivid opening can still foreground the wrong idea. Use [BLUF](bluf.md) for that distinction.
+- Every option uses only the writer's material.
+- Protected text stays exact, and the writer's hedges stay in.
+- No move is a sentence pattern to apply everywhere.
+- When the writer has not chosen, offer two or three options that differ in substance, and say what each one suits.
 
-The ten source hook families remain available:
-- Already-happened: open on a supported outcome before explaining how it happened.
-- Paradigm flip: challenge an assumed truth with evidence, not contrarian performance.
-- Visceral moment: a sourced sensory detail or emotion makes an experience tangible.
-- Time stamp: a real date or moment establishes the change or stakes.
-- Failed expert: a documented competent person's mistake exposes a useful limit.
-- Future glimpse: a clearly framed projection grounded in observable change, not a future fact.
-- Contradiction: hold two supported but apparently conflicting observations together.
-- Vulnerability: use an admission the writer actually supplied, not manufactured intimacy.
-- Stats shock: use a sourced number whose comparison matters; never invent its denominator or significance.
-- Definitional challenge: clarify a familiar term by showing what its usual definition misses.
+**Where to go next**
 
-Choose families that fit the content and emotional register. Write a usable opening, usually one to three sentences; label alternative approaches only when helpful. Remove throat-clearing without deleting necessary orientation. Check that the body repays the hook.
+- Placing a chosen option into prose the writer already wrote is an edit. Use [edit.md](edit.md) once they authorize it.
+- Writing a whole piece around the move belongs to [draft.md](draft.md).
+- Destination expectations are in [../references/channels.md](../references/channels.md).
 
-## Thesis
+**When to stop.** A move is finished when the writer has the options, or has advice on the chosen option with its failure check answered. Every step below is advice. The writer's text stays as supplied until an authorized edit through [edit.md](edit.md) changes it, so describe an option as proposed, never as already applied.
 
-Identify what the writer is saying or exploring before making it memorable. Candidate approaches include reframing familiar material, connecting domains, naming an observed but poorly described phenomenon, exposing a supported mechanism, a useful paradox, a genuine question, pattern recognition, a qualified synthesis, a clarifying distinction or a grounded prediction. Novelty is not required and coined jargon is not a substitute for thought.
-
-Test each proposed thesis: is it specific enough to mean something, supported at its stated scope, arguable when the genre calls for argument, and generative rather than a slogan? Distinguish a claim the writer made from your proposed stronger version. Do not promote an attractive latent argument without writer judgment when it changes their position. Return one or two sentences per option and the relevant source cue when needed.
-
-## Promise
-
-Determine the real reader payoff and whether the piece can deliver it. A promise may preview a destination, framework, question, challenge, discovery or map. An admission of what learning cost the writer requires source support. Possible functions are appetite, stakes, expectations, trust and momentum; none demands inflated urgency or a transformation claim.
-
-Use concrete value, source-earned authority and appropriate emotional register. Ask whether the reader would be satisfied if the body delivered exactly this promise. Match the energy of what follows. Do not promise resolution the writer has not reached, fabricate scarcity or turn an informative article into a sales pitch. Return the requested options as usable prose with a short distinction between approaches.
+**When material is thin.** Give the move with a marked gap, such as "[needs: the customer's actual words]", rather than invent the missing piece.
 
 ## Analogy
 
-Identify the unfamiliar mechanism, then what this particular audience already understands. Match underlying relationships rather than shared adjectives. Physical processes, ordinary activities and social situations can offer useful vehicles, but a vehicle requiring equal explanation is no help.
+An analogy borrows something the reader already understands to carry one property of something they do not.
 
-For each option state the correspondence, what it clarifies and where it breaks. Test whether the mapping predicts something useful and whether it introduces a false causal implication. Prefer concrete and unfamiliar-to-familiar explanations; avoid mixing metaphors. Keep literal precision beside the image for technical work. Never imply that an analogy is evidence. If none holds, explain the mechanism directly rather than force one.
+1. Name the single property that has to land.
+2. Pick a comparison this reader knows well. A board, a support team and a room of engineers know different things.
+3. Find where the comparison breaks. If the break would mislead this reader, say so in the piece.
+4. Use the plain statement whenever it is already clear. An analogy costs the reader effort.
 
-## Transition
+**Example.** The notes say the delay is a few seconds, and the reader is a non-technical board: "It works like branches sharing one price list. For a few seconds after a change, two branches can quote different prices, and then they agree." "A few seconds" is in the sentence because "overnight" is what a board would otherwise picture.
 
-Read the end of section A and start of B in the whole piece. Identify the actual relationship, then choose:
-- Logical bridge: B follows from, qualifies, challenges or applies A.
-- Story flow: an event, image, question or continuing action carries the reader forward.
-- Sudden shift: a purposeful contrast or cut whose connection becomes clear soon enough.
+**Failure check.** Ask two questions. Does the comparison add a claim the writer never made, such as hinting that data is lost? Would this reader have to look up the comparison itself? A yes to either means change the analogy or drop it.
 
-Arguments and how-to work usually benefit from logical bridges; personal essays and profiles may favor story flow or an earned cut. These are weights, not rules. A bridge is usually one or two sentences, or no added sentence when juxtaposition already works. Do not fabricate a relationship to smooth a discontinuity; flag the underlying gap. Keep useful formal connectors, cut mechanical “moreover”/“another point” only when they add nothing. Vary the move when repeated transitions make the structure audible.
+## Lead
 
-## Shared check
+The lead puts what the reader must decide, do or know into the first sentence. It suits readers who act on the piece.
 
-Does the proposed craft improve this piece, preserve protected quotations and factual certainty, and sound like this writer? Return the requested fragment or finding, not an unsolicited full rewrite. Carry meaningful thesis changes back to the writer; ordinary in-scope wording improvements need no extra approval.
+1. Name the reader's next action.
+2. Write the sentence that lets them take it.
+3. Follow it with the reason they would ask for first.
+4. Match the writer's certainty. "We may need March" stays a maybe.
+
+Different leads suit different jobs. Choose by what the reader does next:
+
+- **Decision.** "We recommend moving launch to March."
+- **Request.** "I need your approval of the March date by Friday."
+- **Change.** "From version 4.2, exports over 10,000 rows stream instead of timing out."
+- **Finding.** "Fortnightly releases cut support tickets, and two customers waited longer for fixes."
+- **Status.** "Launch is on track except for two failing integration tests."
+
+**Failure check.** Suppose the reader stops after the first sentence. Would they know what is being asked or decided? Then compare the lead with the notes. A lead that sounds surer than the notes needs rewording.
+
+## Openings
+
+An opening earns attention from a reader who can leave at any moment, as in a feed, a talk or a long article. Where the reader must act on the piece, the lead above usually serves better.
+
+1. Draft two or three openings, each built from different material:
+   - a moment from the writer's own notes
+   - the reader's problem, stated as the reader would say it
+   - a fact or number the writer supplied
+   - the plain claim, said without warm-up
+2. Test each one against the destination in [../references/channels.md](../references/channels.md).
+3. Keep the one that leads most directly into what the piece delivers.
+
+**Example.** A post about the migration notes, used in the drafting example:
+
+- **Moment.** "The alert said the migration was done. Nothing would deploy." Use this only if the notes describe that moment.
+- **Fact.** "Our deploys take 6 minutes now. They took 40."
+- **Plain claim.** "The migration cost us 2 days. Deploys went from 40 minutes to 6."
+
+**Counterexample.** A question asked out of habit, such as "Ever wondered why deploys are slow?" Another is a vivid scene the writer never described.
+
+**Failure check.** Ask three questions. Is every detail in the opening from the material? Does the next paragraph pay it off? Would the writer say it aloud?
+
+## Thesis
+
+The thesis is the one claim the piece argues.
+
+1. Write it as one sentence that a reasonable reader could disagree with.
+2. Keep the writer's qualifiers and scope.
+3. Check that each section supports the claim, limits it or answers an objection to it. Move or cut a section that does none of these.
+
+**Example.** Compare two candidates:
+
+- "For a team our size, fortnightly releases cost less than they saved." This argues something.
+- "Release cadence matters." Nobody would dispute it, so it argues nothing.
+
+**Failure check.** Ask two questions. Could anyone disagree with the claim? Does the evidence reach as far as the claim goes? "For a team our size" is the writer's own limit, so it stays even when a bolder line sounds better.
+
+## Promise
+
+The promise is what the reader is told, or can tell, they will get. The rest of the piece has to deliver it.
+
+1. Name what the reader will leave with: a decision, a method, an answer or a warning.
+2. Find the passage that delivers it.
+3. If no passage does, choose one of two fixes. Shrink the promise to what the piece gives, or add the missing part from the writer's material.
+
+**Example.** A workshop opening says "You will leave with five questions to run on your own release notes." That holds only if the talk goes through all five questions.
+
+**Failure check.** Put the promise beside the ending. An unpaid promise gets cut or paid. A promise of something the writer has not supplied, such as "the full data", fails even if it sounds appealing.
+
+## Transitions
+
+A transition tells the reader how the next part relates to the last.
+
+1. Name the relation. It may be cause, contrast, consequence, example, time or a change of subject.
+2. If the content already shows the relation, use no bridge word.
+3. Otherwise write a short bridge that carries one specific thing across.
+
+**Example.** "That fixed the timeouts. It did nothing for the 50 MB limit." The contrast carries the reader across, and no connective is needed.
+
+**Counterexample.** "Moving on." "Now let's dive into the details." "Furthermore" opening three paragraphs in a row.
+
+**Failure check.** Read the last sentence of one part and the first sentence of the next.
+
+- If a reader could not say how the two connect, name the relation.
+- If deleting the bridge changes nothing, delete it.

@@ -75,7 +75,7 @@ class UnslopGateTests(TempCase):
         return hectl("unslop", "freeze", "--audit", self.out / "audit.json", "--output", self.out / "freeze.json")
 
     def ledger(self, digest="", **overrides):
-        ledger = json.loads((SKILL / "assets/templates/unslop-ledger.json").read_text())
+        ledger = json.loads((SKILL / "assets/unslop-ledger.json").read_text())
         ledger["run_id"] = "r1"
         ledger["approval"].update(evidence="chat approval", approved_paths=[str(self.doc)])
         ledger["findings"] = [{"id": "F-1", "state": "repaired", "evidence": "line 3"}]

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Gauntlet local CLI. No models, network, installation, or external execution."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import argparse
 import json
 import sys

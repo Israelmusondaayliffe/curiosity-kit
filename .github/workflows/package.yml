@@ -28,10 +28,10 @@ jobs:
       - name: Check release behavior and package integrity
         run: python3 -B -m unittest discover -s build -p 'test_*.py' -v
       - name: Gauntlet tests
-        run: python3 -B -m unittest discover -s skills/gauntlet/tests -v
+        run: python3 -B -m unittest discover -s evals/gauntlet/tests -v
       - name: Memory tests (the diagnostic needs Python 3.11 or later)
         if: matrix.python != '3.9'
-        run: python3 -B -m unittest discover -s skills/memory/tests -v
+        run: python3 -B -m unittest discover -s evals/memory/tests -v
       - name: Web Product Studio record checker tests
         run: python3 -B -m unittest discover -s evals/web-product-studio -p 'test_*.py' -v
       - name: Coding Studio standalone route tests

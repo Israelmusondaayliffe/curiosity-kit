@@ -17,7 +17,7 @@ class ReceiptTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             plan = root / "plan.json"
-            fixture = json.loads((SKILL / "assets/templates/operations-plan.json").read_text())
+            fixture = json.loads((SKILL / "assets/operations-plan.json").read_text())
             fixture.update(run_id="sample", allowed_roots=[str(root)])
             fixture["operations"][0]["target"] = str(root / "sample.txt")
             plan.write_text(json.dumps(fixture))

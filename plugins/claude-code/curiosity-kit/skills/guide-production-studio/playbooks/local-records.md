@@ -1,0 +1,2 @@
+## Older guide checks
+Use guide_record.py, formerly check_guide.py, on an existing guide file. It has four separate modes: record, review, scan and links. Run the mode that matches the job and read its output before you run another. Pass --root, an --audience of author, participant, presenter or public, and --exclude-file for files to skip. Set --audience to the reader who will actually receive the file, so that presenter notes are checked against participant copies. Check independently by following the guide as a newcomer would and opening every link.

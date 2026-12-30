@@ -22,23 +22,12 @@ from hecore.common import HectlError, load_json, write_json  # noqa: E402
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
-    "playbooks/research.md", "playbooks/skill-evaluation.md", "playbooks/skill-repair.md", "playbooks/meta-audit.md",
-    "references/skill-design.md", "references/review-methods.md", "references/evaluation-contract.md",
-    "references/review-interface.md", "references/authoring-sources.md",
-    "references/meta-audit/harness.md", "references/meta-audit/security.md", "references/meta-audit/work-system.md",
-    "scripts/hecore/authoring.py", "scripts/hecore/evaluation.py", "scripts/hecore/review.py", "assets/review.html",
-    "SKILL.md",
-    "playbooks/interview.md", "playbooks/audit.md", "playbooks/plan.md", "playbooks/build.md", "playbooks/run.md",
-    "playbooks/verification.md", "playbooks/maintenance.md", "playbooks/instruction-files.md",
-    "playbooks/context-subtraction.md", "playbooks/skill-authoring.md", "playbooks/plugin-authoring.md",
-    "playbooks/model-prompts.md", "playbooks/unslop-repair.md", "playbooks/unhobble.md",
-    "references/platforms.md", "references/architecture.md", "references/context-doctrine.md",
-    "references/subtraction-protocol.md", "references/approvals.md", "references/proof.md",
-    "references/interview-branches.md", "references/unslop-method.md", "references/unhobbling-patterns.md",
-    "assets/templates/operations-plan.json", "assets/templates/profile.json",
-    "assets/templates/claude-global.md", "assets/templates/claude-project.md", "assets/templates/cowork-contract.md",
-    "assets/templates/agents-global.md", "assets/templates/agents-workspace.md", "assets/templates/agents-project.md",
-    "assets/templates/unslop-ledger.json", "assets/templates/verifier-receipt.json",
+    "SKILL.md", "playbooks/build.md", "playbooks/verify.md", "playbooks/evaluate.md", "playbooks/audit.md",
+    "playbooks/unslop.md", "playbooks/unhobble.md", "scripts/hecore/authoring.py",
+    "scripts/hecore/evaluation.py", "scripts/hecore/unslop_patterns.py",
+    "scripts/hecore/review.py", "assets/review.html",
+    "assets/operations-plan.json", "assets/profile.json", "assets/unslop-ledger.json",
+    "assets/verifier-receipt.json", "references/unslop-method.md",
 ]
 
 
@@ -53,7 +42,7 @@ def cmd_selfcheck(args) -> int:
     result = packaging.check_skill(SKILL_ROOT)
     templates = []
     for name in ("operations-plan.json", "profile.json", "unslop-ledger.json", "verifier-receipt.json"):
-        path = SKILL_ROOT / "assets" / "templates" / name
+        path = SKILL_ROOT / "assets" / name
         if path.is_file():
             try:
                 json.loads(path.read_text(encoding="utf-8"))
