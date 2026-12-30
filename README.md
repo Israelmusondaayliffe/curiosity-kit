@@ -1,282 +1,658 @@
 # Curiosity Kit
 
-Turn a page of rough notes into a decision, a chart and a message you can review. Curiosity Kit gives you 22 skills. Start with **Chief of Staff** when the work crosses several skills, or pick the specialist you need. You can try the first task with made-up notes and no connected accounts.
+**Version 2.0.0** · [Beginner’s guide in Notion](https://typhoon-ceramic-c75.notion.site/Curiosity-Kit-beta-install-guide-and-check-in-40f8f54141668139a141eec99bb89da5) · [Install](#install) · [Upgrade](#upgrade) · [Try it](#your-first-task) · [22 skills](#the-22-skills) · [Get help](#troubleshooting)
 
-**Version 2.0.0** · [Install](#install) · [Try it](#your-first-task) · [Choose a skill](#the-22-skills) · [Upgrade](#upgrade) · [Fix a problem](#troubleshooting) · [Remove or roll back](#remove-or-roll-back)
+Curiosity Kit is a plugin that brings 22 skills into your AI app. A **skill** teaches your AI how to do a particular job. A **plugin** lets you install and update the skills together.
 
-[Step-by-step guide](INSTALL.md) · [What has been tested](READINESS.md)
+Have rough notes and need a message for your team? Start with **Chief of Staff**. It can use **Continuity Vault** to check what changed and **Writing Like Me** to draft the message. If you know which skill you want, pick it directly.
+
+<details>
+<summary>How your AI finds what it needs</summary>
+
+A **playbook** is a set of steps inside a skill for one particular job. Choosing the right skill or playbook for your request is called **routing**. Opening the instructions in stages, as they’re needed, is called **progressive disclosure**.
+
+Think about how you’re using this guide. You can skip the installation steps for apps you don’t use. Your AI can do something similar. It can start with a list of skills, open the main instructions for the skill it needs, then read the relevant playbook. It can leave the filmmaking instructions closed while it sorts out your meeting.
+
+Your AI has a limited amount of room for the conversation, your files and its instructions. That room is called **context**. AI models process text in little pieces called **tokens**. Reading fewer irrelevant instructions uses fewer tokens and leaves more room for your work.
+
+A skill starts with a file called `SKILL.md`. The other four parts are optional. Here’s how [Guide Production Studio](https://github.com/Israelmusondaayliffe/curiosity-kit/tree/main/skills/guide-production-studio) uses them.
+
+- **SKILL.md** tells the AI which instructions to follow for a tutorial, a review or another job.
+- **Playbooks** walk it through a particular job, like checking whether a beginner can follow a guide.
+- **References** explain details it may need to look up, such as how a check works.
+- **Assets** give it something to start with, like a blank guide template.
+- **Scripts** are small programs it can run when the app allows it, such as a checker that finds broken links to local files.
+
+You don’t have to open or edit any of these files.
+
+</details>
 
 ## Install
 
-**Verified locally.** Codex CLI and Claude Code can install all 22 skills from the GitHub marketplace. Start the first task by choosing Chief of Staff explicitly.
+Open the app you plan to use. Sign in and check that you’re allowed to install plugins. For **Codex** or **Claude Code**, open the project where you’ll work. These two routes were tested for both new installs and updates. The app needs access to its plugin commands and Git, the tool it uses to fetch the Kit. Ask it to check if you’re unsure.
 
-**Cloud imports unverified.** ChatGPT and Claude each have a separate ZIP below. Use the matching file if your account offers plugin uploads. Both packages passed local checks. Neither cloud import was tested in a signed-in account.
+**First install.** In Codex or Claude Code, copy the whole box into the chat, including the commands. The request you give your AI is a **prompt**. The commands tell it exactly what to run. A **marketplace** is the list your app uses to find plugins.
 
-Choose one route for the app and workspace where you want to work. Check the installed list first. If you see **Curiosity Kit**, [upgrade that copy](#upgrade). For a shared account, check whether it already appears in your other app before adding a second copy.
-
-| Where you work | Use this route | Example |
-| --- | --- | --- |
-| Codex | [Codex marketplace](#codex) | Review a change in a local project |
-| Claude Code | [Claude Code marketplace](#claude-code) | Fix a test and inspect the diff |
-| ChatGPT or ChatGPT Work | [ChatGPT web](#chatgpt-work) | Turn notes into an agenda |
-| Claude chat or Cowork | [Claude plugin library](#claude-app--cowork) | Draft a guide or work on authorized files in Cowork |
-
-### Ask your AI to help
-
-Give your assistant this request. It may need you to choose a file or confirm a permission.
-
-```text
-Help me install Curiosity Kit from https://github.com/Israelmusondaayliffe/curiosity-kit in this app. First check the account, workspace and existing copies. If already installed, tell me the version and stop before changing it. Otherwise follow the official steps for this app only. Keep my other plugins and settings. Show me any permission I need to review. Then check the version and help me try one skill.
-```
+**Already have the Kit or use ChatGPT or Claude chat?** [Choose your update or ZIP instructions](#upgrade).
 
 ### Codex
 
-Ask Codex to run the commands in order. The first registers the source, the second installs the Kit and the last lists plugins.
+Copy this into Codex. If the app asks for approval, check the name and source first. If it can’t run commands, ask it to explain what’s missing before installing anything else.
 
-```sh
+```text
+Hey Codex, install Curiosity Kit 2.0.0 for me. Keep my other plugins and personal settings intact.
+
+Check this app first.
+codex plugin list
+codex plugin marketplace list
+
+If it’s already installed, report the version and stop. Skip the marketplace add command if this exact source is already registered. Stop on a conflict, missing access or error and tell me what to do next.
+
 codex plugin marketplace add https://github.com/Israelmusondaayliffe/curiosity-kit
 codex plugin add curiosity-kit@curiosity-kit
 codex plugin list
+
+Show me whether there’s one enabled copy at 2.0.0. If you can’t check, say so.
 ```
 
 ### Claude Code
 
-Ask Claude Code to register the repository, install its plugin and list what is active.
+Copy this into Claude Code. If the app asks for approval, check the name and source first. If it can’t run commands, ask it to explain what’s missing before installing anything else.
 
-```sh
+```text
+Hey Claude Code, install Curiosity Kit 2.0.0 for me. Keep my other plugins and personal settings intact.
+
+Check this app first.
+claude plugin list
+claude plugin marketplace list
+
+If it’s already installed, report the version and stop. Skip the marketplace add command if this exact source is already registered. Stop on a conflict, missing access or error and tell me what to do next.
+
 claude plugin marketplace add Israelmusondaayliffe/curiosity-kit
 claude plugin install curiosity-kit@curiosity-kit
 claude plugin list
+
+Show me whether there’s one enabled copy at 2.0.0. If you can’t check, say so.
 ```
 
-For either route, stop at the first error. If the marketplace is already present, verify its source before skipping that step. A successful installation should leave one enabled `curiosity-kit@curiosity-kit` at **2.0.0** in the intended profile. If the list omits the version, inspect the installed plugin details. Restart the app if prompted and [test the skill](#your-first-task).
-
-### ChatGPT Work
-
-**Account import unverified.**
-
-You can start on the web even if you plan to use the plugin in another ChatGPT surface. Availability [depends on your account and workspace](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
-
-Use [curiosity-kit-chatgpt.zip](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-chatgpt.zip) with [ChatGPT Plugins](https://chatgpt.com/plugins).
-
-1. Sign in to the ChatGPT account you plan to use and open ChatGPT on the web.
-2. Open Plugins and look at your library first. If the Kit is present, inspect its source and version. Use [Upgrade](#upgrade) for an older copy. For a current copy go to [the first task](#your-first-task).
-3. For a first import, choose Add, then Upload plugin archive or Add ZIP file. Labels can vary by account.
-4. Pick `curiosity-kit-chatgpt.zip`. The Claude file is a different package. Review the source and permissions before continuing.
-5. If upload is missing, stop and report the app and account type to your workspace admin or support.
-6. Open a new session and [check the skill and its work](#your-first-task).
-
-### Claude app / Cowork
-
-**Account import unverified.**
-
-Use [curiosity-kit-claude.zip](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-claude.zip) with [Claude Plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
-
-1. Sign in to the Claude account you plan to use.
-2. Open Plugins and look at your library first. If the Kit is present, inspect its source and version. Use [Upgrade](#upgrade) for an older copy. For a current copy go to [the first task](#your-first-task).
-3. For a first import, choose Add, then Upload plugin where it is available. Labels can vary by account.
-4. Pick `curiosity-kit-claude.zip`. The ChatGPT file is a different package. Review the source and permissions before continuing.
-5. If upload is missing, stop and report the app and account type to your workspace admin or support.
-6. Open a new Claude chat or Cowork session, use `/` or **+** to select the Kit skill, and [check the skill and its work](#your-first-task).
-
-Use the ZIP for the app you chose, never GitHub’s whole-repository archive. Attaching a file to a conversation does not install a plugin. A control labeled **Upload Skill** takes a single skill. It cannot replace the plugin importer. Keep an import private, verify the source and review requested capabilities. Stop if the app asks you to publish or change workspace policy.
-
-## Your first task
-
-Open a **fresh session** in the intended account. Select **Chief of Staff** from **Curiosity Kit**. In Codex use the skill picker or `$chief-of-staff`. In Claude Code choose `/curiosity-kit:chief-of-staff`. If names overlap, confirm the plugin before continuing.
-
-```text
-Our demo moved from Monday to Thursday. We have 30 minutes and three volunteers. Give me a timed agenda and a two-line update for the volunteers. Do not send it or save anything. Name the plugin and skill you actually opened. If you cannot open it, say so.
-```
-
-Check both parts.
-
-1. **The right skill opened.** Look for an activation card, source path or session trace identifying Curiosity Kit and `chief-of-staff`. If the app only shows the answer, record activation as unconfirmed. A convincing answer or a plugin listing alone cannot prove it.
-2. **The result works.** The agenda totals 30 minutes, the update names Thursday and nothing was sent. If you still see Monday as the event day, correct the draft before using it.
-
-### Try a specialist
-
-Select Charts and Reports directly, then give it a small comparison.
-
-```text
-Compare 18 completions out of 20 in April with 24 out of 40 in May. Show the rates, the difference in percentage points and one sentence for my team.
-```
-
-The count rose by six but the rate fell from 90% to 60%, a drop of 30 percentage points. No spreadsheet or chart library is needed for this check.
-
-### Optional routing
-
-Manual selection works without changing any rules. To have Chief handle mixed requests automatically, ask Harness Engineering to inspect the effective project instructions and propose the [routing rule](skills/harness-engineering/playbooks/setup.md#optional-routing). Review the file, backup and undo before approving. Use one effective rule per project and host. Codex reads `AGENTS.md` and Claude Code reads `CLAUDE.md`. Test in a new session with an unnamed mixed request and a simple typo fix. The first should open Chief and the second should stay simple.
-
-**Four skills require your direct launch.** Select AI Film Studio, Gauntlet, Guided Methods or Shelf Check yourself. For Shelf Check, also state exactly what to inventory. A hidden entry may be installed. If your app has no way to launch it, use a supported host. Opening a file by hand does not bypass that choice.
-
-| Skill | Codex | Claude Code |
-| --- | --- | --- |
-| AI Film Studio | `$ai-film-studio` | `/curiosity-kit:ai-film-studio` |
-| Gauntlet | `$gauntlet` | `/curiosity-kit:gauntlet` |
-| Guided Methods | `$guided-methods` | `/curiosity-kit:guided-methods` |
-| Shelf Check | `$shelf-check` | `/curiosity-kit:shelf-check` |
-
-## The 22 skills
-
-Choose by the result you want. Follow the linked name for the full procedure. For a direct-launch skill, choose its command first and then give it the example request.
-
-[Start or decide](#start-or-decide) · [Research and explain](#research-and-explain) · [Write and produce](#write-and-produce) · [Build and improve](#build-and-improve) · [Run and check](#run-and-check)
-
-### Start or decide
-
-| Skill and ID | Try asking | What to expect | When to switch | Access and approval |
-| --- | --- | --- | --- | --- |
-| [Chief of Staff](skills/chief-of-staff/SKILL.md)<br>`chief-of-staff`<br>Coordinates mixed work and uses Ponytail to test a simpler fix | “Prepare my day and list open follow-ups” | One checked result with support and limits | Ask a specialist directly for single-skill work | No setup needed. Connecting a calendar or saving a preference is optional and requires consent. |
-| [Strategy Room](skills/strategy-room/SKILL.md)<br>`strategy-room`<br>Helps you choose under uncertainty with option maps, evidence checks and reversible experiments | “Help me decide between these two offers” | A shortlist, decision brief or experiment plan | Founder Revenue Studio suits pricing and first customers | A decision can start with notes. Request an interview explicitly and stop it anytime. |
-| [Outcome Engine](skills/outcome-engine/SKILL.md)<br>`outcome-engine`<br>Carries a direction you already chose to a result you can inspect and accept | “Apply this correction across the plan” | An inspectable result ready for your acceptance | Strategy Room suits choosing the direction first | Agree on the outcome. Use connected tools only for authorized actions. Approve delivery separately. |
-| [Founder Revenue Studio](skills/founder-revenue-engine/SKILL.md)<br>`founder-revenue-engine`<br>Finds prospective buyers and checks what they have committed to | “Build a lead list for our first pilot” | Lead lists, discovery notes, offers, outreach drafts and commitment counts | Strategy Room suits a broader choice under uncertainty | Choose sources first. Current prospect research needs search access. No outreach without approval. |
-
-### Research and explain
-
-| Skill and ID | Try asking | What to expect | When to switch | Access and approval |
-| --- | --- | --- | --- | --- |
-| [Last30Days](skills/last30days/SKILL.md)<br>`last30days`<br>Finds what changed about a subject recently and how reliable that is | “What changed about this topic in the past 30 days?” | A dated change summary with reliability and next steps | Continuity Vault suits recovering facts from old notes | Fresh research needs accessible sources. Agree before any paid search, saved watch or schedule. |
-| [Knowledge Work Superpowers](skills/knowledge-work-superpowers/SKILL.md)<br>`knowledge-work-superpowers`<br>Turns evidence into a sound decision and a usable written result | “Check the claims in this draft against these sources” | An audited draft, reconciled numbers or an interview guide | Strategy Room suits choosing between options | Provide the evidence. External lookups need access. Approve sharing separately. |
-| [Charts and Reports](skills/charts-and-reports/SKILL.md)<br>`charts-and-reports`<br>Builds and audits charts and reports for a named reader | “Turn these sales numbers into a board brief” | A chart, brief or audit answering the reader's question | Writing Like Me suits prose with no data behind it | Approve exports separately. Charts need the underlying data and a renderer. |
-| [Explanation Studio](skills/explanation-studio/SKILL.md)<br>`explanation-studio`<br>Explains terms, AI output, code changes or decisions in plain words at your chosen depth | “Explain this error message simply” | A plain explanation, with practice or a drawing on request | Guide Production Studio suits a lasting manual | Plain explanations need only the material. Ask before building an interactive file. |
-| [Continuity Vault](skills/continuity-vault/SKILL.md)<br>`continuity-vault`<br>Recovers trusted facts and next steps from messy notes and logs | “What did these notes decide, and what is next” | A trusted digest or handoff with gaps marked | Last30Days suits what changed in a recent window | Supply the records you want read. A memory connection is optional. Approve any new save. |
-
-### Write and produce
-
-| Skill and ID | Try asking | What to expect | When to switch | Access and approval |
-| --- | --- | --- | --- | --- |
-| [Writing Like Me](skills/writing-like-me/SKILL.md)<br>`writing-like-me`<br>Drafts, edits and checks writing so it sounds like you | “Draft a LinkedIn post from these notes in my voice” | A draft for your approval, with voice checks | Guide Production Studio suits a how-to or README | Supply a sample for a close voice match. Saving a voice guide or sending a draft needs approval. |
-| [Guide Production Studio](skills/guide-production-studio/SKILL.md)<br>`guide-production-studio`<br>Writes, revises and reviews guides, READMEs, command references and workshop packs | “Write a README a newcomer can follow” | A guide a newcomer can follow and recover from | Model Prompt Lab suits a prompt on its own | Provide the command source. Approve any live installation test separately. |
-| [Visual Production Studio](skills/visual-production-studio/SKILL.md)<br>`visual-production-studio`<br>Produces images, edits and motion with engine-ready prompts and cast continuity | “Write a Midjourney prompt for this product shot” | Field-based prompts, storyboards, retouch notes or a delivery review | AI Film Studio suits a film's story and cut | Directions need only a brief. Rendering requires a compatible tool and permission to use the assets. |
-| [AI Film Studio](skills/ai-film-studio/SKILL.md)<br>`ai-film-studio`<br>Develops, directs and finishes AI-made films, series and shorts | “Develop this short and check its production package” | A shot plan and continuity checks, with render status where available | Visual Production Studio suits still-only images | Launch it yourself. Generation needs a suitable media tool and rights to the inputs. |
-| [Web Product Studio](skills/web-product-studio/SKILL.md)<br>`web-product-studio`<br>Designs, builds, fixes and proves web pages and apps | “Make this landing page work on phones” | Responsive code, a review or visitor-path proof with a handoff | Coding Studio suits work with no visitor surface | Preview needs a browser. Publishing, deployment and external uploads need separate approval. |
-
-### Build and improve
-
-| Skill and ID | Try asking | What to expect | When to switch | Access and approval |
-| --- | --- | --- | --- | --- |
-| [Coding Studio](skills/coding-studio/SKILL.md)<br>`coding-studio`<br>Plans, builds, debugs, reviews and ships changes in a real project | “Find why this test fails and fix it” | A focused change and a note on what it touched | Web Product Studio suits visitor-facing pages | Use an authorized project. Agree on the edit scope and available test tools before changing files. |
-| [Guided Methods](skills/guided-methods/SKILL.md)<br>`guided-methods`<br>Guides a named method, including a Retro on one coding session | “Run issue triage on this backlog with me in control” | Steps and drafts that wait for your choices | Chief of Staff suits work with no named method | Launch Guided Methods yourself. A tracker is optional. Approve changes before filing anything. |
-| [Practice Compiler](skills/practice-compiler/SKILL.md)<br>`practice-compiler`<br>Decides whether repeated workflow friction justifies a change, then pilots it reversibly | “This handoff keeps breaking. Is a fix worth it?” | A keep, revise or retire call based on fresh evidence | Outcome Engine suits a one-off delivery | Choose which examples may be read. Approve any saved procedure, pilot or rollout. |
-| [Model Prompt Lab](skills/model-prompt-lab/SKILL.md)<br>`model-prompt-lab`<br>Writes, ports and audits prompts for other models | “Write a resume prompt for this interrupted job” | A prompt with a check, a diagnosis or a reasoned model pick | Agent Ops suits running the job itself | Prompt drafting needs only a goal. Live comparisons need model access and a separate allowance. |
-
-### Run and check
-
-| Skill and ID | Try asking | What to expect | When to switch | Access and approval |
-| --- | --- | --- | --- | --- |
-| [Agent Ops](skills/agent-ops/SKILL.md)<br>`agent-ops`<br>Designs, runs, changes, recovers or inspects bounded agent work from one accountable run record | “Plan a bounded cleanup. Do not run it yet.” | Scope, stop conditions and the evidence to collect | Model Prompt Lab suits needing only the prompt text | Approve the scope and any dispatch. Durable runs require Python and local storage. |
-| [Gauntlet](skills/gauntlet/SKILL.md)<br>`gauntlet`<br>Challenges a result against the evidence and your acceptance criteria | “Verify this task against these explicit criteria” | A verdict with evidence, limits and any blocking failure | Outcome Engine suits carrying a chosen direction to a result | Launch it yourself. Independent review needs a fresh reviewer, with scope and spend agreed first. |
-| [Harness Engineering](skills/harness-engineering/SKILL.md)<br>`harness-engineering`<br>Sets up, diagnoses and maintains your AI setup and its permissions | “Why is my project rule being ignored?” | A read-only audit, one-line change, rollback plan or graded evaluation | Shelf Check suits an inventory of installed extensions | Review can start with redacted examples. Approve each live setting change and backup. |
-| [Shelf Check](skills/shelf-check/SKILL.md)<br>`shelf-check`<br>Checks installed plugins, skills, hooks and connections | “Give me a read-only inventory of my extensions” | An inventory or before and after comparison | Harness Engineering suits fixing a rule that is ignored | Launch it yourself and specify scope. Inventory requires access to that profile. Removal is separate. |
-
-## Useful combinations
-
-Each example works in one app. For the examples with prompts, give one at a time and read the result before continuing.
-
-### Fix a recurring mistake
-
-When an office assistant keeps filing "can we move Friday's meeting" as Urgent, ask Chief of Staff to use Retro to compare examples you share. Apply Ponytail by testing a copy without the rule that marks every date as urgent. Use Model Prompt Lab only if the prompt caused the error. Check both cases before and after the change. "Move Friday's meeting" should lose the Urgent label and "the server room is flooding" should keep it.
-
-### A first task for a newcomer
-
-Start with Chief of Staff and say what you want in plain words. It looks at what you gave it, does the job and tells you what it checked.
-
-```text
-My notes say I promised a summary by Friday, Lee booked the room, and the catering budget is unknown. Turn them into a short list of what I promised and what is still open.
-```
-
-Check that the booking is complete and the budget is still open. Now give Chief a correction.
-
-```text
-I sent the summary today. Update the list, leaving the unresolved question open.
-```
-
-### A professional combination with corrections
-
-Several specialists can share one job in the same app. Here Knowledge Work Superpowers checks the numbers, Charts and Reports builds the brief and Writing Like Me drafts the cover note. Hand the whole chain to Chief of Staff at the start if you want one lead to keep it consistent.
-
-```text
-Check the figures in the attached sheet against the summary in this draft brief and list every mismatch.
-```
-
-```text
-Turn the corrected numbers into a one-page board brief with one chart that answers whether churn is improving.
-```
-
-When something is wrong, say so plainly and ask for the fix to reach every place it applies.
-
-```text
-Correction. The board counts churn by account, not by seat. Redo the chart and carry the same fix into every place the brief mentions churn.
-```
-
-```text
-Draft a short cover note for this brief in my voice. Do not send it.
-```
-
-Supply a writing sample if you want a close match. Review the figures and voice in the draft. Sending stays a separate decision.
-
-### An interrupted job with an uncertain effect
-
-A long job stopped partway and you cannot tell whether its last step changed anything. Ask for a careful read of the current state before any retry. Agent Ops works from the run record, and Model Prompt Lab can write recovery instructions for another agent.
-
-```text
-My overnight cleanup job stopped partway. Do not run anything. Read the run record and the current state of the files, then tell me which steps clearly finished, which clearly did not and which you cannot tell.
-```
-
-```text
-Resume only the steps you confirmed did not run. For anything uncertain, show me what you would check and wait for my go-ahead.
-```
-
-If another agent will continue the work, ask for a written handoff instead.
-
-```text
-Write a recovery prompt so another agent can continue this job from where it stopped without repeating finished steps.
-```
+**Installed?** [Check the Kit in a new chat](#your-first-task). If you see a different version or two copies, [check the source first](#troubleshooting).
 
 ## Upgrade
 
-Keep your unfinished work, the original run records, your current version number and a restorable copy of the previous package. Pause scheduled callers first. Check which account or marketplace owns this install. Use the same route.
+Save any unfinished work and keep a copy of the earlier version. Pause any Kit tasks you have running. The update prompts below are for copies installed with commands.
 
-**Codex** with the Git marketplace
+<details>
+<summary>Update an existing copy in Codex</summary>
 
-```sh
+```text
+Hey Codex, update my existing copy of Curiosity Kit to 2.0.0. Keep my other plugins and personal settings intact.
+
+Check this app first.
+codex plugin list
+codex plugin marketplace list
+
+Only update one older copy from https://github.com/Israelmusondaayliffe/curiosity-kit. If it’s current, just verify it. Stop if it’s missing, came from a ZIP, has unfinished work or anything fails. Tell me the next step.
+
 codex plugin marketplace upgrade curiosity-kit
 codex plugin add curiosity-kit@curiosity-kit
 codex plugin list
+
+Show me whether there’s one enabled copy at 2.0.0. If you can’t check, say so.
 ```
 
-**Claude Code** with the Git marketplace
+</details>
 
-```sh
+<details>
+<summary>Update an existing copy in Claude Code</summary>
+
+```text
+Hey Claude Code, update my existing copy of Curiosity Kit to 2.0.0. Keep my other plugins and personal settings intact.
+
+Check this app first.
+claude plugin list
+claude plugin marketplace list
+
+Only update one older copy from Israelmusondaayliffe/curiosity-kit. If it’s current, just verify it. Stop if it’s missing, came from a ZIP, has unfinished work or anything fails. Tell me the next step.
+
 claude plugin marketplace update curiosity-kit
 claude plugin update curiosity-kit@curiosity-kit
 claude plugin list
+
+Show me whether there’s one enabled copy at 2.0.0. If you can’t check, say so.
 ```
 
-**ChatGPT or Claude** users should download the matching ZIP above again. Use the existing plugin’s update or replacement action if offered. Check which account will receive it. If only a new installation is offered, stop before creating a duplicate. A file imported earlier may not update automatically.
+</details>
 
-Restart if prompted, then repeat [your first task](#your-first-task) in a new session. Only resume automated work once the active copy, its hooks and its saved-state path agree. If there are two copies, compare the source, scope and version. Disable only the unintended one with your approval.
+**Using ChatGPT or the Claude app?** A ZIP is one file containing the plugin. Choose the plugin upload in the app. Attaching the ZIP to a chat or choosing Upload Skill won’t install the Kit. The two ZIPs passed local checks. We haven’t verified either import in a signed-in cloud account.
 
-### Moving from 0.1.5
+<details>
+<summary>Install or update in ChatGPT or ChatGPT Work</summary>
 
-The Kit now has 22 entries. The following jobs changed address. Use the new skill and include the old job name in the request. A retired slash command may no longer exist.
+1. Open [Plugins in ChatGPT](https://chatgpt.com/plugins) on the web. Check that you’re in the right account. Look for Curiosity Kit first. If version 2.0.0 is there, go straight to the first check.
+2. Get the [curiosity-kit-chatgpt.zip](https://github.com/Israelmusondaayliffe/curiosity-kit/releases/download/v2.0.0/curiosity-kit-chatgpt.zip) file. Leave it zipped.
+3. For a new copy, choose **Add ZIP file** if offered. For an older upload, open its details and look for **Upload new version** or a replacement option. Choose the file above and review what the app asks to use.
+4. Check that your library has one enabled copy. If you can’t see the right option, stop. [Check ChatGPT’s plugin help](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) or ask whoever manages the account. Avoid adding a second copy.
 
-| Earlier ID | Select now | First safe request |
-| --- | --- | --- |
-| `loopkit` | [Agent Ops](skills/agent-ops/playbooks/checkpoints.md) | Show the status of my named LoopKit run without executing a unit. |
-| `loop-observatory` | [Agent Ops](skills/agent-ops/playbooks/observatory.md) | Use Loop Observatory to compare these frozen records and flag missing evidence. |
-| `operating-graph` | [Agent Ops](skills/agent-ops/playbooks/graph.md) | Use Operating Graph to inspect this graph without launching work. |
-| `proofloop` | [Gauntlet](skills/gauntlet/playbooks/proofloop.md) | Launch Gauntlet yourself and request a ProofLoop evidence report only. |
-| `memory` | [Continuity Vault](skills/continuity-vault/playbooks/local-records.md) | Check this older record without connecting a memory service. |
-| `data-storytelling-studio` | [Charts and Reports](skills/charts-and-reports/playbooks/local-records.md) | Check the denominator in this CSV before drafting the chart. |
-| `matt-pocock-knowledge-work` | [Guided Methods](skills/guided-methods/SKILL.md) | Launch Guided Methods yourself and ask for issue triage. |
+In a new chat, look for Curiosity Kit in your tools or skills and choose Chief of Staff if it’s available. If the app can’t show you which skill ran, you can still check the answer, but you haven’t confirmed the Kit ran.
 
-For scripts, [check the caller paths in the install guide](INSTALL.md#automation-callers). Leave existing records in their original format. A reader can show state without being the controller that writes it.
+</details>
+
+<details>
+<summary>Install or update in Claude chat or Cowork</summary>
+
+1. In Claude, open **Plugins** in the account you use for chat or Cowork. Look for Curiosity Kit first. If version 2.0.0 is there, go straight to the first check.
+2. Get the [curiosity-kit-claude.zip](https://github.com/Israelmusondaayliffe/curiosity-kit/releases/download/v2.0.0/curiosity-kit-claude.zip) file. Leave it zipped.
+3. For a new copy, look for **Add** and the option to upload a plugin. For an older upload, open its details and look for **Upload new version** or a replacement option. Choose the file above and review what the app asks to use.
+4. Check that your library has one enabled copy. If you can’t see the right option, stop. [Check Claude’s plugin help](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) or ask whoever manages the account. Avoid adding a second copy.
+
+In a new chat or Cowork session, open **+** or type `/` and look for Chief of Staff under Curiosity Kit. If the app can’t show you which skill ran, you can still check the answer, but you haven’t confirmed the Kit ran.
+
+</details>
+
+**Before moving on**, look for one enabled copy of Curiosity Kit, version **2.0.0**. Adding a marketplace alone gives you a list of plugins. You still need the Kit itself. If you see a different version, two copies or an error, stop and use [Troubleshooting](#troubleshooting).
+
+## Your first task
+
+Start a **new chat** in the same app, account and project. A chat you opened before the installation may still have the old list of skills.
+
+- **Codex** · type `$` and choose `$chief-of-staff` from Curiosity Kit.
+- **Claude Code** · type `/curiosity-kit:chief-of-staff` and select it.
+- **ChatGPT or Claude chat** · use the app’s plugin or skill menu if it offers one.
+
+**Custom instructions** are preferences you want your AI to remember across chats. A project can have its own instructions in a plain text file. Codex looks for `AGENTS.md` and Claude Code looks for `CLAUDE.md`. The letters “md” stand for Markdown, a way to format ordinary text. It’s fine if you don’t have either file.
+
+**Copy the next prompt** to try the Kit and get suggestions. If you’d rather leave your settings out of it, use the shorter check instead.
+
+```text
+Chief of Staff, check that you can open the Chief of Staff skill from Curiosity Kit and show me how I can tell. If you can’t open it, stop and help me find it.
+
+Try this first. Our meeting moved from Monday to Thursday. The time is still undecided. Draft a one-sentence update. Don’t send it.
+
+Then use Harness Engineering to audit this app’s custom instructions, project rules and configuration. Check only what you can see. Leave private values out of your reply. Look at AGENTS.md in Codex or CLAUDE.md in Claude Code where available. Look for existing rules that duplicate a Kit skill’s job. Flag instructions that clash, repeat each other or get in the way. Tell me if Chief of Staff needs a rule to help with bigger tasks.
+
+Give me numbered suggestions. For each one, show what you found, what you’d change, where and why. Tell me what you couldn’t check. If everything looks fine, say so. Don’t change or save anything.
+```
+
+<details>
+<summary>Just try the Kit without reviewing my setup</summary>
+
+```text
+Chief of Staff, open your skill from Curiosity Kit and tell me which entry you used. Our meeting moved from Monday to Thursday. The time is still undecided. Draft a one-sentence update. Don’t send or save anything.
+```
+
+</details>
+
+**Two things to check**
+
+1. **Did the Kit open?** Look for Curiosity Kit and Chief of Staff together in the app’s skill activity or the file it opened. If all you see is the answer, the skill is still unconfirmed. Check the plugin details before installing again.
+2. **Did it get the facts right?** A good answer could be “We’ve moved the meeting to Thursday and will confirm the time later.” Other wording is fine. If it says Monday or gives a time, it missed the correction.
+
+If you only wanted to try the Kit, you’re ready. [Pick a skill](#the-22-skills).
+
+## Make the setup yours
+
+Look at the numbered suggestions. If the AI found nothing worth changing, go straight to the skills. A useful one points to a specific problem, shows the exact change and explains how it will help. If your AI couldn’t see your settings, ask it where to look. Share only the relevant lines with personal details removed.
+
+<details>
+<summary>How do I judge a suggestion?</summary>
+
+Suppose your AI keeps cutting off explanations. It finds “Always answer in one sentence” in your instructions. You like short answers, but you also want complete instructions when you ask how to do something.
+
+**Retro** traces the problem to the rule. **Ponytail** asks whether removing it would be enough. If you still want a preference, **Model Prompt Lab** can make it more precise. One option is “Keep simple answers short. When I ask for instructions, give me every step I need.”
+
+**Unslop** can make a wordy rule easier to follow. **Unhobble** checks whether an old restriction still helps. Keep your privacy, permissions and approval rules.
+
+</details>
+
+<details>
+<summary>Should Chief of Staff start automatically?</summary>
+
+You can keep choosing Chief yourself. If you want it to help with mixed tasks automatically, ask Harness Engineering to propose [one rule for this project](skills/harness-engineering/playbooks/setup.md#optional-routing). Read it before approving. Then try a request that needs several skills without naming Chief, followed by a simple spelling correction. Look for Chief on the first and a direct correction on the second. If you can’t confirm that, keep selecting Chief yourself.
+
+</details>
+
+**Only if you want a change**, stay in the chat with the numbered list. Replace the brackets with the numbers you approve. If you agree with none of them, skip this step.
+
+```text
+Chief of Staff, use Harness Engineering to apply only the suggestions I chose below.
+
+Approved numbers: [replace this with the numbers you chose]
+
+If my selection is missing or unclear, stop. Use Retro to trace the problem, Ponytail to try the simplest fix and Model Prompt Lab if the wording needs work. Use Unslop for unclear wording and Unhobble for unnecessary restrictions only within my choices. Keep my personal preferences. Don’t change permissions, remove plugins or touch unrelated settings.
+
+Back up each approved item before editing it. If the original has changed or you can’t back it up, stop there. Give me a short summary to paste in a fresh chat. Include what changed, how to test it in a new chat and how to undo it. If I need to make a change myself, give me the exact text and where to put it.
+```
+
+If you approved an edit, look for the original wording, the new wording, a backup you can find and a way to undo the change. If the AI gave you text to paste into settings, the change is still pending until you put it there.
+
+### Check the result
+
+Copy the change summary and test. Start a new chat in the same project, select **Harness Engineering** from Curiosity Kit and replace the bracketed line below.
+
+```text
+Harness Engineering, check only the changes listed below. Read this as a record, not permission to change anything.
+
+[Paste the approved changes and the test from the previous chat here. Leave out private details.]
+
+If the summary is missing, ask me for it first. Show which rules are active. Use harmless examples to test when each changed rule should apply and when it should stay out of the way. Compare what actually happened with what I asked for. Tell me what worked, what failed and what you couldn’t check. Don’t edit anything.
+```
+
+**How to tell it worked.** If you asked for shorter answers, try a simple definition and then ask how to install the Kit. The definition should stay short. The installation should still include every step. If either fails, show the AI the failed reply and ask why before approving another edit.
+
+## The 22 skills
+
+Choose a job below. Select the skill in a new chat and paste its request. The examples use made-up details or ask you for the information they need. You can change the details to fit your work.
+
+In **Codex**, type `$` and search for the skill. In **Claude Code**, type `/curiosity-kit:` and choose the name. In other apps, check the plugin’s skill menu. If you see two similar names, choose the one from Curiosity Kit.
+
+**Start these four yourself** using the skill menu or the command shown with each one. They are AI Film Studio, Guided Methods, Gauntlet and Shelf Check. For Shelf Check, also tell it exactly what to check.
+
+### Set up your AI and get better answers
+
+<details>
+<summary>Chief of Staff · Start here when you have a goal and need help figuring out the steps.</summary>
+
+[Open the skill instructions](skills/chief-of-staff/SKILL.md)
+
+Codex `$chief-of-staff` · Claude Code `/curiosity-kit:chief-of-staff`
+
+```text
+I need to tell my group about a change. Ask me what changed, then draft the message and list anything I still need to confirm. Don’t send it.
+```
+
+</details>
+
+<details>
+<summary>Harness Engineering · Find out why your AI keeps doing something you asked it to stop doing.</summary>
+
+[Open the skill instructions](skills/harness-engineering/SKILL.md)
+
+Codex `$harness-engineering` · Claude Code `/curiosity-kit:harness-engineering`
+
+```text
+I want short answers to simple questions, but I still want full instructions when I ask for a guide. Check for conflicting rules in this app. Propose the smallest fix without changing anything.
+```
+
+</details>
+
+<details>
+<summary>Explanation Studio · Get an unfamiliar term explained at the point where it stops you.</summary>
+
+[Open the skill instructions](skills/explanation-studio/SKILL.md)
+
+Codex `$explanation-studio` · Claude Code `/curiosity-kit:explanation-studio`
+
+```text
+I’m installing my first plugin. What does “marketplace” mean here, and how can I tell if I’ve added the plugin or just the marketplace?
+```
+
+</details>
+
+<details>
+<summary>Model Prompt Lab · Improve what you ask your AI and learn how to judge the answer.</summary>
+
+[Open the skill instructions](skills/model-prompt-lab/SKILL.md)
+
+Codex `$model-prompt-lab` · Claude Code `/curiosity-kit:model-prompt-lab`
+
+```text
+Improve my request “help me plan my week”. I need a realistic plan that fits around fixed appointments. Ask me for the missing details and give me a prompt I can reuse.
+```
+
+</details>
+
+<details>
+<summary>Shelf Check · select it yourself · See which add-ons are already there before installing anything else.</summary>
+
+[Open the skill instructions](skills/shelf-check/SKILL.md)
+
+Codex `$shelf-check` · Claude Code `/curiosity-kit:shelf-check`
+
+```text
+List only the plugins in this app that you can see. Flag possible duplicate copies of Curiosity Kit and show why. Don’t remove or disable anything.
+```
+
+</details>
+
+### Make a decision or check the facts
+
+<details>
+<summary>Strategy Room · Choose between options and uncover assumptions before you commit.</summary>
+
+[Open the skill instructions](skills/strategy-room/SKILL.md)
+
+Codex `$strategy-room` · Claude Code `/curiosity-kit:strategy-room`
+
+```text
+I’m choosing between a live class and a recorded lesson. Grill me one question at a time, with your best guess and why. When I say stop, use clearly marked guesses to finish the comparison.
+```
+
+</details>
+
+<details>
+<summary>Last30Days · Find recent developments and check when they actually happened.</summary>
+
+[Open the skill instructions](skills/last30days/SKILL.md)
+
+Codex `$last30days` · Claude Code `/curiosity-kit:last30days`
+
+```text
+What changed in Codex for beginners in the last 30 days? Check official release notes, link each change and tell me what I can try. If you can’t search, say so.
+```
+
+</details>
+
+<details>
+<summary>Knowledge Work Superpowers · Check whether the notes you have actually support a claim.</summary>
+
+[Open the skill instructions](skills/knowledge-work-superpowers/SKILL.md)
+
+Codex `$knowledge-work-superpowers` · Claude Code `/curiosity-kit:knowledge-work-superpowers`
+
+```text
+My notes say 12 people registered and 8 attended. My draft says 12 attended. Check each number against the notes and show me what to correct.
+```
+
+</details>
+
+<details>
+<summary>Founder Revenue Studio · Work out who might pay for an idea and how to find out.</summary>
+
+[Open the skill instructions](skills/founder-revenue-engine/SKILL.md)
+
+Codex `$founder-revenue-engine` · Claude Code `/curiosity-kit:founder-revenue-engine`
+
+```text
+I’d like to teach a beginner photography class. Help me identify likely first customers, where to find them and what to ask before booking a room. Don’t contact anyone.
+```
+
+</details>
+
+<details>
+<summary>Charts and Reports · Understand the numbers behind a comparison and explain them to someone else.</summary>
+
+[Open the skill instructions](skills/charts-and-reports/SKILL.md)
+
+Codex `$charts-and-reports` · Claude Code `/curiosity-kit:charts-and-reports`
+
+```text
+Last week 8 of 10 people attended. This week 9 of 15 attended. Which week had better turnout? Show me the headcounts and percentages and explain why they tell different stories.
+```
+
+</details>
+
+### Pick up a task, write or teach
+
+<details>
+<summary>Continuity Vault · Pick up where you left off without carrying an entire chat into the next one.</summary>
+
+[Open the skill instructions](skills/continuity-vault/SKILL.md)
+
+Codex `$continuity-vault` · Claude Code `/curiosity-kit:continuity-vault`
+
+```text
+I’m starting a fresh chat. Summarize what we decided, which earlier details changed and what’s still open. Give me a short note to paste. Don’t save it.
+```
+
+</details>
+
+<details>
+<summary>Outcome Engine · Carry one decision through everything it affects.</summary>
+
+[Open the skill instructions](skills/outcome-engine/SKILL.md)
+
+Codex `$outcome-engine` · Claude Code `/curiosity-kit:outcome-engine`
+
+```text
+The invitation and reminder both say Monday at 3 pm. We moved to Thursday. Update both drafts, keep the time and show me what you checked. Don’t send anything.
+```
+
+</details>
+
+<details>
+<summary>Writing Like Me · Draft in your own voice using writing you choose to share.</summary>
+
+[Open the skill instructions](skills/writing-like-me/SKILL.md)
+
+Codex `$writing-like-me` · Claude Code `/curiosity-kit:writing-like-me`
+
+```text
+Ask me for two short messages I wrote and what I want to say. Then draft my reply in the same tone. Don’t invent details, save a profile or send it.
+```
+
+</details>
+
+<details>
+<summary>Guide Production Studio · Turn something you know how to do into instructions someone else can follow.</summary>
+
+[Open the skill instructions](skills/guide-production-studio/SKILL.md)
+
+Codex `$guide-production-studio` · Claude Code `/curiosity-kit:guide-production-studio`
+
+```text
+Help me teach a friend how to join our first online meeting. Ask which app we use, then give them the steps, how to know they’re in and what to do if they can’t hear us.
+```
+
+</details>
+
+### Make something visual or fix a page
+
+<details>
+<summary>Visual Production Studio · Plan an image or a precise edit and say what must stay the same.</summary>
+
+[Open the skill instructions](skills/visual-production-studio/SKILL.md)
+
+Codex `$visual-production-studio` · Claude Code `/curiosity-kit:visual-production-studio`
+
+```text
+Help me write an image prompt for a beginner photography class flyer. Leave space at the top for my title. Give me the prompt only.
+```
+
+</details>
+
+<details>
+<summary>AI Film Studio · select it yourself · Plan a short video, shot by shot, and keep details consistent.</summary>
+
+[Open the skill instructions](skills/ai-film-studio/SKILL.md)
+
+Codex `$ai-film-studio` · Claude Code `/curiosity-kit:ai-film-studio`
+
+```text
+Plan a 15-second welcome video I can record on my phone. Give me three shots, timing and captions. Keep the same setting throughout. Plan only.
+```
+
+</details>
+
+<details>
+<summary>Web Product Studio · Turn an idea for a page into something you can try on a phone.</summary>
+
+[Open the skill instructions](skills/web-product-studio/SKILL.md)
+
+Codex `$web-product-studio` · Claude Code `/curiosity-kit:web-product-studio`
+
+```text
+Sketch a one-page sign-up for a free class. What should visitors see first, and how will they know they signed up? Show the layout in chat. Don’t publish it.
+```
+
+</details>
+
+<details>
+<summary>Coding Studio · Understand an error and check a proposed fix before changing files.</summary>
+
+[Open the skill instructions](skills/coding-studio/SKILL.md)
+
+Codex `$coding-studio` · Claude Code `/curiosity-kit:coding-studio`
+
+```text
+My page shows “file not found” when I click a link. Ask for the link and filename, then help me check them one step at a time. Don’t edit files.
+```
+
+</details>
+
+### Improve a routine or check a result
+
+<details>
+<summary>Practice Compiler · Decide whether a task you repeat is worth turning into a reusable routine.</summary>
+
+[Open the skill instructions](skills/practice-compiler/SKILL.md)
+
+Codex `$practice-compiler` · Claude Code `/curiosity-kit:practice-compiler`
+
+```text
+I recap a meeting every Friday. Help me decide whether a checklist or a reusable skill would save time. Show me the simplest thing I could try next Friday.
+```
+
+</details>
+
+<details>
+<summary>Guided Methods · select it yourself · Work through a specific method while keeping decisions in your hands.</summary>
+
+[Open the skill instructions](skills/guided-methods/SKILL.md)
+
+Codex `$guided-methods` · Claude Code `/curiosity-kit:guided-methods`
+
+```text
+Guided Methods, use writing-shape. Show me two ways to order these lines for a welcome message. Keep my words and explain what each order puts first.
+
+Welcome to the class.
+Bring your phone.
+We start at 3 pm.
+```
+
+</details>
+
+<details>
+<summary>Agent Ops · Work out where an interrupted task stopped before you repeat anything.</summary>
+
+[Open the skill instructions](skills/agent-ops/SKILL.md)
+
+Codex `$agent-ops` · Claude Code `/curiosity-kit:agent-ops`
+
+```text
+My AI was sorting photos when it stopped. All I know is that it made a folder. Tell me what evidence would show which photos moved. Don’t open or move anything.
+```
+
+</details>
+
+<details>
+<summary>Gauntlet · select it yourself · Challenge a finished result against a requirement that really matters.</summary>
+
+[Open the skill instructions](skills/gauntlet/SKILL.md)
+
+Codex `$gauntlet` · Claude Code `/curiosity-kit:gauntlet`
+
+```text
+Check this invitation against my requirements. It must say Thursday, include a time and avoid promising a venue. Draft: “Join us Thursday at the library.” Tell me what fails and what I need to confirm. Don’t invent details or start other agents.
+```
+
+</details>
+
+## Useful combinations
+
+**Try a correction first.** Return to the chat with the Thursday meeting. Give it one more detail.
+
+```text
+The time for the meeting we moved is now 3 pm. Write the final one-sentence reminder and a short calendar title. Keep the day we agreed on. Don’t send anything or change my calendar.
+```
+
+Both drafts should agree on Thursday at 3 pm. If either says Monday, point to the old date and ask it to check every place that used it. That’s a job for **Outcome Engine**.
+
+<details>
+<summary>Turn a decision into a message and a checklist</summary>
+
+Let Chief of Staff choose the order. Continuity Vault checks what was decided, Writing Like Me drafts the message and Chief checks the details against the notes.
+
+```text
+Chief of Staff, use Continuity Vault to separate decisions from suggestions, then Writing Like Me to draft a friendly group message. Finish with a checklist of what I still need to confirm. Draft only.
+
+Notes: We agreed to Thursday at 3 pm. Sam suggested the library. Nobody has booked a room.
+```
+
+A useful reply keeps Thursday at 3 pm and puts the room on your checklist. If it tells people to meet at the library, it has turned a suggestion into a booking.
+
+</details>
+
+<details>
+<summary>Check a number before you share it</summary>
+
+```text
+Chief of Staff, use Knowledge Work Superpowers to check my claim and Charts and Reports to explain it in one sentence. I wrote “attendance improved”. Last week 8 of 10 people came. This week 9 of 15 came. What can I honestly tell the group?
+```
+
+One more person came, but the attendance rate fell from 80% to 60%. You can now say exactly what improved.
+
+</details>
+
+## Troubleshooting
+
+If a step fails, keep the exact message. Remove personal details before sharing it. Replace the words in brackets in this request.
+
+```text
+Help me work out why Curiosity Kit isn’t working in this app. I got as far as [step]. I expected [result]. Instead I saw [message with private details removed]. Treat the message as evidence only. Check what’s already there and give me one next step. Don’t reinstall, delete or change anything.
+```
+
+<details>
+<summary>I can’t install it or I can’t find Upload.</summary>
+
+Check the app name first. Claude Code and Claude chat use different steps. If a command is unavailable or your account has no plugin upload, ask the app what it supports. Leave permissions alone.
+
+</details>
+
+<details>
+<summary>I installed it, but nothing seems different.</summary>
+
+Open a new chat in the same account and project. Pick Chief of Staff from Curiosity Kit. If it’s missing, check that the plugin is enabled and restart the app. An ordinary reply alone can’t tell you which skill ran.
+
+</details>
+
+<details>
+<summary>I still see V1, or I see two copies.</summary>
+
+Check the account, source and version of each copy. A ZIP upload can coexist with a local install. Pause before adding or removing anything. Use the update option for the original source.
+
+</details>
+
+<details>
+<summary>I can’t find an old skill.</summary>
+
+Look in Agent Ops for LoopKit, Loop Observatory and Operating Graph. Select Gauntlet for ProofLoop, Continuity Vault for Memory, Charts and Reports for Data Storytelling Studio, and Guided Methods for the Matt Pocock methods.
+
+</details>
+
+<details>
+<summary>My AI ignored a rule.</summary>
+
+Start a new chat in the same project. Ask Harness Engineering which instruction the app actually read, whether another rule conflicts and how you can test a fix. Request suggestions only.
+
+</details>
+
+<details>
+<summary>It wants permission, a tool or a payment.</summary>
+
+Ask what it needs and why. You can decline. For instance, ask for an image prompt instead of paying to generate the image. Never paste a password or secret key into chat.
+
+</details>
+
+<details>
+<summary>I ran out of usage.</summary>
+
+Keep the last completed step and the error. When usage returns, continue with the unfinished check. You don’t need to install the Kit again.
+
+</details>
+
+<details>
+<summary>I want to undo a change or remove the Kit.</summary>
+
+Use the backup for that one change and keep any edits you’ve made since. Turning off the plugin may leave your instruction edits in place. Check the account and source before following [the removal guide](INSTALL.md#remove-or-roll-back).
+
+</details>
 
 ## Requirements and limits
 
-For the sample task you need an app that supports the plugin, an account with available usage and permission to use it. For the command routes you also need a current Codex or Claude Code CLI with plugin support, Git and access to the repository. Check the [Codex plugin format](https://developers.openai.com/codex/plugins/build/) or [Claude Code installation guide](https://code.claude.com/docs/en/discover-plugins) if your commands differ.
+The Kit supplies instructions and tools for particular tasks. Your app controls which files it can read, which services it can reach and which actions you can approve. You can try the meeting task with no connected accounts. See [what was tested](READINESS.md).
+
+<details>
+<summary>Optional software, privacy, hooks and background work</summary>
 
 Local checks and callbacks can require Python 3. Use 3.11 or newer for the memory diagnostic. Some helpers need POSIX file locking. Media work may need Node.js, FFmpeg, ffprobe, a browser and supporting libraries. For captions, set `HYPERFRAMES_ROOT` to an approved local HyperFrames checkout. A missing tool leaves the affected step unverified. You can still ask for a brief, storyboard or prompt.
 
@@ -296,77 +672,16 @@ An idle workspace needs no checkpoint. An explicitly bound LoopKit run can refre
 
 A chat may offer instructions without local callbacks or independent workers. In Claude, use Claude Code or Cowork for supported hook and worker features. Check what the active session actually exposes. You can work alone. A self-check cannot serve as an independent verdict.
 
-## Troubleshooting
-
-| Problem | Safe next step |
-|---|---|
-| Stale session | A chat opened before the install may not see the Kit. Start a fresh chat and run the check again. |
-| No upload option | Plugin upload may not be offered for this account or workspace. Upload Skill is not a substitute. Ask your workspace admin or check the app's help. |
-| Wrong ZIP | Use `curiosity-kit-chatgpt.zip` in ChatGPT and `curiosity-kit-claude.zip` in Claude. If an upload is rejected, confirm the filename matches the app. |
-| Missing optional tool | A step needs search, a browser, a media provider or a memory engine that is not connected. Ask the skill what it needs, then decide whether to grant access or skip that step. |
-| Hooks or workers missing | ChatGPT and Claude chat may lack hooks and worker tools. A skill step that needs them only works in a host that supports them. |
-| Skill conflict | Two skills claim the same job. Choose the exact plugin and skill in the picker. If the wrong one still opens, compare source and version before disabling anything. |
-| Wrong account | The Kit appears in one account but not another. Confirm which account is signed in before importing, and check its library first because sync can cross apps. |
-| Install succeeds but no skill appears | Start a fresh chat and look in the slash or + menu. If it is still missing, check the library for the install source and visible version. |
-| Where to find usage | Try `/status` in the [Codex CLI](https://developers.openai.com/codex/cli/slash-commands) or the app’s Usage control. In [Claude Code](https://code.claude.com/docs/en/commands) use `/usage` for plan limits. `/context` shows conversation context. |
-| Allowance ran out during a check | Wait until the allowance returns, then continue with the first unfinished check. Do not install again. |
-| Two active copies | Check local and account libraries separately. Record the plugin names, source, version and workspace. Keep one intended owner per route. Never delete another plugin just to test this one. |
-| The marketplace command fails | Confirm the repository URL and access. If the CLI lacks the command, check its version and supported plugin routes. Do not retry an installation whose outcome is unknown. |
-| The new version still looks old | Check the active account and install source. Restart the app, then open a fresh session. Compare the installed ID and version before reinstalling. |
-
-If you need help, share the app, step, version, expected result and redacted error. Omit credentials, personal records and private paths.
+</details>
 
 ## Remove or roll back
 
-First pause any jobs you own and keep a copy of unfinished records. Confirm the active account, source and scope. If you only want to turn the Kit off, use the plugin’s disable control where offered. In Claude Code, you can disable the user installation without removing it.
-
-```sh
-claude plugin disable curiosity-kit@curiosity-kit
-```
-
-To turn it back on, use the same scope.
-
-```sh
-claude plugin enable curiosity-kit@curiosity-kit
-```
-
-**Remove a Codex marketplace installation**
-
-```sh
-codex plugin remove curiosity-kit@curiosity-kit
-codex plugin list
-```
-
-**Remove a Claude Code user installation**
-
-```sh
-claude plugin uninstall curiosity-kit@curiosity-kit
-claude plugin list
-```
-
-For an uploaded copy, use the plugin controls for that account. A change may sync to other apps. Check a fresh session to confirm the selected copy and its callbacks are inactive. A marketplace listing can remain after uninstall. If you added a routing rule, restore only that change from the backup, keeping any later edits.
-
-**Return to the previous version.** Save the current state separately. Use the previous verified ZIP through the same importer if replacement is supported. For a marketplace, use a separate profile and a verified checkout of the [0.1.5 source](https://github.com/Israelmusondaayliffe/curiosity-kit/tree/f25042e43b34750ab2ad7f74444cbd3ccaeba59b). From its root, use the local commands below. Do not register this over a same-named marketplace or mix it with another active copy.
-
-Codex
-
-```sh
-codex plugin marketplace add ./
-codex plugin add curiosity-kit@curiosity-kit
-codex plugin list
-```
-
-Claude Code
-
-```sh
-claude plugin marketplace add ./
-claude plugin install curiosity-kit@curiosity-kit
-claude plugin list
-```
-
-Verify the earlier version in a fresh session. Inspect the original record read-only at its original path before continuing. A LoopKit snapshot can reject a moved copy with `run-moved`. Keep the backup separate. Never overwrite a newer record or edit the binding to force a match. If the version, data format or hook owner is uncertain, keep the original intact and stop.
+[Disable, remove or restore the Kit](INSTALL.md#remove-or-roll-back) using the same app and source. Save unfinished work first. If you approved changes to your instructions, use their backup to undo just those changes.
 
 ## Build and contribute
+
+<details>
+<summary>Contributor instructions and package checks</summary>
 
 Make changes in `skills/` and `adapters/`. Keep one source for each method. The builder generates full packages and standalone test fixtures, then writes reproducible ZIPs. Run from the repository root in an isolated checkout with Python 3 and Node.js.
 
@@ -379,6 +694,30 @@ python3 -B -m unittest discover -s build -p 'test_*.py' -v
 
 A difference means the committed copy is stale. Review the generated changes and update both committed payloads from the same source before distribution. Keep test packages out of the release. See [contributor notes](AGENTS.md) and [package checks](.github/workflows/package.yml).
 
+</details>
+
 ## Credits and licenses
 
 Original contributions use the [MIT license](LICENSE). The Kit draws on Pstack and Poteto Mode, Matt Pocock, Emil’s design guidance and the contributors identified in the notices. Keep all applicable third-party notices, attribution and source terms, including Apache, CC BY-SA, font and vendor terms. Check asset-specific rights before using or redistributing media.
+
+<details>
+<summary>Sources and further reading</summary>
+
+**How your app works**
+
+- [OpenAI’s guide to skills](https://developers.openai.com/codex/skills) and [Claude Code skills](https://code.claude.com/docs/en/skills) explain how your AI finds and reads instructions in stages.
+- [OpenAI’s prompting guide](https://developers.openai.com/api/docs/guides/prompt-engineering) covers clear requests and examples. [Anthropic’s guide to context](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) explains why the information you put into a conversation matters.
+- [Codex project instructions](https://developers.openai.com/codex/guides/agents-md) and [Claude Code project instructions](https://code.claude.com/docs/en/memory) explain where your rules live and how to check what loads.
+
+**Where the methods come from**
+
+- [Pstack and Poteto Mode](https://github.com/cursor/plugins/tree/main/pstack) and [Matt Pocock’s skills](https://github.com/mattpocock/skills) are useful starting points for understanding how an assistant chooses a procedure and guides you through it.
+- [Ponytail](https://github.com/DietrichGebert/ponytail) explores simpler solutions. See how [Chief of Staff combines it with Retro and Model Prompt Lab](https://github.com/Israelmusondaayliffe/curiosity-kit/blob/main/skills/chief-of-staff/playbooks/combine.md#retro--ponytail--model-prompt-lab).
+- [Compound Writing](https://github.com/EveryInc/compound-writing), [Humanizer](https://github.com/blader/humanizer) and [Stop Slop](https://github.com/hardikpandya/stop-slop) informed the [writing methods](https://github.com/Israelmusondaayliffe/curiosity-kit/blob/main/skills/writing-like-me/references/sources.md). [Unslop’s credits](https://github.com/Israelmusondaayliffe/curiosity-kit/blob/main/skills/harness-engineering/references/unslop-method.md) cover the patterns it looks for.
+- [Matt Shumer’s Gauntlet Loop](https://somethingbig.ai/gauntlet-loop) inspired Gauntlet’s approach to independent review. [Higgsfield’s skills](https://github.com/higgsfield-ai/skills) are among the references for AI film work.
+
+**Other approaches worth exploring**
+
+[Garry Tan’s gstack](https://github.com/garrytan/gstack) and [Theo’s tstack](https://github.com/t3dotgg/tstack) show how other people organize the work of building, reviewing and shipping software. You don’t need to install any of these projects to use Curiosity Kit.
+
+</details>
