@@ -119,7 +119,7 @@ Choose by the result you want. Follow the linked name for the full procedure. Fo
 
 | Skill and ID | Try asking | What to expect | When to switch | Access and approval |
 | --- | --- | --- | --- | --- |
-| [Chief of Staff](skills/chief-of-staff/SKILL.md)<br>`chief-of-staff`<br>Leads mixed or open-ended work to one checked outcome | “Prepare my day and list open follow-ups” | One checked result with support and limits | Ask a specialist directly for single-skill work | No setup needed. Connecting a calendar or saving a preference is optional and requires consent. |
+| [Chief of Staff](skills/chief-of-staff/SKILL.md)<br>`chief-of-staff`<br>Coordinates mixed work and uses Ponytail to test a simpler fix | “Prepare my day and list open follow-ups” | One checked result with support and limits | Ask a specialist directly for single-skill work | No setup needed. Connecting a calendar or saving a preference is optional and requires consent. |
 | [Strategy Room](skills/strategy-room/SKILL.md)<br>`strategy-room`<br>Helps you choose under uncertainty with option maps, evidence checks and reversible experiments | “Help me decide between these two offers” | A shortlist, decision brief or experiment plan | Founder Revenue Studio suits pricing and first customers | A decision can start with notes. Request an interview explicitly and stop it anytime. |
 | [Outcome Engine](skills/outcome-engine/SKILL.md)<br>`outcome-engine`<br>Carries a direction you already chose to a result you can inspect and accept | “Apply this correction across the plan” | An inspectable result ready for your acceptance | Strategy Room suits choosing the direction first | Agree on the outcome. Use connected tools only for authorized actions. Approve delivery separately. |
 | [Founder Revenue Studio](skills/founder-revenue-engine/SKILL.md)<br>`founder-revenue-engine`<br>Finds prospective buyers and checks what they have committed to | “Build a lead list for our first pilot” | Lead lists, discovery notes, offers, outreach drafts and commitment counts | Strategy Room suits a broader choice under uncertainty | Choose sources first. Current prospect research needs search access. No outreach without approval. |
@@ -149,8 +149,8 @@ Choose by the result you want. Follow the linked name for the full procedure. Fo
 | Skill and ID | Try asking | What to expect | When to switch | Access and approval |
 | --- | --- | --- | --- | --- |
 | [Coding Studio](skills/coding-studio/SKILL.md)<br>`coding-studio`<br>Plans, builds, debugs, reviews and ships changes in a real project | “Find why this test fails and fix it” | A focused change and a note on what it touched | Web Product Studio suits visitor-facing pages | Use an authorized project. Agree on the edit scope and available test tools before changing files. |
-| [Guided Methods](skills/guided-methods/SKILL.md)<br>`guided-methods`<br>Guides one named working method while you keep every decision | “Run issue triage on this backlog with me in control” | Steps and drafts that wait for your choices | Chief of Staff suits work with no named method | Launch Guided Methods yourself. A tracker is optional. Approve changes before filing anything. |
-| [Practice Compiler](skills/practice-compiler/SKILL.md)<br>`practice-compiler`<br>Decides whether repeated workflow friction justifies a change, then pilots it reversibly | “This handoff keeps breaking, is a fix worth it” | A keep, revise or retire call based on fresh evidence | Outcome Engine suits a one-off delivery | Choose which examples may be read. Approve any saved procedure, pilot or rollout. |
+| [Guided Methods](skills/guided-methods/SKILL.md)<br>`guided-methods`<br>Guides a named method, including a Retro on one coding session | “Run issue triage on this backlog with me in control” | Steps and drafts that wait for your choices | Chief of Staff suits work with no named method | Launch Guided Methods yourself. A tracker is optional. Approve changes before filing anything. |
+| [Practice Compiler](skills/practice-compiler/SKILL.md)<br>`practice-compiler`<br>Decides whether repeated workflow friction justifies a change, then pilots it reversibly | “This handoff keeps breaking. Is a fix worth it?” | A keep, revise or retire call based on fresh evidence | Outcome Engine suits a one-off delivery | Choose which examples may be read. Approve any saved procedure, pilot or rollout. |
 | [Model Prompt Lab](skills/model-prompt-lab/SKILL.md)<br>`model-prompt-lab`<br>Writes, ports and audits prompts for other models | “Write a resume prompt for this interrupted job” | A prompt with a check, a diagnosis or a reasoned model pick | Agent Ops suits running the job itself | Prompt drafting needs only a goal. Live comparisons need model access and a separate allowance. |
 
 ### Run and check
@@ -164,7 +164,11 @@ Choose by the result you want. Follow the linked name for the full procedure. Fo
 
 ## Useful combinations
 
-Each journey works inside a single app. Paste the prompts in order and read each result before the next step.
+Each example works in one app. For the examples with prompts, give one at a time and read the result before continuing.
+
+### Fix a recurring mistake
+
+When an office assistant keeps filing "can we move Friday's meeting" as Urgent, ask Chief of Staff to use Retro to compare examples you share. Apply Ponytail by testing a copy without the rule that marks every date as urgent. Use Model Prompt Lab only if the prompt caused the error. Check both cases before and after the change. "Move Friday's meeting" should lose the Urgent label and "the server room is flooding" should keep it.
 
 ### A first task for a newcomer
 
@@ -290,7 +294,7 @@ A chat may offer instructions without local callbacks or independent workers. In
 |---|---|
 | Stale session | A chat opened before the install may not see the Kit. Start a fresh chat and run the check again. |
 | No upload option | Plugin upload may not be offered for this account or workspace. Upload Skill is not a substitute. Ask your workspace admin or check the app's help. |
-| Wrong ZIP | Use curiosity-kit-chatgpt.zip in ChatGPT and curiosity-kit-claude.zip in Claude. If an upload is rejected, confirm the filename matches the app. |
+| Wrong ZIP | Use `curiosity-kit-chatgpt.zip` in ChatGPT and `curiosity-kit-claude.zip` in Claude. If an upload is rejected, confirm the filename matches the app. |
 | Missing optional tool | A step needs search, a browser, a media provider or a memory engine that is not connected. Ask the skill what it needs, then decide whether to grant access or skip that step. |
 | Hooks or workers missing | ChatGPT and Claude chat may lack hooks and worker tools. A skill step that needs them only works in a host that supports them. |
 | Skill conflict | Two skills claim the same job. Choose the exact plugin and skill in the picker. If the wrong one still opens, compare source and version before disabling anything. |

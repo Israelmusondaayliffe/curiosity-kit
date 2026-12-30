@@ -179,7 +179,7 @@ A chat may offer instructions without local callbacks or independent workers. In
 |---|---|
 | Stale session | A chat opened before the install may not see the Kit. Start a fresh chat and run the check again. |
 | No upload option | Plugin upload may not be offered for this account or workspace. Upload Skill is not a substitute. Ask your workspace admin or check the app's help. |
-| Wrong ZIP | Use curiosity-kit-chatgpt.zip in ChatGPT and curiosity-kit-claude.zip in Claude. If an upload is rejected, confirm the filename matches the app. |
+| Wrong ZIP | Use `curiosity-kit-chatgpt.zip` in ChatGPT and `curiosity-kit-claude.zip` in Claude. If an upload is rejected, confirm the filename matches the app. |
 | Missing optional tool | A step needs search, a browser, a media provider or a memory engine that is not connected. Ask the skill what it needs, then decide whether to grant access or skip that step. |
 | Hooks or workers missing | ChatGPT and Claude chat may lack hooks and worker tools. A skill step that needs them only works in a host that supports them. |
 | Skill conflict | Two skills claim the same job. Choose the exact plugin and skill in the picker. If the wrong one still opens, compare source and version before disabling anything. |
