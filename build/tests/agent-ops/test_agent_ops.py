@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-CLI = Path(__file__).resolve().parents[2] / 'skills/agent-ops/scripts/agent_ops.py'
+CLI = Path(__file__).resolve().parents[3] / 'skills/agent-ops/scripts/agent_ops.py'
 ROLES = CLI.parents[1] / 'references/roles.md'
 BASE = '3848d2aede2aa3311ead099ed1cbe9f4ff524ab6'  # public first release, before handoff checks
 CONTROLS = ('outcome', 'evidence', 'authority', 'stops', 'state', 'tool_contracts', 'recovery', 'cost', 'observability', 'verification')

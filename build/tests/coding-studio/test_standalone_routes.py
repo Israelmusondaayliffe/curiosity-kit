@@ -9,7 +9,7 @@ import re
 import unittest
 from pathlib import Path
 
-SKILL = Path(os.environ.get('CODING_STUDIO_SKILL') or Path(__file__).resolve().parents[2] / 'skills/coding-studio').resolve()
+SKILL = Path(os.environ.get('CODING_STUDIO_SKILL') or Path(__file__).resolve().parents[3] / 'skills/coding-studio').resolve()
 LINK = re.compile(r'\]\(([^)\s]+)\)')
 SIBLINGS = ('writing-like-me', 'continuity-vault', 'harness-engineering', 'data-storytelling-studio')
 

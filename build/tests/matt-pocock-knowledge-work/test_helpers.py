@@ -15,7 +15,7 @@ import tempfile
 import time
 import unittest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 RES = ROOT / 'skills/guided-methods/scripts'
 HELPERS = {
     'wizard': RES / 'wizard.template.sh',

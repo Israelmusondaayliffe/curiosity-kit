@@ -20,7 +20,7 @@ import unittest
 import zlib
 
 HERE = Path(__file__).resolve().parent
-HELPER = HERE.parents[1] / 'skills/web-product-studio/scripts/check_web_evidence.py'
+HELPER = HERE.parents[2] / 'skills/web-product-studio/scripts/check_web_evidence.py'
 if os.environ.get('WEB_EVIDENCE_HELPER'):
     HELPER = Path(os.environ['WEB_EVIDENCE_HELPER']).resolve()
 

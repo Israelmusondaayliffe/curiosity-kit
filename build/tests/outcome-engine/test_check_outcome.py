@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 SKILL = ROOT / 'skills/outcome-engine'
 SCRIPT = SKILL / 'scripts/check_outcome.py'
 spec = importlib.util.spec_from_file_location('check_outcome', SCRIPT)
