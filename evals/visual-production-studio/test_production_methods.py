@@ -196,6 +196,66 @@ def build_stacked_w2v_fixture(root):
     write_text(root / "index.html", index_html)
 
 
+class CheckRouteDepthTests(unittest.TestCase):
+    """The route checker refuses JSON nested past 128 open containers on every Python."""
+
+    CHECK = SKILL / "scripts" / "check_route.py"
+    RECORD = {
+        "route": "faceless-explainer",
+        "objective": "Explain why the wood kiln closed and what its return changes",
+        "rationale": "The narration carries the meaning when the music is muted",
+        "runtime": "hyperframes",
+        "duration_seconds": 40,
+        "width": 1920,
+        "height": 1080,
+        "skills": ["faceless-explainer", "media-use"],
+    }
+    ACCEPTED = {"valid": True, "errors": []}
+    REFUSED = {"valid": False, "errors": ["json: nested too deeply"]}
+
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.path = Path(work.name) / "route.json"
+
+    def check(self, text):
+        self.path.write_text(text, encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, "-IB", str(self.CHECK), str(self.path)],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+        return result.returncode, json.loads(result.stdout)
+
+    @staticmethod
+    def arrays(count):
+        return "[" * count + "]" * count
+
+    def record_with(self, extra, **fields):
+        # The extra field sits one level under the root object.
+        return json.dumps(dict(self.RECORD, **fields))[:-1] + ', "extra": ' + extra + "}"
+
+    def test_limit_is_128_with_root_counted(self):
+        self.assertEqual(self.check(self.record_with(self.arrays(127))), (0, self.ACCEPTED))
+        self.assertEqual(self.check(self.record_with(self.arrays(128))), (2, self.REFUSED))
+
+    def test_1500_arrays_refused_alone_and_under_valid_route(self):
+        self.assertEqual(self.check(self.arrays(1500)), (2, self.REFUSED))
+        self.assertEqual(self.check(self.record_with(self.arrays(1500))), (2, self.REFUSED))
+
+    def test_brackets_and_escapes_inside_strings_are_not_structure(self):
+        unusual = 'Quote " and backslash \\ then ' + "[{" * 300 + ' \\"' + "]}" * 2
+        result = self.check(self.record_with(self.arrays(127), rationale=unusual))
+        self.assertEqual(result, (0, self.ACCEPTED))
+
+    def test_backslash_before_closing_quote_still_ends_string(self):
+        ends = "Ends with a backslash \\"
+        result = self.check(self.record_with(self.arrays(128), rationale=ends))
+        self.assertEqual(result, (2, self.REFUSED))
+
+
 class WebsiteToVideoVerifyTests(unittest.TestCase):
     def test_node_syntax_of_updated_scripts(self):
         for script in (

@@ -118,10 +118,37 @@ def _read(path):
         os.close(descriptor)
 
 
+MAX_DEPTH = 128
+
+
+def _check_depth(text):
+    # Count open arrays and objects outside strings; the root counts as one.
+    # A linear scan gives the same limit on every Python, unlike RecursionError.
+    depth, in_string, escaped = 0, False, False
+    for char in text:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+        elif char == '"':
+            in_string = True
+        elif char in "[{":
+            depth += 1
+            if depth > MAX_DEPTH:
+                raise InputRefused("json: nested too deeply")
+        elif char in "]}":
+            depth -= 1
+
+
 def _load(path):
     try:
+        text = _read(path).decode("utf-8")
+        _check_depth(text)
         return json.loads(
-            _read(path).decode("utf-8"),
+            text,
             object_pairs_hook=_unique_object,
             parse_constant=_refuse_constant,
             parse_float=_finite_float,

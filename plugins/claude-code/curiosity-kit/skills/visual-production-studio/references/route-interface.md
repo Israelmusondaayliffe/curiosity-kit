@@ -116,7 +116,7 @@ Repair the decision first. If boards are the deliverable, set `runtime` to `prom
 | 1 | The JSON was read, but the record breaks a field rule | Fix the named fields |
 | 2 | The arguments, file or JSON could not be accepted | Fix the input, then run again |
 
-Exit 2 covers a missing or extra argument, an unreadable path, a directory, pipe or device, a file over 262,144 bytes, text that is not UTF-8, malformed JSON, excessive nesting, repeated keys at any depth, and `NaN`, `Infinity` or a number too large to be finite, such as `1e999`. Python may also refuse an extremely long integer as malformed JSON. A symbolic link is followed and must lead to a regular file.
+Exit 2 covers a missing or extra argument, an unreadable path, a directory, pipe or device, a file over 262,144 bytes, text that is not UTF-8, malformed JSON, more than 128 arrays or objects open at once with the outermost value counted as one, repeated keys at any depth, and `NaN`, `Infinity` or a number too large to be finite, such as `1e999`. Python may also refuse an extremely long integer as malformed JSON. A symbolic link is followed and must lead to a regular file.
 
 Messages never repeat record values or paths. The command reads one file, changes nothing and treats every field as data, even text that resembles an instruction.
 
