@@ -24,8 +24,8 @@ Record:
 - the outcome and its acceptance test
 - what is finished, where it is, which version, and how it was checked
 - any effect whose result is uncertain
-- attempts, time and cost used and left
-- permissions and refusals, with their scope and expiry. A one-off permission ends when its action is done.
+- attempts, time and cost used and left, each with its source. Mark an unprovided limit or balance unknown.
+- permissions and refusals, with their scope and expiry. Approval of a copy grants no permission to send it. If prior authority is unstated, record it as unknown. A one-off permission ends when its action is done.
 - active workers, with their real IDs, what each was given and its last verified state
 - a pending interview: the waiting question, the counts of questions asked and answered, and any extension the user granted
 - changes made in earlier sessions, and where each landed
@@ -49,7 +49,7 @@ Recovery of real worker runs goes to Agent Ops. Chief's own parts, and a direct 
    | Absent | The destination would show it, and a complete check made after the action, late enough to catch an in-flight or delayed effect, does not | Repeat only if the original permission covers this version and an attempt remains. A used attempt stays used, even when nothing arrived. |
    | Unknown | Anything else | Leave it, with no retry or remedy before the user authorizes one. Report what was checked, the next authorized read for this effect, what that check can and cannot establish, and who can make it. If inconclusive, keep the effect unknown. |
 
-4. **Carry the used attempts, time and cost forward.** A restart does not refill them. When the user grants a new attempt, make it under its own reference and confirm at the destination that it landed once, separate from the first.
+4. **Carry the used attempts, time and cost forward.** A restart does not refill them, and a used attempt stays used. Report prior authorization, limits and remaining attempts as unknown unless the evidence establishes them. Approved content does not grant authority to act, and a logged request does not prove an allowance or its exhaustion. When the user grants a new attempt, make it under its own reference and confirm at the destination that it landed once, separate from the first.
 5. **Check for changed inputs.** Redo what depended on a change and leave the rest.
 6. **Continue every part that does not rely on an unknown.**
 
