@@ -8,6 +8,10 @@ Turn a page of rough notes into a decision, a chart and a message you can review
 
 ## Install
 
+**Verified locally.** Codex CLI and Claude Code can install all 22 skills from the GitHub marketplace. Start the first task by choosing Chief of Staff explicitly.
+
+**Cloud imports unverified.** ChatGPT and Claude each have a separate ZIP below. Use the matching file if your account offers plugin uploads. Both packages passed local checks. Neither cloud import was tested in a signed-in account.
+
 Choose one route for the app and workspace where you want to work. Check the installed list first. If you see **Curiosity Kit**, [upgrade that copy](#upgrade). For a shared account, check whether it already appears in your other app before adding a second copy.
 
 | Where you work | Use this route | Example |
@@ -49,6 +53,8 @@ For either route, stop at the first error. If the marketplace is already present
 
 ### ChatGPT Work
 
+**Account import unverified.**
+
 You can start on the web even if you plan to use the plugin in another ChatGPT surface. Availability [depends on your account and workspace](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
 Use [curiosity-kit-chatgpt.zip](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-chatgpt.zip) with [ChatGPT Plugins](https://chatgpt.com/plugins).
@@ -61,6 +67,8 @@ Use [curiosity-kit-chatgpt.zip](https://raw.githubusercontent.com/Israelmusondaa
 6. Open a new session and [check the skill and its work](#your-first-task).
 
 ### Claude app / Cowork
+
+**Account import unverified.**
 
 Use [curiosity-kit-claude.zip](https://raw.githubusercontent.com/Israelmusondaayliffe/curiosity-kit/main/downloads/curiosity-kit-claude.zip) with [Claude Plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
 
