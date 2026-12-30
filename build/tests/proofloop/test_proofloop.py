@@ -10,7 +10,7 @@ import tempfile
 import time
 import unittest
 
-CLI = Path(os.environ.get('PROOFLOOP_TEST_CLI', str(Path(__file__).resolve().parents[2] / 'skills/gauntlet/scripts/proofloop.py')))
+CLI = Path(os.environ.get('PROOFLOOP_TEST_CLI', str(Path(__file__).resolve().parents[3] / 'skills/gauntlet/scripts/proofloop.py')))
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()).hexdigest()

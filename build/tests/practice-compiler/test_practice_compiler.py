@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[2] / 'skills/practice-compiler/scripts/practice_compiler.py'
+SCRIPT = Path(__file__).resolve().parents[3] / 'skills/practice-compiler/scripts/practice_compiler.py'
 
 
 def sha(path):

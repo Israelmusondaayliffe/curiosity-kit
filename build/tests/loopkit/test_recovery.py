@@ -1,6 +1,6 @@
 """LoopKit recovery through the public CLI. Disposable fixtures; every action writes only inside a temporary workspace.
 
-Run: python3 -B -m unittest discover -s evals/loopkit
+Run: python3 -B -m unittest discover -s build/tests/loopkit
 """
 import json
 import os
@@ -11,7 +11,7 @@ import tempfile
 import time
 import unittest
 
-CLI = Path(os.environ.get("LOOPKIT_TEST_CLI", str(Path(__file__).resolve().parents[2] / "skills/agent-ops/scripts/loopkit.py")))
+CLI = Path(os.environ.get("LOOPKIT_TEST_CLI", str(Path(__file__).resolve().parents[3] / "skills/agent-ops/scripts/loopkit.py")))
 
 
 def spec(ident, argv, inputs=(), timeout=10):

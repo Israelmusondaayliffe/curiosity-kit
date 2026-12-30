@@ -21,7 +21,7 @@ import unittest
 import zlib
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 SKILL = Path(
     os.environ.get("VISUAL_PRODUCTION_SKILL")
     or (REPO / "skills" / "visual-production-studio")

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-SKILL = Path(__file__).resolve().parents[2] / "skills" / "last30days"
+SKILL = Path(__file__).resolve().parents[3] / "skills" / "last30days"
 
 
 class WatchStatus(unittest.TestCase):

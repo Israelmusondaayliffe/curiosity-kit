@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPTS = Path(os.environ.get("LOOPKIT_TEST_CLI", str(Path(__file__).resolve().parents[2] / "skills/agent-ops/scripts/loopkit.py"))).parent
+SCRIPTS = Path(os.environ.get("LOOPKIT_TEST_CLI", str(Path(__file__).resolve().parents[3] / "skills/agent-ops/scripts/loopkit.py"))).parent
 
 
 class Entry(unittest.TestCase):
